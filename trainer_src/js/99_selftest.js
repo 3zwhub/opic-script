@@ -19,6 +19,23 @@ const SelfTest = {
             const bad = m.topics.filter(t => { const seen = []; t.combos.flat().forEach(e => { if (!seen.includes(e)) seen.push(e); }); return seen.join('>') !== t.chain.join('>'); });
             return [!bad.length, bad.map(t => t.name).join(',')];
         });
+        await tryCheck('콤보 궁전: 돌발 20개 주제·75곳, 콤보·이야기 순서 일치', () => {
+            const list = ComboPalace.parse(Data.seed('seed-palace'));
+            const n = list.reduce((a, p) => a + p.stations.length, 0);
+            const bad = list.flatMap(p => ComboPalace.mismatches(p).map(m => `${p.topic}: ${m}`));
+            return [list.length === 20 && n === 75 && !bad.length, `주제 ${list.length}, 장소 ${n}, 불일치 ${bad.length} ${bad.slice(0, 3).join(' | ')}`];
+        });
+        await tryCheck('콤보 궁전: 화면 그리기 (목록·장소·맞히기)', async () => {
+            const el = document.createElement('div');
+            ComboPalace.renderList(el);
+            const rows = el.querySelectorAll('[data-act="open"]').length;
+            ComboPalace.render(el, '음식점', '6');
+            const objs = el.querySelectorAll('.cp-obj').length, marks = el.querySelectorAll('.cp-mark').length;
+            el.querySelector('[data-act="quiz"]').click();
+            const veiled = !!el.querySelector('.cp-story.veiled');
+            UI.teardown();
+            return [rows === 20 && objs === 2 && marks === 2 && veiled, `목록 ${rows}, 사물 ${objs}, 표시 ${marks}, 가림 ${veiled}`];
+        });
         await tryCheck('combos 내보내기 왕복 (내용 보존 + 두 번째부터 동일)', () => {
             const seed = Data.seed('seed-combos');
             const a = Parse.serializeCombos(Parse.combos(seed));

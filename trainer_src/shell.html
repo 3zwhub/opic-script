@@ -67,6 +67,23 @@
         .kw-text.hidden .kw-mark { background: transparent; color: transparent; }
         .kw-mark { background: #fef3c7; color: #92400e; border-radius: 4px; padding: 0 2px; }
         .kw-map { overflow-x: auto; overflow-y: hidden; }
+        /* 콤보 궁전 */
+        .cp-route { display: flex; flex-wrap: wrap; gap: 6px; }
+        .cp-route .chip { cursor: pointer; padding: 4px 10px; }
+        .cp-scene { display: block; width: 100%; height: auto; }
+        .cp-obj { cursor: pointer; transition: opacity .35s, transform .35s; transform-box: fill-box; transform-origin: center; }
+        .cp-obj.off { opacity: 0; transform: scale(.4); }
+        .cp-link { fill: none; stroke: #d9480f; stroke-width: 3; stroke-dasharray: 7 6; transition: opacity .35s; }
+        .cp-link.off { opacity: 0; }
+        .cp-story { padding: 14px 16px; line-height: 1.75; border-top: 1px solid #e5e7eb; }
+        .cp-story.veiled { filter: blur(6px); user-select: none; cursor: pointer; }
+        .cp-mark { background: #fff0e6; color: #c2410c; font-weight: 700; padding: 0 3px; border-radius: 4px; transition: background .3s; }
+        .cp-mark.now { background: #d9480f; color: #fff; }
+        .cp-sup { color: #d9480f; font-size: .7rem; margin-left: 1px; }
+        .cp-row { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; padding: 12px 16px; border-top: 1px dashed #e5e7eb; overflow-wrap: anywhere; }
+        .cp-row:first-child { border-top: 0; }
+        .cp-big { font-size: 32px; text-align: center; line-height: 1.2; }
+        .cp-sig { font-family: Consolas, monospace; background: #eff6ff; color: #1d4ed8; padding: 0 6px; border-radius: 4px; font-size: .85rem; }
         /* 궁전 게임 (.pg 안에서만) */
         .pg { --accent: #1f6f78; --accent-soft: #e0f0f1; --glow: #f0a83a; --glow-soft: #fdf0d9; --bad: #d64545; --good: #2f8f4e;
               --wall-l: #dfe3ee; --wall-r: #cfd5e5; --floor: #c8b394; --floor-line: #b8a283; --rug: #8fa6c8; --wood: #a7774f; --sofa: #3f8274; --cushion: #e7b85a;

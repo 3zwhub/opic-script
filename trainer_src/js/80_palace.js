@@ -45,6 +45,7 @@ const Palace = {
 
 Views.palace = (el, parts) => {
     if (parts[0] === 'game') return PalaceGame.render(el, parts[1]);
+    if (parts[0] === 'combo') return ComboPalace.render(el, parts[1], parts[2]);
     if (parts[0] === 'walk') return Palace.routeWalk(el, parts[1]);
     if (parts[0] === 'predict') return Predict.start(el, parts[1], parts[2] || 'cards');
     if (parts[0] === STREET) return Palace.renderStreet(el);
@@ -83,20 +84,27 @@ Views.palace = (el, parts) => {
             <span class="flex-1"><span class="block font-semibold">돌발 주제 ${common.length}개</span>
             <span class="block text-xs muted">가구 → 재활용 → 산업 → … → 가족/친구</span></span>
             <i class="fas fa-chevron-right text-gray-300"></i></button>
+        <button class="row-item mt-2" data-act="combo">
+            <span class="num">🏛️</span>
+            <span class="flex-1"><span class="block font-semibold">콤보 궁전 · 이야기로 외우기</span>
+            <span class="block text-xs muted">주제마다 공간 하나, 장소 하나 = 콤보 하나 (${ComboPalace.topics().reduce((a, p) => a + p.stations.length, 0)}곳)</span></span>
+            <i class="fas fa-chevron-right text-gray-300"></i></button>
     </div>`;
     UI.bind(el, {
         game: () => { TTS.unlock(); location.hash = '#/palace/game'; },
         due: () => { TTS.unlock(); location.hash = '#/palace/predict/*due/cards'; },
         flow: b => { TTS.unlock(); location.hash = `#/palace/predict/${b.dataset.s}/flow`; },
         topic: b => { location.hash = '#/palace/' + encodeURIComponent(b.dataset.t); },
-        street: () => { location.hash = '#/palace/' + encodeURIComponent(STREET); }
+        street: () => { location.hash = '#/palace/' + encodeURIComponent(STREET); },
+        combo: () => { location.hash = '#/palace/combo'; }
     });
 };
 
 Palace.renderStreet = (el) => {
     UI.title(STREET, true);
     const ts = Data.topics('공통형');
-    el.innerHTML = `<div class="wrap space-y-2">${ts.map((t, ti) => {
+    el.innerHTML = `<div class="wrap space-y-2">
+        <button class="btn btn-soft w-full" data-act="combo">🏛️ 콤보 궁전 · 이야기로 외우기</button>${ts.map((t, ti) => {
         const s = Palace.forkStats(t), pairs = Data.tree(t).pair.size;
         return `<button class="row-item" data-act="topic" data-t="${U.esc(t.name)}">
             <span class="num">${ti + 1}</span>
@@ -104,7 +112,10 @@ Palace.renderStreet = (el) => {
             <span class="block text-xs muted truncate">${U.esc(Data.place(t))} · 질문 ${t.chain.length} · 갈림길 ${s.total} · 숙련 ${s.known}${s.due ? ` · 복습 ${s.due}` : ''}</span></span>
             <i class="fas fa-chevron-right text-gray-300"></i></button>`;
     }).join('')}</div>`;
-    UI.bind(el, { topic: b => { location.hash = '#/palace/' + encodeURIComponent(b.dataset.t); } });
+    UI.bind(el, {
+        topic: b => { location.hash = '#/palace/' + encodeURIComponent(b.dataset.t); },
+        combo: () => { location.hash = '#/palace/combo'; }
+    });
 };
 
 Palace.renderTopic = (el, name) => {
@@ -124,6 +135,7 @@ Palace.renderTopic = (el, name) => {
                 <button class="btn btn-soft text-sm" data-act="flow">콤보 흐름</button>
             </div>
             <button class="btn btn-soft text-sm w-full mt-2" data-act="game"><i class="fas fa-gamepad"></i> 궁전 게임으로 걷기</button>
+            ${ComboPalace.find(t.name) ? '<button class="btn btn-soft text-sm w-full mt-2" data-act="combo">🏛️ 콤보 궁전 · 이야기로 외우기</button>' : ''}
         </div>
         <div class="sec-title">콤보 지도 (1번째 → 2번째 → 3번째)</div>
         <div class="card">${Palace.treeHtml(t)}</div>
@@ -152,6 +164,7 @@ Palace.renderTopic = (el, name) => {
         cards: () => { TTS.unlock(); location.hash = `#/palace/predict/${encodeURIComponent(t.name)}/cards`; },
         flow: () => { TTS.unlock(); location.hash = `#/palace/predict/${encodeURIComponent(t.name)}/flow`; },
         game: () => { TTS.unlock(); location.hash = `#/palace/game/${encodeURIComponent(t.name)}`; },
+        combo: () => { location.hash = `#/palace/combo/${encodeURIComponent(t.name)}/1`; },
         edit: b => ElementEditor.open(t, b.dataset.n, () => Palace.renderTopic(el, name))
     });
 };
