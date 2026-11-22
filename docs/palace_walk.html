@@ -1,0 +1,1908 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<!-- palace_walk 템플릿: palace_walk_build.py가 아래 DATA 자리에 palace_stories.txt + combos.txt 내용을 넣어 palace_walk.html을 만듭니다 -->
+<title>콤보 궁전 워크스루</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: full-bleed 3D palace as a guided film. Caption panel bottom, place label top-left, scene dots + list button top-right, topic list as a title overlay. Single dark HUD look by choice. */
+:root{
+  --glass: rgba(24,22,20,.80);
+  --ink: #f4efe7;
+  --ink-dim: #b9b0a3;
+  --line: rgba(255,240,220,.16);
+  --velvet: #6cbb90;
+  --sun: #f3c86b;
+  --body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --story: "Gowun Batang", "AppleMyungjo", "Batang", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#1b1815;color:var(--ink);font-family:var(--body);font-size:14px;overflow:hidden;-webkit-user-select:none;user-select:none}
+[hidden]{display:none!important}
+#app{position:relative;height:100%;width:100%;overflow:hidden;cursor:pointer}
+#app canvas{display:block}
+.panel{background:var(--glass);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hud{position:absolute;pointer-events:none}
+button{font-family:var(--body)}
+button:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+
+#tl{top:max(12px, env(safe-area-inset-top,0px));left:max(12px, env(safe-area-inset-left,0px));padding:9px 12px;max-width:calc(100% - 190px)}
+#tl .eyebrow{font-size:11px;letter-spacing:.08em;color:var(--ink-dim)}
+#tl h1{font-size:16px;margin:1px 0 0;font-weight:700;text-wrap:balance}
+#tl .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#tl .chips:empty{display:none}
+.chip{font-size:11.5px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);white-space:nowrap}
+
+#tr{top:max(12px, env(safe-area-inset-top,0px));right:max(12px, env(safe-area-inset-right,0px));display:flex;gap:8px;align-items:center;pointer-events:auto}
+#dots{display:flex;gap:6px;padding:10px 12px}
+#dots i{width:8px;height:8px;border-radius:50%;background:rgba(244,239,231,.25)}
+#dots i.on{background:var(--sun)}
+#dots i.done{background:rgba(243,200,107,.55)}
+#listBtn{font:600 12.5px var(--body);color:var(--ink);padding:8px 12px;cursor:pointer}
+
+#cap{left:50%;transform:translateX(-50%);bottom:max(16px, env(safe-area-inset-bottom,0px));width:min(640px, calc(100% - 32px));padding:14px 18px 12px}
+#lines{display:flex;flex-direction:column;gap:6px;font-family:var(--story);font-size:17px;line-height:1.7}
+#lines p{margin:0}
+#lines p.old{opacity:.42;font-size:14.5px}
+#lines b{color:var(--sun);font-weight:700}
+#sig{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-dim);min-height:1.5em}
+#sig .el{font-weight:700;color:var(--ink)}
+#sig .en{font:500 13px var(--mono);color:var(--velvet)}
+#hint{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 10px);font-size:12.5px;padding:5px 12px;border-radius:999px;background:var(--glass);border:1px solid var(--line);white-space:nowrap;opacity:0;transition:opacity .3s}
+#hint.show{opacity:1;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+
+#title{inset:0;display:grid;place-items:center;text-align:center;padding-inline:max(16px, env(safe-area-inset-left,0px)) max(16px, env(safe-area-inset-right,0px));background:radial-gradient(ellipse at center, rgba(20,18,16,.25), rgba(20,18,16,.72))}
+#title .eyebrow{font-size:12px;letter-spacing:.12em;color:var(--ink-dim)}
+#title h2{font-family:var(--story);font-size:clamp(28px, 6vw, 44px);margin:6px 0 10px;text-wrap:balance}
+#title p{color:var(--ink-dim);margin:0 0 18px;font-size:14px}
+#title .go{display:inline-block;font-weight:700;padding:10px 20px;border-radius:999px;background:var(--ink);color:#1b1815}
+
+#menu{position:absolute;inset:0;overflow:auto;cursor:default;background:rgba(20,18,16,.86);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);padding:max(20px, env(safe-area-inset-top,0px)) max(16px, env(safe-area-inset-right,0px)) max(20px, env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px))}
+#menu .in{max-width:760px;margin:0 auto}
+#menu .eyebrow{font-size:12px;letter-spacing:.12em;color:var(--ink-dim)}
+#menu h2{font-family:var(--story);font-size:clamp(24px, 5vw, 34px);margin:4px 0 6px}
+#menu p{color:var(--ink-dim);margin:0 0 16px;font-size:13.5px}
+#topics{display:grid;grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));gap:8px}
+#topics button{display:flex;gap:10px;align-items:center;text-align:left;color:var(--ink);background:rgba(40,36,32,.9);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-width:0}
+#topics button:hover{border-color:var(--sun)}
+#topics .n{font:500 12px var(--mono);color:var(--ink-dim);width:2ch;text-align:right;flex:none}
+#topics .tx{min-width:0}
+#topics b{display:block;font-size:14.5px}
+#topics span.sub{display:block;font-size:12px;color:var(--ink-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+@media (max-width:640px){
+  #lines{font-size:15px}
+  #lines p.old{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){#hint.show{animation:none}}
+</style>
+
+<div id="app">
+  <div class="hud panel" id="tl">
+    <div class="eyebrow" id="topicLabel"></div>
+    <h1 id="placeName"></h1>
+    <div class="chips" id="placeChips"></div>
+  </div>
+  <div class="hud" id="tr">
+    <button class="panel" id="listBtn">☰ 주제</button>
+    <div class="panel" id="dots"></div>
+  </div>
+  <div class="hud" id="title">
+    <div>
+      <div class="eyebrow" id="titleEyebrow"></div>
+      <h2 id="titleName"></h2>
+      <p id="titleSub"></p>
+      <span class="go">클릭해서 시작</span>
+    </div>
+  </div>
+  <div class="hud panel" id="cap" hidden>
+    <div id="hint">클릭하면 다음 장면</div>
+    <div id="lines"></div>
+    <div id="sig"></div>
+  </div>
+  <div id="menu" hidden>
+    <div class="in">
+      <div class="eyebrow">OPIc 돌발주제 · 기억의 궁전</div>
+      <h2>어느 궁전을 걸을까요?</h2>
+      <p>주제 하나가 궁전 하나, 공간 하나가 콤보 하나입니다. 클릭할 때마다 다음 공간으로 걸어갑니다.</p>
+      <div id="topics"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+const DATA = [{"topic":"가구","palace":"동네 가구 전시장","theme":"home","stations":[{"name":"거실 쇼룸 창가","bg":["🛋️ 거실 쇼룸","☀️ 햇살 창가"],"items":[{"key":"가구","type":"묘사","signal":"your favorite piece of furniture","emoji":"🪑","thing":"햇살 드는 구석의 초록 벨벳 안락의자","beat":"햇살 드는 구석의 {초록 벨벳 안락의자}가 너무 푹신해서 앉자마자","build":"armchair"},{"key":"사용","type":"루틴","signal":"how you use your furniture","emoji":"🛋️","thing":"사람이 대자로 뻗은 대형 L자 소파","beat":"몸이 튕겨 나가 옆 {L자 소파}에 대자로 뻗어 버린다.","build":"lsofa"},{"key":"과거현재","type":"비교","signal":"furniture in your childhood home","emoji":"🛏️","thing":"반은 연한 소나무, 반은 짙은 원목인 싱글침대","beat":"소파에서 기지개를 켜다 발로 맞은편 침대를 툭 차자, {싱글침대}가 반으로 쩍 갈라지며 한쪽은 어릴 적 연한 소나무, 한쪽은 지금의 짙은 원목으로 바뀐다.","build":"bed"}]},{"name":"수선·클리닝 코너","bg":["🧰 수선 코너","🧽 클리닝"],"items":[{"key":"가구","type":"묘사","signal":"your favorite piece of furniture","emoji":"📚","thing":"책이 넘쳐 흘러내리는 책장","beat":"{책이 넘쳐 흘러내리는 책장}에서 두꺼운 책 한 권이 떨어져","build":"shelf"},{"key":"과거현재","type":"비교","signal":"furniture in your childhood home","emoji":"🪵","thing":"통나무처럼 두꺼운 어릴 적 학생 책상","beat":"{어릴 적 두꺼운 학생 책상}에 쿵 박히는데, 그 옆엔 지금 쓰는 얇은 원목 책상이 나란히 놓여 있다.","build":"desks"},{"key":"문제","type":"경험","signal":"a problem with furniture","emoji":"🍷","thing":"아이보리 소파에 쏟아진 레드와인","beat":"충격에 책상 위 {레드와인 잔}이 엎어져 아이보리 소파 쿠션이 시뻘겋게 물들고, 나는 효소 세정제를 들고 톡톡 두드린다.","build":"ivory"}]}]},{"topic":"재활용","palace":"우리 아파트 분리수거장","theme":"concrete","stations":[{"name":"분리수거장 입구 요일 표지판","bg":["♻️ 분리수거장","🗓️ 수요일 배출"],"items":[{"key":"현황","type":"묘사","signal":"how recycling is practiced","emoji":"🗓️","thing":"\"수요일만 배출\" 요일 표지판","beat":"입구의 {\"수요일만 배출\" 요일 표지판}이 수요일 종소리에 팔을 쭉 뻗어","build":"r_daysign"},{"key":"재활용품","type":"묘사","signal":"kinds of things you recycle","emoji":"📦","thing":"납작하게 접은 택배 상자","beat":"내 손의 {납작하게 접은 택배 상자}를 휙 낚아챈다.","build":"r_flatbox"},{"key":"기억","type":"경험","signal":"a memorable recycling experience","emoji":"🧻","thing":"우유팩 30장으로 바꾼 두루마리 휴지","beat":"상자를 펼치자 안에서 예전에 우유팩 30장을 모아 바꿨던 {두루마리 휴지}가 데구루루 굴러 나온다.","build":"r_tissue"}]},{"name":"재질별 수거함 앞","bg":["🟦 플라스틱","🟨 캔·유리","🟩 종이"],"items":[{"key":"현황","type":"묘사","signal":"how recycling is practiced","emoji":"🚮","thing":"입 벌린 색색의 재질별 수거함","beat":"색색의 {재질별 수거함}이 입을 쩍 벌리고 \"캔은 이쪽!\" 외치자","build":"r_bins"},{"key":"재활용품","type":"묘사","signal":"kinds of things you recycle","emoji":"🥫","thing":"깨끗이 헹군 알루미늄 캔","beat":"내가 헹군 {알루미늄 캔}이 쏙 빨려 들어간다.","build":"r_can"},{"key":"어릴때","type":"비교","signal":"recycling when you were young","emoji":"🗞️","thing":"끈으로 묶은 '폐지 모으는 날' 신문 더미","beat":"캔이 떨어진 수거함 바닥에서 초등학교 '폐지 모으는 날'에 끈으로 묶어 갔던 {신문지 더미}가 용수철처럼 튀어 오른다.","build":"r_papers"}]},{"name":"경비실 앞","bg":["👮 경비실","🛒 고물상 가는 길"],"items":[{"key":"재활용품","type":"묘사","signal":"kinds of things you recycle","emoji":"🫙","thing":"헹군 잼 유리병","beat":"경비실 앞에서 {헹군 잼 유리병}을 들어 올리자,","build":"r_jar"},{"key":"어릴때","type":"비교","signal":"recycling when you were young","emoji":"🛒","thing":"빈 병 싣고 고물상 가던 리어카","beat":"옛날 동네 고물상으로 빈 병을 싣고 가던 {리어카}가 덜컹거리며 나타나 병을 냉큼 싣는다.","build":"r_cart"},{"key":"문제","type":"경험","signal":"a problem with recycling","emoji":"🗑️","thing":"\"수거 불가\" 스티커 붙은 쓰레기봉투","beat":"리어카가 급하게 꺾는 바람에 실려 있던 {\"수거 불가\" 스티커 붙은 쓰레기봉투}가 터지며 비닐과 음식물이 뒤섞여 쏟아진다.","build":"r_trashbag"}]},{"name":"단지 정문 수거 트럭 자리","bg":["🚛 수거 트럭","☕ 단지 앞 카페"],"items":[{"key":"수거변화","type":"비교","signal":"collection of recycling materials","emoji":"🚛","thing":"단지 정문까지 오는 분리수거 트럭","beat":"예전엔 내가 직접 고물상까지 끌고 가야 했는데, 이제는 {분리수거 트럭}이 단지 정문까지 와서 짐칸을 활짝 연다.","build":"r_truck"},{"key":"뉴스","type":"이슈","signal":"news story related to recycling","emoji":"📰","thing":"\"빨대·종이컵 금지 연기\" 신문","beat":"짐칸에서 {\"빨대·종이컵 금지 연기\" 신문}이 휙 날아와 얼굴에 철썩 붙고, 종이빨대를 잔뜩 사 둔 단지 앞 카페 사장님이 한숨을 쉰다.","build":"r_newspaper"}]},{"name":"관리사무소 게시판","bg":["📌 게시판","🛗 엘리베이터"],"items":[{"key":"인식변화","type":"비교","signal":"attitudes toward recycling changed","emoji":"📌","thing":"반은 빛바랜 \"협조 부탁\", 반은 빨간 \"위반 시 과태료\" 공지","beat":"게시판의 {반은 \"협조 부탁\", 반은 \"위반 시 과태료\" 공지}가 펄럭이다 핀이 빠져 열린 엘리베이터 안으로 날아든다.","build":"r_board"},{"key":"최근뉴스","type":"이슈","signal":"recent news about the environment","emoji":"📺","thing":"엘리베이터 모니터의 환경 속보","beat":"공지가 {엘리베이터 모니터}에 착 붙자 화면에 일회용품 규제 속보가 번쩍 뜬다.","build":"r_elevator"}]}]},{"topic":"산업","palace":"코엑스 전자제품 박람회","theme":"expo","stations":[{"name":"가전관 입구 식기세척기 부스","bg":["🏭 가전관","🍽️ 식기세척기"],"items":[{"key":"산업","type":"묘사","signal":"one industry that is well-known","emoji":"🍽️","thing":"버튼 하나로 도는 식기세척기","beat":"가전관 입구의 {식기세척기}가 버튼 하나에 윙 돌아가더니 문이 열리며","build":"i_dishwasher"},{"key":"기업","type":"묘사","signal":"one promising or famous company","emoji":"🐟","thing":"삼성 로고 찍힌 1938년 건어물 상자","beat":"1938년 {건어물 상자}가 튀어나오는데, 상자에 삼성 로고가 찍혀 있다.","build":"i_fishbox"},{"key":"성공과정","type":"경험","signal":"challenges this company faced","emoji":"💾","thing":"\"싸구려 → 세계 1위\" 메모리칩","beat":"상자 속 마른 생선이 반짝이는 {메모리칩}으로 변해 \"싸구려 → 세계 1위\" 트로피 위에 올라선다.","build":"i_chip"}]},{"name":"채용 박람회 부스","bg":["🪪 채용 부스","💻 IT·반도체"],"items":[{"key":"인기기업","type":"묘사","signal":"companies young people want to join","emoji":"🪪","thing":"대기업 사원증 목걸이","beat":"채용 부스 앞에서 대학생들이 {대기업 사원증 목걸이}를 받으려고 줄을 섰는데,","build":"i_badge"},{"key":"매력업계","type":"묘사","signal":"industry people find attractive","emoji":"🧲","thing":"천장의 \"IT·반도체\" 거대 자석","beat":"목걸이 줄이 천장의 {\"IT·반도체\" 거대 자석}에 끌려 줄줄이 빨려 올라간다.","build":"i_magnet"},{"key":"내진로노력","type":"경험","signal":"efforts you made for your career","emoji":"📜","thing":"클라우드 자격증과 6개월 인턴 수료증","beat":"자석에 내 가방까지 끌려가 열리면서 {클라우드 자격증과 6개월 인턴 수료증}이 펄럭이며 쏟아진다.","build":"i_certs"}]},{"name":"박람회 세미나실","bg":["🎤 세미나실","🏢 기업관"],"items":[{"key":"인기기업","type":"묘사","signal":"companies young people want to join","emoji":"🏢","thing":"\"취업 선호 1위\" 사옥 모형","beat":"무대 위 {\"취업 선호 1위\" 사옥 모형} 앞에","build":"i_hqmodel"},{"key":"진로노력","type":"묘사","signal":"efforts people make for careers","emoji":"📚","thing":"토익·코딩 책 더미","beat":"사람들이 쌓아 둔 {토익·코딩 책 더미}가 탑처럼 높아지다 와르르 무너진다.","build":"i_books"},{"key":"매력업계","type":"묘사","signal":"industry people find attractive","emoji":"💻","thing":"걸어 나오는 IT 업계 노트북 로봇","beat":"무너진 책 더미 속에서 {노트북 로봇}이 걸어 나와 \"요즘 다들 IT로 오고 싶어 해요\" 하고 손을 흔든다.","build":"i_robot"}]},{"name":"로봇청소기 체험존","bg":["📺 TV관","🧹 청소기 체험"],"items":[{"key":"관심업계비교","type":"비교","signal":"your industry three years ago","emoji":"📺","thing":"나란히 켜진 3년 전 TV와 올해 TV","beat":"체험존의 {3년 전 TV와 올해 TV}가 나란히 켜지자 두께 차이에 사람들이 웃는데,","build":"i_tvs"},{"key":"실망상품","type":"경험","signal":"did not meet the expectations","emoji":"🧹","thing":"구석에 처박혀 빙빙 도는 1세대 로봇청소기","beat":"올해 TV 광고 속 {1세대 로봇청소기}가 화면 밖으로 튀어나와 구석에 처박혀 빙빙 돈다.","build":"i_robovac"}]},{"name":"출구 홍보관","bg":["📄 이력서 데스크","👥 인기 부스"],"items":[{"key":"진로노력비교","type":"비교","signal":"career efforts five years ago","emoji":"📄","thing":"누렇게 바랜 5년 전 종이 이력서","beat":"출구 데스크의 {누렇게 바랜 5년 전 종이 이력서}가 바람에 날려 옆 노트북의 포트폴리오 화면에 철썩 붙는다.","build":"i_resume"},{"key":"관심업계","type":"이슈","signal":"industries people are interested in","emoji":"👥","thing":"인파가 몰린 스마트가전 부스","beat":"이력서를 떼려고 쫓아가다 {인파가 몰린 스마트가전 부스}에 휩쓸려 사람들 틈에 꽉 낀다.","build":"i_crowd"}]}]},{"topic":"음식점","palace":"역 앞 먹자골목","theme":"street","stations":[{"name":"역 출구 앞 버거킹 정문","bg":["🍔 BURGER KING","지하철 2번 출구","🍣 일식당"],"items":[{"key":"동네음식점","type":"묘사","signal":"favorite restaurant near your home","emoji":"🪧","thing":"\"집에서 걸어서 5분\" 버거킹 간판","beat":"지하철 출구를 나오자마자 보이는 {\"우리 집에서 걸어서 5분\" 버거킹 간판}이 빙글 돌며 문을 열어 준다.","build":"f_bksign"},{"key":"외국음식점","type":"묘사","signal":"ethnic or international menu","emoji":"🍔","thing":"와퍼 콤보 쟁반","beat":"카운터에서 늘 먹는 {와퍼 콤보 쟁반}을 받았는데,","build":"f_tray"},{"key":"외국최근","type":"경험","signal":"recently went to an international restaurant","emoji":"🍤","thing":"지난주 일식당 새우튀김","beat":"감자튀김 사이에 지난주 친구들과 일식당에서 먹었던 {통통한 새우튀김}이 꼬리를 파닥이며 끼어 있다.","build":"f_shrimp"}]},{"name":"고깃집 창가 테이블","bg":["🔥 우리동네 삼겹살"],"items":[{"key":"음식점","type":"묘사","signal":"a typical restaurant in your country","emoji":"🥓","thing":"불판 위 삼겹살","beat":"불판 위 {삼겹살}이 지글지글 타면서 연기가 확 치솟자,","build":"f_grill"},{"key":"이용순서","type":"루틴","signal":"what do you do first, second","emoji":"🛎️","thing":"테이블 호출벨","beat":"다급하게 {호출벨}을 \"띵동\" 누른다.","build":"f_bell"},{"key":"어릴때","type":"경험","signal":"a restaurant from your childhood","emoji":"🪑","thing":"구석의 낡은 아기 의자","beat":"그 소리에 구석에 있던 {낡은 아기 의자}가 삐걱삐걱 걸어와 내 옆에 앉고, 어릴 때 아빠가 고기를 잘게 잘라 주던 장면이 떠오른다.","build":"f_babychair"}]},{"name":"버거킹 뒤편 드라이브스루 창구","bg":["🚗 DRIVE THRU","배달 대기"],"items":[{"key":"배달음식점","type":"묘사","signal":"favorite take-out or delivery restaurant","emoji":"🚗","thing":"드라이브스루 포장 봉투","beat":"{드라이브스루 창구}에서 \"와퍼 포장이요!\" 하고 봉투를 받는데,","build":"f_drivethru"},{"key":"배달최근","type":"경험","signal":"recently ordered take-out food","emoji":"🍗","thing":"어젯밤 시킨 치킨 박스","beat":"봉투 바닥이 쭉 찢어지며 어젯밤 시켜 먹은 {치킨 박스}가 툭 떨어진다.","build":"f_chicken"},{"key":"배달행사","type":"경험","signal":"take-out for a special event","emoji":"🍕","thing":"고깔모자 쓴 생일 피자 탑","beat":"치킨 박스 뚜껑이 열리자 고깔모자를 쓴 {생일파티 피자 세 판}이 탑처럼 쑥쑥 솟아오른다.","build":"f_pizza"}]},{"name":"샐러드 가게와 김밥집 사이","bg":["🥗 SALAD","김밥 체인"],"items":[{"key":"건강식추세","type":"이슈","signal":"menus for health-conscious customers","emoji":"🥗","thing":"\"350kcal·단백질 30g\" 큰 숫자 메뉴판","beat":"샐러드 가게 메뉴판의 {\"350kcal\" 숫자}가 너무 커서 무게를 못 이기고 뚝 떨어져","build":"f_menu"},{"key":"체인지역비교","type":"비교","signal":"chain restaurants versus local ones","emoji":"⚖️","thing":"체인 김밥 vs 할머니 김밥 저울","beat":"옆 김밥집 {저울}을 쾅 누른다. 저울 왼쪽엔 어느 지점이나 똑같이 썰린 체인점 김밥, 오른쪽엔 굵기가 제각각인 할머니 김밥이 올라가 있다.","build":"f_scale"}]},{"name":"30년 된 노포 앞 대기줄","bg":["since 1994 · 경양식"],"items":[{"key":"외식변화","type":"비교","signal":"how eating out has changed","emoji":"🍽️","thing":"반은 돈가스 모형, 반은 키오스크인 진열장","beat":"노포 진열장 속 \"특별한 날에만 먹던\" {돈가스 모형}이 반쯤 키오스크 화면으로 바뀌더니 \"주문은 여기서 하세요\" 하고 말을 건다.","build":"f_display"},{"key":"언급요소","type":"이슈","signal":"what people say about restaurants","emoji":"⭐","thing":"\"별점 4.8 · 웨이팅 30분\" 입간판","beat":"깜짝 놀라 뒷걸음질 치다 {\"별점 4.8 · 웨이팅 30분\" 입간판}에 부딪히자, 줄 선 사람들이 \"맛도 가격도 분위기도 다 좋대\" 하고 수군거린다.","build":"f_aboard"}]},{"name":"역 앞 배달 라이더 대기석","bg":["🛵 라이더 쉼터","지하철 1번 출구"],"items":[{"key":"배달건강식","type":"이슈","signal":"healthy take-out and delivery options","emoji":"🍱","thing":"닭가슴살·현미 도시락","beat":"라이더 오토바이의 배달통이 열리며 {닭가슴살·현미 도시락}이 줄줄이 쏟아진다.","build":"f_lunchbox"},{"key":"배달트렌드","type":"이슈","signal":"latest trends in delivery food","emoji":"📱","thing":"\"도착까지 23분\" 배달앱 지도","beat":"도시락 뚜껑의 QR을 찍자 내 폰 {배달앱}에 \"도착까지 23분\" 지도가 뜨고, 저장된 우리 집 주소를 향해 오토바이 아이콘이 달려간다.","build":"f_phone"}]}]},{"topic":"모임","palace":"동네 호프집 거리","theme":"street","stations":[{"name":"호프집 단체석","bg":["🍻 호프","🐟 일식당"],"items":[{"key":"지역모임","type":"묘사","signal":"gatherings that happen where you live","emoji":"🍻","thing":"\"짠!\" 부딪치는 회식 맥주잔","beat":"단체석에서 {회식 맥주잔}을 \"짠!\" 부딪치자 거품이 넘쳐","build":"m_beers"},{"key":"있었던일","type":"경험","signal":"what happened from beginning to end","emoji":"🐟","thing":"친구 모임 일식당의 큰 생선 접시","beat":"옆 테이블 친구 모임의 {일식당 생선 접시} 위로 쏟아진다.","build":"m_fish"},{"key":"기억","type":"경험","signal":"something unexpected happened","emoji":"💊","thing":"손에 쥔 숙취해소제와 위장약","beat":"맥주에 젖은 생선까지 다 먹고 비틀거리다 정신을 차려 보니 손에 {숙취해소제와 위장약}이 쥐어져 있다.","build":"m_pills"}]},{"name":"파티룸 입구","bg":["🪩 파티룸","🎄 연말 파티"],"items":[{"key":"파티장소","type":"묘사","signal":"places people go for parties","emoji":"🪩","thing":"천장의 미러볼","beat":"파티룸 천장의 {미러볼}이 빙글빙글 돌며","build":"m_mirrorball"},{"key":"휴일파티","type":"경험","signal":"a recent holiday party","emoji":"🎄","thing":"전구 달린 크리스마스 트리","beat":"쏜 빛이 {크리스마스 트리}에 닿자 트리 전구가 펑펑 터진다.","build":"m_tree"},{"key":"파티준비","type":"경험","signal":"helped prepare for a party","emoji":"🎈","thing":"손에 든 풍선 펌프","beat":"깜깜해진 방에서 나는 {풍선 펌프}로 열심히 풍선을 불어 장식을 다시 채운다.","build":"m_pump"}]},{"name":"주민센터 앞","bg":["🏛️ 주민센터","회의실"],"items":[{"key":"과거현재","type":"비교","signal":"celebrations when you were a child","emoji":"📷","thing":"흑백 돌잔치 사진 옆 화려한 호텔 돌잔치 초대장","beat":"주민센터 벽의 {흑백 돌잔치 사진} 옆에 반짝이는 호텔 돌잔치 초대장이 붙어 있는데, 초대장이 너무 화려해서 사진 액자가 질투하듯 툭 떨어진다.","build":"m_photos"},{"key":"행사이슈","type":"이슈","signal":"issues people discussed about an event","emoji":"🔨","thing":"회의실 의사봉","beat":"떨어진 액자가 회의실 {의사봉}을 탕 내리치자 \"축제 예산이 너무 많다\"는 회의가 시작된다.","build":"m_gavel"}]},{"name":"동네 공영주차장","bg":["📢 마을회관","🅿️ 공영주차장"],"items":[{"key":"마을도시비교","type":"비교","signal":"small towns and big cities","emoji":"📢","thing":"마을회관 확성기와 같은 공지가 뜬 단체 카톡방","beat":"마을회관 {확성기}에서 \"오늘 저녁 모임 있습니다!\" 방송이 나오는데 내 폰 단체 카톡방에도 똑같은 공지가 동시에 뜬다.","build":"m_speaker"},{"key":"우려","type":"이슈","signal":"concerns about traffic, parking, noise","emoji":"🍾","thing":"취객이 걷어찬 빈 술병","beat":"방송 소리에 놀라 비틀대던 취객이 {빈 술병}을 걷어차 주차된 차에 쨍그랑 부딪친다.","build":"m_bottles"}]}]},{"topic":"식품(추정)","palace":"동네 대형마트","theme":"mart","stations":[{"name":"채소 코너","bg":["🥦 채소 코너","🛒 카트 보관소"],"items":[{"key":"건강식품","type":"묘사","signal":"what kinds of foods are healthy","emoji":"🥦","thing":"브로콜리 다발","beat":"채소 코너에서 {브로콜리 다발}을 카트에 넣자,","build":"g_broccoli"},{"key":"구매조리","type":"루틴","signal":"a local health food store","emoji":"🔍","thing":"카트 손잡이의 유통기한 돋보기","beat":"카트 손잡이에 달린 {유통기한 돋보기}가 저절로 날짜를 비춘다.","build":"g_magnifier"},{"key":"계기","type":"경험","signal":"how you found out about eating healthy","emoji":"🍱","thing":"엄마가 싸 준 채소·고기 도시락","beat":"돋보기 속에 어릴 때 매일 채소와 고기를 챙겨 주던 {엄마의 도시락}이 크게 비쳐 보인다.","build":"g_lunch"}]},{"name":"생선·유제품 코너","bg":["🐟 수산","🥛 유제품"],"items":[{"key":"건강식품","type":"묘사","signal":"what kinds of foods are healthy","emoji":"🐟","thing":"펄떡이는 고등어","beat":"수산 코너의 {고등어}가","build":"g_mackerel"},{"key":"계기","type":"경험","signal":"how you found out about eating healthy","emoji":"🥛","thing":"엄마가 매일 따라 주던 우유 컵","beat":"펄떡 뛰어올라 옆에 놓인 {엄마가 매일 따라 주던 우유 컵}을 엎어 버린다.","build":"g_milk"},{"key":"최근","type":"경험","signal":"last time you ate healthy food","emoji":"🥗","thing":"어제 점심에 먹은 샐러드 도시락","beat":"쏟아진 우유가 흘러가 냉장 진열대의 {어제 점심에 먹은 샐러드 도시락}을 하얗게 적신다.","build":"g_salad"}]},{"name":"즉석식품 시식 코너","bg":["🍲 시식 코너","🏪 편의점 코너"],"items":[{"key":"대표음식","type":"묘사","signal":"a traditional food in your country","emoji":"🍲","thing":"펄펄 끓는 김치찌개 뚝배기","beat":"시식 코너의 {김치찌개 뚝배기}가 펄펄 끓어 넘치며","build":"g_stew"},{"key":"일상음식","type":"묘사","signal":"food you usually eat every day","emoji":"🍙","thing":"편의점 삼각김밥","beat":"옆 진열대의 {삼각김밥}을 빨갛게 물들인다.","build":"g_onigiri"},{"key":"기억","type":"경험","signal":"memorable experience while eating","emoji":"🤢","thing":"배를 움켜쥔 채 약국으로 뛰어가는 나","beat":"배고파서 그 삼각김밥을 허겁지겁 삼켰더니 속이 꽉 막혀 {배를 움켜쥐고 약국으로 뛰어가는 나}가 된다.","build":"g_pharmacy"}]},{"name":"계산대·배송 데스크","bg":["📦 새벽배송","💳 계산대"],"items":[{"key":"구매변화","type":"비교","signal":"food shopping changed over 20 years","emoji":"📦","thing":"산더미처럼 쌓인 새벽 배송 신선식품 상자","beat":"계산대 옆에 {새벽 배송 신선식품 상자}가 산더미처럼 쌓여 있고 장바구니 든 손님은 거의 없다.","build":"g_boxes"},{"key":"오염뉴스","type":"이슈","signal":"food scare stories in the news","emoji":"🧅","thing":"대장균 뉴스에 나온 썬 양파","beat":"상자 하나가 터지며 {대장균 뉴스에 나온 썬 양파}가 쏟아지고, 계산대 TV에서 \"햄버거 판매 중단\" 속보가 흘러나온다.","build":"g_onion"}]}]},{"topic":"건강","palace":"한강공원 운동 코스","theme":"park","stations":[{"name":"공원 입구 매점","bg":["🏪 매점","🏃 러닝 트랙"],"items":[{"key":"건강음식","type":"묘사","signal":"what kinds of foods are healthy","emoji":"🍠","thing":"군고구마와 삶은 달걀","beat":"매점에서 산 {군고구마와 삶은 달걀}을 먹자 힘이 솟아","build":"h_sweetpotato"},{"key":"건강루틴","type":"루틴","signal":"things you do to stay healthy","emoji":"👟","thing":"저절로 달리는 조깅화","beat":"신고 있던 {조깅화}가 저절로 트랙을 달리기 시작한다.","build":"h_shoes"},{"key":"과거현재","type":"비교","signal":"views on health and exercise then and now","emoji":"⌚","thing":"옛날 바늘 체중계 그림과 오늘 걸음 수를 띄운 스마트워치","beat":"한 바퀴 돌고 오니 손목의 {스마트워치}가 옛날 바늘 체중계 그림과 오늘 걸음 수를 나란히 보여 준다.","build":"h_watch"}]},{"name":"공원 맞은편 동네 마트","bg":["🛒 동네 마트","🍱 반찬 코너"],"items":[{"key":"식료품점","type":"묘사","signal":"health food store in your neighborhood","emoji":"🛒","thing":"채소부터 해산물까지 가득한 장바구니","beat":"마트 입구 {채소 가득한 장바구니}에서","build":"h_basket"},{"key":"식습관","type":"묘사","signal":"eating habits of healthy people","emoji":"🍱","thing":"칸칸이 나뉜 식판","beat":"당근이 튀어나와 계산대 옆 {칸칸이 나뉜 식판}의 빈칸에 쏙 들어간다.","build":"h_tray"},{"key":"과거현재","type":"비교","signal":"views on health and exercise then and now","emoji":"📺","thing":"화면을 반씩 쓰는 옛날 아침 건강 프로와 유튜브 건강 채널","beat":"식판이 가득 차자 옆 {TV}가 켜지며 옛날 아침 건강 프로그램과 요즘 유튜브 건강 채널이 화면을 반씩 나눠 쓴다.","build":"h_tv"}]},{"name":"강변 요가 데크","bg":["🧘 요가 데크","🌊 강변"],"items":[{"key":"건강한사람","type":"묘사","signal":"a healthy person you know","emoji":"🏅","thing":"엄마 목에 걸린 등산 완주 메달","beat":"데크 위에서 {엄마가 목에 건 등산 완주 메달}이 햇빛에 번쩍여 눈을 감았더니,","build":"h_medal"},{"key":"새시도","type":"경험","signal":"tried something new for your health","emoji":"🧘","thing":"매일 아침 켜는 명상 앱","beat":"귀에서 {아침 명상 앱}이 \"숨을 들이쉬세요\" 하고 속삭인다.","build":"h_meditation"},{"key":"건강행동","type":"경험","signal":"something you did to improve your health","emoji":"📵","thing":"주말엔 꺼 두는 휴대폰","beat":"명상이 끝나자 앱이 \"주말엔 전원 끄기\" 알림을 띄우고 {휴대폰 화면}이 스르르 꺼진다.","build":"h_phoneoff"}]},{"name":"공원 대형 전광판","bg":["🪑 벤치","🖥️ 전광판"],"items":[{"key":"세대인식","type":"비교","signal":"your parents' generation","emoji":"🩺","thing":"벤치 위 청진기","beat":"벤치 위 {청진기}가 \"아버지 세대는 아플 때만, 우리는 정기검진 때마다\" 하고 두 번 뛰는 심장 소리를 낸다.","build":"h_stetho"},{"key":"뉴스","type":"이슈","signal":"a recent news story about health","emoji":"🌡️","thing":"\"폭염 40도·응급실 급증\" 전광판 온도계","beat":"그 소리가 커지며 공원 {전광판 온도계}가 \"폭염 40도·응급실 급증\"을 띄우며 빨갛게 치솟는다.","build":"h_thermo"}]},{"name":"공원 끝 대학병원 앞","bg":["🏥 대학병원","🚑 응급실"],"items":[{"key":"유지방법비교","type":"비교","signal":"how people kept fit in the past","emoji":"📼","thing":"광장 스피커의 국민체조 카세트테이프","beat":"병원 앞 광장 스피커에서 {국민체조 카세트테이프}가 돌아가는데 사람들은 체조 대신 휴대폰 홈트 영상을 따라 한다.","build":"h_tape"},{"key":"사건","type":"이슈","signal":"a recent event involving health","emoji":"🏥","thing":"\"전공의 사직으로 진료 불가\" 붙은 응급실 문","beat":"테이프가 늘어지며 \"삐—\" 소리를 내자 {응급실 문}이 쾅 닫히고 \"전공의 사직으로 진료 불가\" 안내문이 붙는다.","build":"h_erdoor"}]}]},{"topic":"지형","palace":"부산 바닷가와 국제여객터미널","theme":"beach","stations":[{"name":"해운대 해변 입구 지도판","bg":["🗺️ 해변 안내도","🏔️ 장산 등산로"],"items":[{"key":"지형","type":"묘사","signal":"describe your country's geography","emoji":"🏔️","thing":"산이 불쑥 솟는 입체 한반도 지도","beat":"해변 입구 {입체 한반도 지도}에서 산들이 불쑥 솟아오르자,","build":"t_map"},{"key":"야외활동","type":"묘사","signal":"outdoor activities popular in your country","emoji":"🥾","thing":"지도 위 산을 오르는 등산객과 등산 스틱","beat":"등산객들이 {등산 스틱}을 짚고 지도 위 봉우리를 오르기 시작한다.","build":"t_hiker"},{"key":"어릴때","type":"경험","signal":"an early memory of your country's geography","emoji":"🪣","thing":"빨간 모래놀이 양동이","beat":"등산 스틱 끝에 걸려 모래 속에서 어릴 때 가족과 바닷가에서 쓰던 {빨간 모래놀이 양동이}가 딸려 올라온다.","build":"t_bucket"}]},{"name":"해변 모래사장","bg":["🏖️ 해수욕장","🛖 바닷가 오두막"],"items":[{"key":"지형","type":"묘사","signal":"describe your country's geography","emoji":"🌊","thing":"반도 모양 모래성","beat":"모래사장의 {반도 모양 모래성}에 파도가 밀려와 성을 무너뜨리자,","build":"t_sandcastle"},{"key":"좋아한장소","type":"경험","signal":"favorite place when you were young","emoji":"⛱️","thing":"빽빽하게 꽂힌 해수욕장 파라솔","beat":"모래가 쏟아지며 어릴 때 가장 좋아했던 해수욕장의 {빽빽한 파라솔}이 줄줄이 솟아난다.","build":"t_parasols"},{"key":"가본장소","type":"경험","signal":"a memorable time visiting nature","emoji":"🛖","thing":"가족과 묵은 바닷가 오두막","beat":"파라솔 사이로 몇 년 전 가족과 묵었던 {바닷가 오두막}이 보이고 굴뚝에서 해산물 바비큐 냄새가 난다.","build":"t_cottage"}]},{"name":"국제여객터미널 대합실","bg":["⛴️ 국제여객터미널","🎎 기념품점"],"items":[{"key":"이웃국가","type":"묘사","signal":"people and traditions of a neighboring country","emoji":"🎎","thing":"고개를 까딱이는 일본 전통 인형","beat":"기념품점의 {일본 전통 인형}이 고개를 까딱하며 \"한국 사람들은 쉬는 날 뭐 해요?\" 묻자,","build":"t_doll"},{"key":"여가활동","type":"묘사","signal":"popular free time activities","emoji":"🍺","thing":"쉬는 날 들어 올리는 맥주잔","beat":"옆 사람들이 {맥주잔}을 들어 건배한다.","build":"m_beers"},{"key":"가본장소","type":"경험","signal":"a memorable time visiting nature","emoji":"🦀","thing":"가족 여행 때 먹은 꽃게","beat":"맥주 거품이 튀어 냉장고 문이 열리고 몇 년 전 가족 여행 때 먹었던 {꽃게}가 집게를 딱딱거리며 기어 나온다.","build":"t_crab"}]},{"name":"터미널 전망대","bg":["🔭 전망대","⛩️ 바다 건너"],"items":[{"key":"이웃국가","type":"묘사","signal":"people and traditions of a neighboring country","emoji":"⛩️","thing":"망원경 너머 일본 신사의 붉은 기둥","beat":"전망대 망원경으로 바다 건너 {일본 신사의 붉은 기둥}을 보는데,","build":"t_torii"},{"key":"좋아한장소","type":"경험","signal":"favorite place when you were young","emoji":"🐚","thing":"어릴 때 좋아한 해수욕장에서 주운 소라 껍데기","beat":"기둥 꼭대기에서 어릴 때 좋아했던 해수욕장의 {소라 껍데기}가 떨어져 내 손바닥에 쏙 들어온다.","build":"t_shell"},{"key":"10년변화","type":"비교","signal":"changed over the past ten years","emoji":"📆","thing":"휘리릭 넘어가는 10년치 달력","beat":"소라를 귀에 대자 파도 소리 대신 {10년치 달력}이 휘리릭 넘어가는 소리가 나며 지난 10년 동안 바뀐 우리나라가 스쳐 간다.","build":"t_calendar"}]},{"name":"터미널 출국장","bg":["✈️ 출국장","📜 역사 전시관"],"items":[{"key":"국가관계","type":"이슈","signal":"relationship with other countries","emoji":"✈️","thing":"텅 비었다가 전부 '매진'이 된 한일 항공편 전광판","beat":"출국장 {한일 항공편 전광판}이 몇 년 전 불매운동 땐 텅 비어 있다가 지금은 전부 '매진'으로 바뀌어 번쩍인다.","build":"t_flightboard"},{"key":"역사사건","type":"이슈","signal":"a specific historic event","emoji":"📜","thing":"유리관 속 1953 정전협정 두루마리","beat":"전광판 아래 유리관 속 {1953 정전협정 두루마리}가 스르르 펼쳐지며 \"휴전일 뿐, 평화조약 아님\"이라는 글씨가 드러난다.","build":"t_armistice"}]}]},{"topic":"인터넷","palace":"역 앞 PC방","theme":"pcbang","stations":[{"name":"PC방 입구 카운터","bg":["🖥️ PC방 카운터","🥤 음료 냉장고"],"items":[{"key":"사람들용도","type":"묘사","signal":"what people usually do online","emoji":"🔍","thing":"맛집·영업시간·여행 정보가 꽉 찬 검색창","beat":"카운터 모니터의 {검색창}에 손님들이 맛집·영업시간·여행 정보를 동시에 쳐 넣자 화면이 부풀어 내 휴대폰 속으로 튀어 들어간다.","build":"n_search"},{"key":"내용도","type":"루틴","signal":"your usual habits online","emoji":"🌤️","thing":"눈 뜨자마자 보는 날씨·뉴스 헤드라인","beat":"휴대폰엔 매일 아침 눈 뜨자마자 보는 {날씨와 뉴스 헤드라인}이 뜨는데,","build":"n_headline"},{"key":"초창기","type":"경험","signal":"first experience surfing the internet","emoji":"☎️","thing":"\"삐— 지지직\" 전화 모뎀","beat":"갑자기 화면이 멈추며 옛날 {전화 모뎀}처럼 \"삐— 지지직\" 접속음이 울린다.","build":"n_modem"}]},{"name":"1번 자리","bg":["🎧 1번 자리","🖱️ 게이밍존"],"items":[{"key":"내용도","type":"루틴","signal":"your usual habits online","emoji":"💬","thing":"아침부터 수십 개 쌓인 메신저 알림","beat":"1번 자리 모니터에 {메신저 알림}이 수십 개 쌓이다 넘쳐서","build":"n_alerts"},{"key":"웹사이트","type":"묘사","signal":"your favorite website","emoji":"▶️","thing":"유튜브 빨간 재생 버튼","beat":"옆 {유튜브 빨간 재생 버튼}을 꾹 눌러 버린다.","build":"n_youtube"},{"key":"초창기","type":"경험","signal":"first experience surfing the internet","emoji":"⏳","thing":"한참 빙글빙글 도는 모래시계 커서","beat":"영상이 재생되려는 순간 화면 가운데 옛날 인터넷처럼 {모래시계 커서}가 한참 동안 빙글빙글 돈다.","build":"n_hourglass"}]},{"name":"구석 프린터 자리","bg":["🖨️ 프린터","📂 자료실"],"items":[{"key":"내용도","type":"루틴","signal":"your usual habits online","emoji":"🏦","thing":"이체 완료 뜬 모바일 뱅킹 화면","beat":"휴대폰으로 {모바일 뱅킹} 이체를 누르자","build":"n_banking"},{"key":"초창기","type":"경험","signal":"first experience surfing the internet","emoji":"🖥️","thing":"느릿느릿 한 줄씩 그리는 뚱뚱한 브라운관 모니터","beat":"'완료' 소리와 함께 구석의 {뚱뚱한 브라운관 모니터}가 켜지며 웹페이지를 한 줄씩 느릿느릿 그린다.","build":"n_crt"},{"key":"리서치","type":"경험","signal":"internet for a research project","emoji":"📑","thing":"포스트잇 잔뜩 붙은 보고서","beat":"다 그려진 페이지가 프린터로 출력되어 {포스트잇 잔뜩 붙은 보고서}가 되어 쏟아진다.","build":"n_report"}]},{"name":"대형 스크린 좌석","bg":["📽️ 대형 스크린","🔌 충전 존"],"items":[{"key":"동영상","type":"묘사","signal":"videos you watch online","emoji":"🍜","thing":"침 고이는 먹방 영상","beat":"대형 스크린의 {먹방 영상} 속 라면이 너무 맛있어 보여 침을 흘리며","build":"n_mukbang"},{"key":"일상","type":"루틴","signal":"what you do online every day","emoji":"🔋","thing":"충전 케이블 꽂고 하루 종일 켜 둔 휴대폰","beat":"{충전 케이블 꽂힌 휴대폰}으로도 하루 종일 같은 영상을 튼다.","build":"n_charging"},{"key":"기억동영상","type":"경험","signal":"a memorable video online","emoji":"🐱","thing":"피아노 치는 고양이 영상","beat":"케이블이 과열되며 화면이 바뀌더니 예전에 보고 배꼽 잡았던 {피아노 치는 고양이}가 건반을 쾅쾅 두드린다.","build":"n_catpiano"}]},{"name":"휴게실 소파","bg":["🛋️ 휴게실","🗓️ 벽 일력"],"items":[{"key":"동영상","type":"묘사","signal":"videos you watch online","emoji":"🎞️","thing":"끝없이 넘기는 숏폼 영상","beat":"소파에서 {숏폼 영상}을 넘기다 손가락이 미끄러져,","build":"n_shorts"},{"key":"기억동영상","type":"경험","signal":"a memorable video online","emoji":"🐶","thing":"프라이팬 뒤집는 요리하는 강아지 영상","beat":"예전에 친구들과 돌려 봤던 {요리하는 강아지 영상}이 튀어나온다.","build":"n_dogcook"},{"key":"어제","type":"경험","signal":"what you did online yesterday","emoji":"🗓️","thing":"떨어진 어제 날짜 일력","beat":"강아지가 프라이팬을 뒤집는 순간 벽의 {어제 날짜 일력}이 떨어지며 어제 밤새 본 검색 기록이 줄줄이 떠오른다.","build":"n_daycal"}]},{"name":"PC방 출구","bg":["🚪 출구","👵 손자와 할머니"],"items":[{"key":"우려","type":"이슈","signal":"concerns about security and privacy","emoji":"🎣","thing":"낚싯바늘처럼 튀어나온 \"택배 주소 확인\" 피싱 문자","beat":"출구 앞에서 {\"택배 주소 확인\" 피싱 문자}가 낚싯바늘처럼 화면 밖으로 튀어나와 내 지갑을 걸어 끌어당긴다.","build":"n_phishing"},{"key":"연령차이","type":"비교","signal":"different age groups","emoji":"👵","thing":"큰 글씨 폰 든 할머니와 막아서는 10대 손자","beat":"옆의 {큰 글씨 폰을 든 할머니}는 그 문자를 그대로 누르려 하고, 10대 손자가 \"할머니 그거 사기야!\" 하며 잽싸게 막는다.","build":"n_grandma"}]}]},{"topic":"전화기","palace":"동네 휴대폰 대리점","theme":"mart","stations":[{"name":"대리점 진열대","bg":["📱 신제품 진열대","💳 결제 카운터"],"items":[{"key":"기능","type":"묘사","signal":"like most about your phone","emoji":"📸","thing":"플래시 터지는 최신폰 카메라 렌즈","beat":"진열대 최신폰의 {카메라 렌즈}가 플래시를 '펑' 터뜨리자,","build":"p_camera"},{"key":"용도","type":"루틴","signal":"technology you use every day","emoji":"💳","thing":"\"결제 완료!\" 울리는 간편결제 단말기","beat":"그 빛에 카운터의 {간편결제 단말기}가 \"결제 완료!\" 하고 울린다.","build":"p_payment"},{"key":"첫전화기비교","type":"비교","signal":"the first phone you used","emoji":"🧱","thing":"통화·문자만 되던 벽돌 같은 첫 휴대폰","beat":"영수증 대신 단말기에서 통화·문자만 되던 묵직한 {벽돌 같은 첫 휴대폰}이 툭 튀어나온다.","build":"p_brick"}]},{"name":"수리 접수 창구","bg":["🔧 수리 접수","🔋 배터리 교체"],"items":[{"key":"기능","type":"묘사","signal":"like most about your phone","emoji":"🎧","thing":"무선 이어폰으로 듣는 음악 앱","beat":"수리 창구에서 {무선 이어폰}으로 음악을 듣다 한 짝이 떨어져","build":"p_earbuds"},{"key":"첫전화기비교","type":"비교","signal":"the first phone you used","emoji":"🔢","thing":"'딸깍' 열리는 숫자 키패드 폴더폰","beat":"진열된 {숫자 키패드 폴더폰} 버튼을 '딸깍' 누른다.","build":"p_flip"},{"key":"문제","type":"경험","signal":"battery problems or other services","emoji":"🪫","thing":"빨간 방전 배터리 아이콘","beat":"폴더폰이 열리며 빨간 {방전 배터리 아이콘}이 뜨고, 밖에서 폰이 꺼져 아무것도 못 했던 그날처럼 내 폰 화면도 깜깜해진다.","build":"p_battery"}]},{"name":"상담 테이블","bg":["🪑 상담석","🚰 정수기"],"items":[{"key":"통화주제","type":"묘사","signal":"talk about on the phone","emoji":"💬","thing":"\"오늘 차 막혀 죽는 줄!\" 부풀어 오르는 수다 말풍선","beat":"상담 테이블 위로 친구와의 {수다 말풍선}이 \"오늘 차 막혀 죽는 줄!\" 하고 부풀어 오르다 펑 터지며 거품이 된다.","build":"p_talkbubble"},{"key":"통화습관","type":"루틴","signal":"routine of talking on the phone","emoji":"🧽","thing":"어깨에 폰 끼우고 하는 설거지","beat":"그 거품으로 나는 어깨에 폰을 낀 채 {설거지}를 계속하는데,","build":"p_dishes"},{"key":"기억","type":"경험","signal":"a memorable phone call","emoji":"📨","thing":"오래전 잊지 못할 음성 메시지","beat":"젖은 손에 눌린 폰에서 오래전 잊지 못할 {음성 메시지}가 재생된다.","build":"p_voicemail"}]},{"name":"신제품 체험대","bg":["🆕 체험대","📦 재고 창고"],"items":[{"key":"통화주제","type":"묘사","signal":"talk about on the phone","emoji":"🔗","thing":"친구가 보낸 틱톡 링크","beat":"체험대 화면에서 친구가 보낸 {틱톡 링크}를 누르자 링크가 줄처럼 늘어나 나를 끌고,","build":"p_tiktok"},{"key":"통화습관","type":"루틴","signal":"routine of talking on the phone","emoji":"🚶","thing":"걸으면서 하는 부모님과 30분 통화","beat":"나는 부모님과 {걸으면서 30분 통화}를 하며 매장을 빙빙 돈다.","build":"p_walkcall"},{"key":"기종선택","type":"경험","signal":"how did you choose your phone","emoji":"📦","thing":"유튜브 비교 영상이 재생되는 새 갤럭시 상자","beat":"그러다 발에 걸린 {새 갤럭시 상자}가 열리며 밤새 본 유튜브 비교 영상이 상자 안에서 재생된다.","build":"p_galaxy"}]},{"name":"대리점 출입문","bg":["🚪 출입문","🏫 학교 앞 길"],"items":[{"key":"이용변화","type":"비교","signal":"cell phones five years ago","emoji":"🕰️","thing":"5년 전 느린 폰이 든 타임캡슐","beat":"출입문 옆 {타임캡슐}이 열리며 5년 전 검색만 느리게 되던 폰이 나오는데, 꺼내자마자 5G 폰으로 변해 영상과 메신저가 한꺼번에 쏟아진다.","build":"p_capsule"},{"key":"과다사용","type":"이슈","signal":"face-to-face communication skills","emoji":"🐢","thing":"고개 푹 숙인 거북목 청소년들","beat":"소리에 몰려든 청소년들이 모두 {거북목}으로 고개를 푹 숙인 채 서로 한마디도 안 한다.","build":"p_turtles"}]}]},{"topic":"기술","palace":"용산 전자상가","theme":"mart","stations":[{"name":"상가 입구","bg":["🏬 전자상가 입구","📲 키오스크"],"items":[{"key":"기술","type":"묘사","signal":"technology people typically use","emoji":"📲","thing":"사람들이 줄줄이 폰을 대는 QR 키오스크","beat":"입구 {QR 키오스크}에 사람들이 줄줄이 폰을 갖다 대자,","build":"k_kiosk"},{"key":"내기술","type":"묘사","signal":"technology you use every day","emoji":"📱","thing":"일정·결제·메신저 앱이 한꺼번에 열린 내 스마트폰","beat":"키오스크가 내 {스마트폰}까지 끌어당겨 일정·결제·메신저 앱을 한꺼번에 열어 젖힌다.","build":"k_myphone"},{"key":"과거현재","type":"비교","signal":"an early memory about technology","emoji":"☎️","thing":"굴러 나오는 통화·문자만 되던 첫 휴대폰","beat":"폰이 너무 바빠 진동하다 바닥에 떨어지자 통화·문자만 되던 묵직한 {첫 휴대폰}이 옆에서 \"나 때는 이거면 됐어\" 하며 굴러 나온다.","build":"p_brick"}]},{"name":"상가 안 수리점","bg":["🔧 수리점","🚕 택시 승강장"],"items":[{"key":"기술","type":"묘사","signal":"technology people typically use","emoji":"🧭","thing":"길 안내하는 내비게이션 화면","beat":"수리점 벽의 {내비게이션 화면}이 길을 안내하다","build":"k_navi"},{"key":"과거현재","type":"비교","signal":"an early memory about technology","emoji":"📖","thing":"툭 떨어진 두꺼운 종이 지도책","beat":"갑자기 화면에서 {두꺼운 종이 지도책}이 툭 떨어지며 \"옛날엔 이거 보고 다녔지\" 하고 펼쳐진다.","build":"k_atlas"},{"key":"문제","type":"경험","signal":"our dependence on technology","emoji":"🚕","thing":"폰이 꺼져 잡지도 못하고 떠나 버린 택시","beat":"지도책 사이에서 배터리 30%였던 내 폰이 꺼지는 바람에 {잡지도 못하고 떠나 버린 택시}가 끼익 소리를 내며 튀어나온다.","build":"k_taxi"}]}]},{"topic":"날씨","palace":"동네 기상관측소 언덕","theme":"park","stations":[{"name":"언덕길 입구 사계절 나무","bg":["🌳 언덕길 입구","🌫️ 회색 하늘"],"items":[{"key":"날씨계절","type":"묘사","signal":"the weather in your country","emoji":"🌸","thing":"벚꽃·초록잎·단풍·눈이 한꺼번에 달린 나무","beat":"입구의 {사계절 나무}가 벚꽃·초록잎·단풍·눈을 한꺼번에 우수수 떨어뜨리자,","build":"w_tree"},{"key":"오늘날씨","type":"묘사","signal":"weather where you are today","emoji":"🌨️","thing":"질척한 진눈깨비 슬러시","beat":"바닥에서 뒤섞여 오늘 같은 {질척한 진눈깨비 슬러시}가 된다.","build":"w_slush"},{"key":"극단날씨","type":"경험","signal":"severe weather caused problems","emoji":"🌀","thing":"하늘로 솟구치는 태풍","beat":"슬러시가 소용돌이치며 점점 커지더니 작년 강을 넘치게 했던 {태풍}이 되어 하늘로 솟구친다.","build":"w_typhoon"}]},{"name":"관측소 백엽상 앞","bg":["🏠 백엽상","🪟 관측실 창"],"items":[{"key":"날씨계절","type":"묘사","signal":"the weather in your country","emoji":"📅","thing":"\"영하 10도!\" 찬바람 뿜는 사계절 달력","beat":"백엽상에 걸린 {사계절 달력}이 겨울 장에서 \"영하 10도!\" 하고 찬바람을 뿜어 대자,","build":"w_calendar"},{"key":"오늘날씨","type":"묘사","signal":"weather where you are today","emoji":"☕","thing":"담요 두르고 마시는 뜨거운 커피","beat":"나는 담요를 두르고 {뜨거운 커피}를 후후 분다.","build":"w_coffee"},{"key":"과거현재","type":"비교","signal":"weather changed over time","emoji":"⛄","thing":"유리창에 그렸다 금세 녹는 눈사람","beat":"커피 김이 서린 유리창에 손가락으로 그린 {어릴 적 눈사람}이 요즘 더위에 금세 녹아내린다.","build":"w_snowman"}]},{"name":"관측소 옥상","bg":["🍉 옥상 좌판","🌡️ 대형 온도계"],"items":[{"key":"날씨계절","type":"묘사","signal":"the weather in your country","emoji":"🍉","thing":"쩍 쪼갠 여름 수박","beat":"옥상 좌판에서 여름 {수박}을 쪼개자,","build":"w_watermelon"},{"key":"과거현재","type":"비교","signal":"weather changed over time","emoji":"🔥","thing":"어릴 땐 없던 40도까지 치솟은 대형 온도계","beat":"너무 더워서 옆 {대형 온도계}의 빨간 기둥이 어릴 때는 없던 40도까지 쭉 솟구친다.","build":"w_thermometer"},{"key":"극단날씨","type":"경험","signal":"severe weather caused problems","emoji":"🌊","thing":"차들이 잠기는 홍수","beat":"온도계가 펑 터지며 쏟아진 빨간 물이 불어나 거리의 차들이 잠기는 {홍수}가 된다.","build":"w_flood"}]}]},{"topic":"교통","palace":"서울역 환승센터","theme":"marble","stations":[{"name":"지하철 개찰구","bg":["🚌 버스 환승장","🚇 지하철 개찰구"],"items":[{"key":"교통수단","type":"묘사","signal":"how people typically get around","emoji":"🚌","thing":"사람이 우르르 쏟아지는 출근길 만원 버스","beat":"출근 시간 {만원 버스}에서 사람들이 우르르 쏟아져 개찰구로 밀려가고,","build":"v_bus"},{"key":"내교통","type":"루틴","signal":"transportation do you use","emoji":"💳","thing":"'삑' 찍는 내 교통카드","beat":"나도 떠밀리며 {교통카드}를 '삑' 찍는다.","build":"v_card"},{"key":"어릴때","type":"비교","signal":"travel when you were a child","emoji":"🚂","thing":"덜컹대다 KTX에 추월당하는 무궁화호","beat":"개찰구 문이 열리자 그 너머로 어릴 때 타던 {느린 무궁화호}가 덜컹덜컹 들어오다 옆 선로의 KTX에 순식간에 추월당한다.","build":"v_trains"}]},{"name":"서울역 앞 고속도로 진입로","bg":["🛣️ 고속도로 진입로","🚦 신호등"],"items":[{"key":"교통수단","type":"묘사","signal":"how people typically get around","emoji":"🚗","thing":"도로를 꽉 채운 자가용 행렬","beat":"진입로를 {꽉 채운 자가용 행렬} 사이에서","build":"v_cars"},{"key":"어릴때","type":"비교","signal":"travel when you were a child","emoji":"🗺️","thing":"차창 밖으로 펄럭이는 아빠의 종이 지도","beat":"어릴 때 아빠가 보던 {종이 지도}가 차창 밖으로 펄럭이며 날아다닌다.","build":"v_map"},{"key":"문제","type":"경험","signal":"a transportation problem you faced","emoji":"🚦","thing":"빨간불에 꼼짝 않는 명절 귀성길 정체","beat":"지도가 신호등에 착 감기자 {빨간불에 멈춘 명절 귀성길 정체}가 꼼짝도 안 하고, 2시간 반 갇힌 나는 멀미가 난다.","build":"v_traffic"}]}]},{"topic":"패션","palace":"명동 쇼핑거리","theme":"street","stations":[{"name":"명동 입구 쇼윈도","bg":["👔 정장 매장","👕 캐주얼 매장"],"items":[{"key":"패션","type":"묘사","signal":"clothes people typically wear","emoji":"👔","thing":"넥타이 풀고 캐주얼로 갈아입는 정장 마네킹","beat":"쇼윈도의 {정장 마네킹}이 넥타이를 풀고 캐주얼로 갈아입더니","build":"s_mannequin"},{"key":"내스타일","type":"묘사","signal":"what are you wearing today","emoji":"👕","thing":"\"오늘 날씨엔 이거지\" 던져 준 밝은 반팔 티","beat":"내게 {밝은 반팔 티}를 던지며 \"오늘 날씨엔 이거지\" 한다.","build":"s_tshirt"},{"key":"과거현재","type":"비교","signal":"popular when you were younger","emoji":"👖","thing":"길게 쏟아지는 촌스러운 나팔바지","beat":"티를 받아 들자 그 안에서 어릴 때 입던 촌스러운 {나팔바지}가 길게 쏟아져 나온다.","build":"s_bellbottom"}]},{"name":"신발 가게 앞","bg":["👞 신발 가게","📺 패션 채널 화면"],"items":[{"key":"패션","type":"묘사","signal":"clothes people typically wear","emoji":"🧣","thing":"바람에 날아가는 쇼윈도 겨울 목도리","beat":"신발 가게 앞 {겨울 목도리}가","build":"s_scarf"},{"key":"과거현재","type":"비교","signal":"popular when you were younger","emoji":"📺","thing":"\"엄마가 사 준 옷 → 내가 고른 코디\"로 바뀌는 유튜브 패션 채널","beat":"바람에 날아가 벽의 {유튜브 패션 채널 화면}을 덮자, 화면이 \"어릴 땐 엄마가 사 준 옷, 지금은 내가 고른 코디\"로 바뀐다.","build":"s_ytscreen"},{"key":"쇼핑경험","type":"경험","signal":"last time you bought clothing","emoji":"👞","thing":"빨간 '품절' 딱지 붙은 구두","beat":"화면 속 모델이 신은 구두를 사려고 들어갔더니 진열대의 {구두}에 빨간 '품절' 딱지가 붙어 있다.","build":"s_shoes"}]},{"name":"택배 보관함 앞","bg":["🕶️ 편집숍","📦 택배 보관함"],"items":[{"key":"패션","type":"묘사","signal":"clothes people typically wear","emoji":"🕶️","thing":"포즈 잡다 넘어지는 선글라스 멋쟁이","beat":"거리의 {선글라스 낀 멋쟁이}가 포즈를 잡다 넘어지며 택배 보관함에 부딪히자","build":"s_sunglasses"},{"key":"쇼핑습관","type":"루틴","signal":"what is special about that place","emoji":"📦","thing":"와르르 쏟아지는 온라인 쇼핑 택배 상자","beat":"{온라인 쇼핑 택배 상자}가 와르르 쏟아진다.","build":"s_parcels"},{"key":"쇼핑경험","type":"경험","signal":"last time you bought clothing","emoji":"🧶","thing":"꽉 끼고 짧아서 반품한 스웨터","beat":"상자를 뜯어 보니 꽉 끼고 짧아서 반품했던 {스웨터}가 다시 들어 있다.","build":"s_sweater"}]},{"name":"쇼핑몰 탈의실","bg":["🪧 대형 광고판","🚪 탈의실"],"items":[{"key":"패션","type":"묘사","signal":"clothes people typically wear","emoji":"🪧","thing":"모델이 걸어 나오는 대형 패션 광고판","beat":"쇼핑몰 {대형 패션 광고판}의","build":"s_billboard"},{"key":"쇼핑루틴","type":"루틴","signal":"when you buy new clothes","emoji":"🏷️","thing":"뒤집어 비교하는 가격표","beat":"모델이 걸어 나와 진열대 옷의 {가격표}를 뒤집으며 가격을 비교하고, 나도 따라 몇 벌 골라 탈의실 커튼을 걷는다.","build":"s_pricetag"},{"key":"과거현재","type":"비교","signal":"popular when you were younger","emoji":"🩳","thing":"거울에 비친 어릴 적 멜빵 반바지 차림","beat":"그런데 거울 속에 비친 건 어릴 때 엄마가 입혀 준 촌스러운 {멜빵 반바지} 차림의 나다.","build":"s_mirror"}]}]},{"topic":"은행","palace":"역 앞 은행 지점","theme":"marble","stations":[{"name":"은행 입구 ATM 코너","bg":["🏦 은행","🏧 ATM"],"items":[{"key":"은행","type":"묘사","signal":"the banks in your country","emoji":"💱","thing":"숫자가 우수수 떨어지는 환율 전광판","beat":"입구의 {환율 전광판} 숫자들이 우수수 떨어져","build":"b_fxboard"},{"key":"업무","type":"루틴","signal":"when you go to the bank","emoji":"📲","thing":"잔액이 쏙쏙 들어가는 모바일 뱅킹 앱","beat":"내 {모바일 뱅킹 앱} 화면 속 잔액으로 쏙쏙 들어간다.","build":"b_bankapp"},{"key":"과거현재","type":"비교","signal":"a bank from your childhood","emoji":"🐷","thing":"꿀꿀거리는 빨간 돼지저금통","beat":"이체 버튼을 누르자 폰에서 어릴 때 동전 넣던 {빨간 돼지저금통}이 튀어나와 \"옛날엔 이거 들고 은행 갔지\" 하고 꿀꿀거린다.","build":"b_piggy"}]},{"name":"창구 대기석","bg":["💂 창구","🎫 번호표 발급기"],"items":[{"key":"은행","type":"묘사","signal":"the banks in your country","emoji":"💂","thing":"\"다음 분!\" 손짓하는 경비원","beat":"대기석 앞 {경비원}이 \"다음 분!\" 하며 손짓하자","build":"b_guard"},{"key":"과거현재","type":"비교","signal":"a bank from your childhood","emoji":"📒","thing":"펄럭이며 날아가는 도장 찍던 종이 통장","beat":"내 가방에서 옛날 도장 찍던 {종이 통장}이 펄럭이며 날아올라 창구로 간다.","build":"b_passbook"},{"key":"문제","type":"경험","signal":"a problem involving your bank","emoji":"🎫","thing":"앞에 10명 남은 점심시간 번호표","beat":"통장을 쫓아가 보니 손에 쥔 {번호표}엔 앞에 10명이 남아 있고, 점심시간이 끝나 결국 그냥 나온다.","build":"b_ticket"}]}]},{"topic":"호텔","palace":"해변 리조트 호텔","theme":"marble","stations":[{"name":"호텔 로비","bg":["🏨 로비","🛎️ 프런트"],"items":[{"key":"호텔","type":"묘사","signal":"hotels in your country","emoji":"🏨","thing":"별 다섯 개 박힌 회전문","beat":"{별 다섯 개 회전문}이 빙글 돌며 나를 프런트 앞에 내려놓고,","build":"o_revolving"},{"key":"하는일","type":"루틴","signal":"what you typically do at a hotel","emoji":"🔑","thing":"이름·카드 주고 받은 카드키","beat":"직원이 이름과 신용카드를 받더니 {카드키}를 건넨다.","build":"o_cardkey"},{"key":"기억","type":"경험","signal":"a hotel that you remember","emoji":"🌅","thing":"방 안 가득 쏟아지는 바닷가 호텔 일출","beat":"카드키를 문에 대자 커튼이 활짝 열리며 몇 년 전 바닷가 호텔에서 본 {붉은 일출}이 방 안 가득 쏟아진다.","build":"o_sunrise"}]},{"name":"호텔 수영장·스파","bg":["🏊 인피니티 풀","💆 스파"],"items":[{"key":"호텔","type":"묘사","signal":"hotels in your country","emoji":"🏊","thing":"바다가 보이는 인피니티 수영장","beat":"{인피니티 수영장}에서 헤엄치다 물이 넘쳐 옆 스파로 흘러가자,","build":"o_pool"},{"key":"기억","type":"경험","signal":"a hotel that you remember","emoji":"💆","thing":"둥둥 떠오르는 스파 마사지 침대","beat":"몇 년 전 받았던 {마사지 침대}가 둥둥 떠오른다.","build":"o_massage"},{"key":"최근","type":"경험","signal":"last time you stayed in a hotel","emoji":"🧳","thing":"지난 휴가 방에 펼쳐 둔 캐리어","beat":"마사지 침대가 지난 휴가에 묵었던 방까지 떠내려가 바닥에 펼쳐 둔 {캐리어}에 쿵 부딪혀 옷들이 튀어나온다.","build":"o_suitcase"}]}]},{"topic":"예약","palace":"동네 메디컬 빌딩","theme":"mart","stations":[{"name":"1층 층별 안내판","bg":["🏢 층별 안내","🛗 엘리베이터"],"items":[{"key":"종류","type":"묘사","signal":"places you go for appointments","emoji":"🏢","thing":"치과·안과·미용실·필라테스 층별 안내판","beat":"1층 {층별 안내판}의 치과·안과·미용실·필라테스 글자에 차례로 불이 들어오고, 나는 그중 한 곳에 전화를 걸어 시간을 정한다.","build":"y_directory"},{"key":"방법","type":"루틴","signal":"what you do when you make appointments","emoji":"📩","thing":"띵 도착한 \"예약 확정\" 확인 문자","beat":"곧 {\"예약 확정\" 확인 문자}가 띵 도착하는데,","build":"y_sms"},{"key":"어릴때","type":"경험","signal":"an appointment from your childhood","emoji":"💇","thing":"가위 든 보라색 머리 미용사","beat":"문자 속 사진에 어릴 때 처음 간 미용실의 {보라색 머리 미용사}가 가위를 들고 웃고 있다.","build":"y_hairdresser"}]},{"name":"3층 치과 진료실","bg":["🦷 치과","💍 대기실"],"items":[{"key":"종류","type":"묘사","signal":"places you go for appointments","emoji":"🪥","thing":"윙 돌아가는 스케일링 기구","beat":"진료실 {스케일링 기구}가","build":"y_scaler"},{"key":"어릴때","type":"경험","signal":"an appointment from your childhood","emoji":"✂️","thing":"귀를 자를까 봐 무서웠던 커다란 가위","beat":"윙 돌아가는 소리가 어릴 때 미용실에서 귀를 자를까 봐 무서웠던 {커다란 가위} 소리처럼 들려 몸이 움츠러든다.","build":"y_scissors"},{"key":"기억","type":"경험","signal":"funny or surprising things happen","emoji":"💍","thing":"입에 기구 문 채 본 위생사의 약혼반지 사진","beat":"그때 위생사가 기구를 내 입에 문 채로 폰을 내밀며 {약혼반지} 사진을 보여 주고, 나는 \"음음!\" 소리만 낸다.","build":"y_ring"}]}]},{"topic":"자유시간","palace":"주말 시내 번화가","theme":"street","stations":[{"name":"번화가 입구 아웃도어 매장","bg":["⛺ 아웃도어","🎬 영화관 가는 길"],"items":[{"key":"장소","type":"묘사","signal":"places people spend free time","emoji":"⛺","thing":"펄럭이며 열리는 쇼윈도 캠핑 텐트","beat":"쇼윈도의 {캠핑 텐트}가 펄럭이며 열리자","build":"l_tent"},{"key":"과거현재","type":"비교","signal":"more or less free time","emoji":"🎒","thing":"털썩 떨어지는 무거운 학원 가방","beat":"안에서 학창 시절 밤늦게까지 메고 다니던 무거운 {학원 가방}이 털썩 떨어진다.","build":"l_bag"},{"key":"최근","type":"경험","signal":"last time you had free time","emoji":"🎬","thing":"가방 가득 든 지난 주말 영화표","beat":"가방 지퍼를 열어 보니 교과서 대신 지난 주말 친구와 본 {영화표}가 가득하다.","build":"l_tickets"}]},{"name":"영화관 건물 로비","bg":["🚲 자전거 대여소","🍺 맥줏집"],"items":[{"key":"장소","type":"묘사","signal":"places people spend free time","emoji":"🚲","thing":"저절로 굴러오는 강변공원 대여 자전거","beat":"로비 앞 {강변공원 대여 자전거}가 저절로 굴러와 맥줏집 문을 쾅 열자,","build":"l_bike"},{"key":"하는일","type":"묘사","signal":"popular free time activities","emoji":"🍺","thing":"\"한 잔 더!\" 부딪치는 맥주잔","beat":"안에서 사람들이 {맥주잔}을 들고 \"한 잔 더!\"를 외친다.","build":"m_beers"},{"key":"과거현재","type":"비교","signal":"more or less free time","emoji":"⏳","thing":"뒤집혀 넉넉히 흘러내리는 모래시계","beat":"잔 부딪히는 소리에 벽의 {모래시계}가 뒤집히며 시험 기간엔 늘 모자라던 시간이 지금은 넉넉하게 흘러내린다.","build":"l_hourglass"}]},{"name":"영화관 옆 이탈리안 식당","bg":["🍝 이탈리안","🍻 2차 술집"],"items":[{"key":"하는일","type":"묘사","signal":"popular free time activities","emoji":"🃏","thing":"뒤집는 술자리 게임 카드","beat":"테이블에서 친구들이 {술자리 게임 카드}를 뒤집자","build":"l_cards"},{"key":"과거현재","type":"비교","signal":"more or less free time","emoji":"📝","thing":"머리 위로 쏟아지는 중간고사 시험지","beat":"카드가 학창 시절 밤새 공부하던 {중간고사 시험지}로 변해 머리 위로 쏟아진다.","build":"l_exam"},{"key":"최근","type":"경험","signal":"last time you had free time","emoji":"🍝","thing":"김 나는 해산물 파스타","beat":"시험지를 치우니 그 밑에 지난 주말 영화 보고 먹었던 {해산물 파스타} 접시가 김을 모락모락 내고 있다.","build":"l_pasta"}]}]},{"topic":"휴일","palace":"명절 고향 가는 길","theme":"road","stations":[{"name":"고속도로 휴게소","bg":["🛣️ 휴게소","🎢 놀이공원 가는 길"],"items":[{"key":"장소","type":"묘사","signal":"where people celebrate holidays","emoji":"🛣️","thing":"휴게소를 가득 메운 귀성길 차량 행렬","beat":"휴게소를 가득 메운 {귀성길 차량 행렬} 속에서","build":"v_cars"},{"key":"하는일","type":"루틴","signal":"choose one of the holidays","emoji":"🥟","thing":"할머니가 차창으로 내미는 송편 반죽","beat":"할머니가 차창으로 {송편 반죽}을 내밀며 \"가는 동안 빚어라\" 하신다.","build":"d_songpyeon"},{"key":"어릴때","type":"경험","signal":"holiday memory from your childhood","emoji":"🎢","thing":"휴게소 위를 휘감는 롤러코스터 레일","beat":"송편을 꾹 누르자 반죽이 튀어 올라 어릴 때 연휴에 탔던 {롤러코스터} 레일이 되어 휴게소 위를 휘감는다.","build":"d_coaster"}]},{"name":"할머니 댁 대문","bg":["🏡 할머니 댁","🍿 시내 극장"],"items":[{"key":"장소","type":"묘사","signal":"where people celebrate holidays","emoji":"🏡","thing":"활짝 열리는 할머니 댁 대문","beat":"{할머니 댁 대문}을 열자","build":"d_gate"},{"key":"어릴때","type":"경험","signal":"holiday memory from your childhood","emoji":"🍦","thing":"마당에 커다랗게 녹아내리는 아이스크림","beat":"마당에 어릴 때 놀이공원에서 한참 줄 서서 먹은 {아이스크림}이 커다랗게 녹아 흘러내린다.","build":"d_icecream"},{"key":"최근","type":"경험","signal":"last vacation spent at home","emoji":"🍿","thing":"소파 위 극장 팝콘 통","beat":"아이스크림을 밟고 미끄러져 거실로 들어가니 지난 연휴 친구와 시내 극장에서 먹던 {팝콘 통}이 소파 위에 놓여 있다.","build":"d_popcorn"}]},{"name":"할머니 댁 거실","bg":["📅 거실 달력","🍶 명절 상"],"items":[{"key":"종류","type":"묘사","signal":"kinds of holidays in your country","emoji":"📅","thing":"설날·추석 칸이 빨간 달력","beat":"거실 벽 {빨간 날 가득한 달력}의 설날·추석 칸에서 떡국과 송편이 툭 튀어나와 상 위에 차려진다.","build":"d_calendar"},{"key":"걱정","type":"이슈","signal":"issues or concerns regarding holidays","emoji":"🍶","thing":"삼촌들이 연달아 비우는 술병","beat":"상을 받은 삼촌들이 {술병}을 연달아 비우다 비틀거리자 \"적당히 좀 마셔!\" 하는 잔소리가 터진다.","build":"d_bottles"}]}]},{"topic":"가족친구","palace":"부모님 댁에서 친구 집까지","theme":"home","stations":[{"name":"부모님 댁 현관","bg":["🏠 부모님 댁","🌮 푸드트럭"],"items":[{"key":"인물","type":"묘사","signal":"a friend you see often","emoji":"🥾","thing":"저절로 걸어가는 부모님 등산화 두 켤레","beat":"현관의 {부모님 등산화 두 켤레}가 저절로 걸어 거실 식탁으로 가더니,","build":"c_boots"},{"key":"하는일","type":"루틴","signal":"what you like to do together","emoji":"☕","thing":"서로 부딪히며 근황 수다 떠는 커피잔 두 개","beat":"그 위의 {커피잔 두 개}가 서로 부딪히며 근황 수다를 떤다.","build":"c_cups"},{"key":"최근","type":"경험","signal":"the last time you met them","emoji":"🌮","thing":"쏟아져 나오는 푸드트럭 타코","beat":"커피가 넘친 자리에서 지난번 만났을 때 먹은 {푸드트럭 타코}가 쏟아져 나온다.","build":"c_tacos"}]},{"name":"부모님 댁 거실","bg":["🐕 거실","🏝️ 사진 액자"],"items":[{"key":"인물","type":"묘사","signal":"a friend you see often","emoji":"🐕","thing":"거실을 뛰어다니는 엄마의 강아지","beat":"엄마가 아끼는 {강아지}가 거실을 뛰어다니다","build":"c_dog"},{"key":"최근","type":"경험","signal":"the last time you met them","emoji":"🕰️","thing":"떨어져 깨지는 빈티지 마켓 탁상시계","beat":"선반의 {빈티지 마켓 탁상시계}를 떨어뜨린다.","build":"c_clock"},{"key":"이벤트","type":"경험","signal":"a special event or holiday","emoji":"🏝️","thing":"시계 속에서 펼쳐지는 바닷가 오두막 사진","beat":"시계가 깨지며 그 안에서 친구들과 남해 바닷가 오두막에서 찍은 {해변 사진}이 펼쳐진다.","build":"c_photo"}]},{"name":"부모님 댁 베란다","bg":["⛳ 베란다","🔔 오스틴 친구 집"],"items":[{"key":"인물","type":"묘사","signal":"a friend you see often","emoji":"⛳","thing":"베란다에서 휘두르는 아빠의 골프채","beat":"베란다에서 아빠가 {골프채}를 휘두르다","build":"c_golf"},{"key":"최근","type":"경험","signal":"the last time you met them","emoji":"🫘","thing":"사방으로 튀는 로스터리 원두 봉투","beat":"선반의 {로스터리 원두 봉투}를 쳐서 원두가 사방으로 튄다.","build":"c_beans"},{"key":"방문최근","type":"경험","signal":"visited a friend's house recently","emoji":"🔔","thing":"오스틴 친구 마이크 집 초인종","beat":"튄 원두 하나가 멀리 날아가 오스틴에 사는 친구 마이크 집 {초인종}을 \"딩동\" 누른다.","build":"c_doorbell"}]},{"name":"친구 마이크 집 현관","bg":["🚪 마이크 집","🍚 할머니 밥상"],"items":[{"key":"방문하는일","type":"루틴","signal":"what you do when you visit","emoji":"🥿","thing":"갈아신자 미끄러지는 손님용 슬리퍼","beat":"마이크 집 현관에서 {손님용 슬리퍼}로 갈아신자 슬리퍼가 미끄러지듯 나를 식탁으로 데려가는데,","build":"c_slippers"},{"key":"방문어릴때","type":"경험","signal":"a visit in your childhood","emoji":"🍚","thing":"허겁지겁 먹다 체했던 할머니 댁 저녁 밥상","beat":"식탁엔 어릴 때 할머니 댁에서 허겁지겁 먹다 체했던 {저녁 밥상}이 차려져 있다.","build":"c_dinner"},{"key":"방문최근","type":"경험","signal":"visited a friend's house recently","emoji":"🍛","thing":"초록색으로 변한 태국 그린커리","beat":"밥상 위 국그릇이 부글부글 끓어 초록색으로 변하더니 마이크와 같이 만든 {태국 그린커리}가 된다.","build":"c_curry"}]},{"name":"친구 집 거실 소파","bg":["⚖️ 거실","🗨️ 소파"],"items":[{"key":"2명비교","type":"비교","signal":"compare two people you know","emoji":"⚖️","thing":"엄마 인형과 아빠 인형이 올라간 양팔 저울","beat":"거실 {양팔 저울} 한쪽엔 동물 좋아하는 엄마 인형, 다른 쪽엔 술 좋아하는 아빠 인형이 올라가 저울이 기우뚱거린다.","build":"c_balance"},{"key":"대화주제","type":"이슈","signal":"topics you talk about","emoji":"🗨️","thing":"\"요즘 이직 어때? 넷플릭스 뭐 봐?\" 수다가 터지는 말풍선 쿠션","beat":"저울이 넘어지며 소파의 {말풍선 쿠션}을 누르자 \"요즘 이직 어때? 넷플릭스 뭐 봐?\" 하는 수다가 터져 나온다.","build":"c_cushion"}]}]}];
+// DATA = [{ topic, palace, theme, stations:[{ name, bg:[...], items:[{ key, type, signal, emoji, thing, beat, build? }] }] }]
+
+// ---------------------------------------------------------------- three setup
+const app = document.getElementById('app');
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputEncoding = THREE.sRGBEncoding;
+app.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog('#2a2420', 16, 30);
+const camera = new THREE.PerspectiveCamera(68, 1, 0.05, 400);
+const hemi = new THREE.HemisphereLight('#fff4e2', '#6b5a48', 0.75); scene.add(hemi);
+const sun = new THREE.DirectionalLight('#ffe2b0', 1.0);
+sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+Object.assign(sun.shadow.camera, { left:-14, right:14, top:14, bottom:-14, near:1, far:60 });
+scene.add(sun, sun.target);
+
+const M = c => new THREE.MeshStandardMaterial({ color:c, roughness:.8, metalness:0 });
+function box(g, w, h, d, mat, x, y, z, rz = 0, rx = 0) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), typeof mat === 'string' ? M(mat) : mat);
+  m.position.set(x, y, z); m.rotation.z = rz; m.rotation.x = rx;
+  m.castShadow = m.receiveShadow = true; g.add(m); return m;
+}
+function cyl(g, r1, r2, h, mat, x, y, z) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, 24), typeof mat === 'string' ? M(mat) : mat);
+  m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; g.add(m); return m;
+}
+function canvasTex(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t;
+}
+const EMOJI_FONT = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+
+// ---------------------------------------------------------------- bespoke furniture (가구 only; front = local +z)
+const B = {
+  armchair(g) {
+    const v = new THREE.MeshStandardMaterial({ color:'#1f5c3e', roughness:1 });
+    box(g, 1.0, .42, .9, v, 0, .42, .02); box(g, 1.0, .85, .22, v, 0, .9, -.38, 0, -.12);
+    box(g, .17, .58, .9, v, -.5, .6, 0); box(g, .17, .58, .9, v, .5, .6, 0);
+    box(g, .78, .1, .7, new THREE.MeshStandardMaterial({ color:'#2a7350', roughness:1 }), 0, .67, .06);
+    for (const [x, z] of [[-.42, -.38], [.42, -.38], [-.42, .38], [.42, .38]]) cyl(g, .03, .02, .22, '#3b2616', x, .11, z);
+  },
+  lsofa(g) {
+    const f = M('#8c8f96'), c = M('#9fa3aa');
+    box(g, 3.0, .45, 1.0, f, 0, .3, 0); box(g, 3.0, .7, .25, f, 0, .7, -.5);
+    box(g, 1.0, .45, 1.2, f, 1.0, .3, 1.1); box(g, .25, .65, 2.2, f, 1.6, .55, .6);
+    box(g, .25, .65, 1.0, f, -1.55, .55, 0);
+    for (const x of [-1, 0]) box(g, .95, .14, .9, c, x, .6, .05);
+    box(g, 1.0, .14, 2.1, c, 1.0, .6, .6);
+    // a person sprawled out
+    const skin = M('#d9a77f'), shirt = M('#d66d3f'), jeans = M('#33476b');
+    box(g, 1.1, .26, .45, shirt, -.6, .82, .05); box(g, 1.1, .2, .4, jeans, .45, .78, .05);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(.16, 16, 12), skin); head.position.set(-1.3, .9, .05); head.castShadow = true; g.add(head);
+    box(g, .7, .1, .12, shirt, -.75, .86, .45, 0, 0).rotation.y = -.7;
+    box(g, .7, .1, .12, shirt, -1.4, 1.1, -.3, .9);
+  },
+  bed(g) {
+    const pine = M('#e3c48e'), dark = M('#4a2f1e'), sheet = M('#f2eee6');
+    const L = new THREE.Group(), R = new THREE.Group(); g.add(L, R);
+    L.position.x = -.27; R.position.x = .27; L.rotation.z = .05; R.rotation.z = -.05;
+    for (const [grp, wood, s] of [[L, pine, -1], [R, dark, 1]]) {
+      box(grp, .52, .3, 2.0, wood, 0, .25, 0); box(grp, .52, .2, 1.95, sheet, 0, .5, .02);
+      box(grp, .52, .9, .1, wood, 0, .55, -1.0); box(grp, .52, .4, .08, wood, 0, .3, 1.0);
+      box(grp, .4, .1, .35, sheet, 0, .65, -.75);
+    }
+    g.userData.halves = [L, R];
+  },
+  shelf(g) {
+    const wood = M('#3d2b1f');
+    box(g, 2.0, 2.3, .06, wood, 0, 1.15, -.2); box(g, .06, 2.3, .4, wood, -1, 1.15, 0); box(g, .06, 2.3, .4, wood, 1, 1.15, 0);
+    const cols = ['#a53a2c', '#2f5b8a', '#d9b44a', '#3e7a54', '#6b4a8a', '#c9744a', '#e8e1d2', '#25313f'];
+    let k = 0;
+    for (let s = 0; s < 5; s++) {
+      const y = .05 + s * .55; box(g, 2.0, .05, .4, wood, 0, y, 0);
+      let x = -.95;
+      while (x < .9) { const w = .05 + ((k * 37) % 7) / 100, h = .32 + ((k * 13) % 9) / 50; box(g, w, h, .28, cols[k % 8], x + w / 2, y + .03 + h / 2, .02); x += w + .006; k++; }
+      // spilling books
+      box(g, .3, .06, .22, cols[(s + 3) % 8], .2 - s * .25, y + .45, .28, .1 * s, .5);
+    }
+    for (let i = 0; i < 7; i++) box(g, .32, .06, .24, cols[i % 8], -.8 + i * .26, .03 + (i % 3) * .06, .5 + (i % 2) * .25).rotation.y = i * .6;
+  },
+  desks(g) {
+    const oak = M('#7a5432');
+    box(g, 1.4, .22, .75, oak, -.8, .72, 0);
+    for (const [x, z] of [[-1.38, -.3], [-.22, -.3], [-1.38, .3], [-.22, .3]]) box(g, .16, .62, .16, oak, x, .31, z);
+    box(g, .5, .5, .7, oak, -.5, .45, 0);
+    box(g, .22, .34, .3, M('#a53a2c'), -1.0, .95, .05, .35); // book slammed in
+    const thin = M('#cfa978'), steel = M('#e5e5e5');
+    box(g, 1.2, .025, .6, thin, .75, .74, .05);
+    for (const [x, z] of [[.2, -.2], [1.3, -.2], [.2, .3], [1.3, .3]]) cyl(g, .015, .015, .73, steel, x, .37, z);
+    // wine glass tipping on the old desk
+    const gl = new THREE.MeshStandardMaterial({ color:'#ffffff', transparent:true, opacity:.45, roughness:.1 });
+    const glass = new THREE.Group(); glass.position.set(-.45, .9, .2); glass.rotation.z = 1.2; g.add(glass);
+    cyl(glass, .045, .03, .1, gl, 0, .2, 0); cyl(glass, .008, .008, .14, gl, 0, .07, 0);
+    cyl(glass, .04, .04, .06, M('#7a0f1e'), 0, .18, 0);
+  },
+  ivory(g) {
+    const iv = M('#eee5d1');
+    box(g, 2.1, .45, .95, iv, 0, .3, 0); box(g, 2.1, .7, .22, iv, 0, .75, -.45);
+    box(g, .2, .6, .95, iv, -1.05, .5, 0); box(g, .2, .6, .95, iv, 1.05, .5, 0);
+    box(g, .9, .14, .8, M('#f6efdf'), -.47, .6, .05); box(g, .9, .14, .8, M('#f6efdf'), .47, .6, .05);
+    const stain = new THREE.Mesh(new THREE.CircleGeometry(.32, 24), new THREE.MeshStandardMaterial({ color:'#8e1426', roughness:.4 }));
+    stain.rotation.x = -Math.PI / 2; stain.scale.set(1.3, .8, 1); stain.position.set(.35, .675, .1); g.add(stain);
+    const drip = new THREE.Mesh(new THREE.PlaneGeometry(.18, .3), stain.material); drip.position.set(.42, .48, .53); g.add(drip);
+    // enzyme cleaner bottle
+    cyl(g, .07, .08, .26, M('#3d8fd1'), 1.45, .13, .5); box(g, .05, .06, .1, M('#f4f4f4'), 1.45, .3, .52);
+  }
+};
+
+// ---------------------------------------------------------------- bespoke props: 재활용 · 산업 · 음식점 · 모임 (front = local +z, footprint ≈ 1.6 m)
+function sph(g, r, mat, x, y, z, sx = 1, sy = 1, sz = 1) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 14), typeof mat === 'string' ? M(mat) : mat);
+  m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.castShadow = true; g.add(m); return m;
+}
+function cone(g, r, h, mat, x, y, z, seg = 20) {
+  const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, seg), typeof mat === 'string' ? M(mat) : mat);
+  m.position.set(x, y, z); m.castShadow = true; g.add(m); return m;
+}
+function tor(g, R, r, mat, x, y, z) {
+  const m = new THREE.Mesh(new THREE.TorusGeometry(R, r, 10, 28), typeof mat === 'string' ? M(mat) : mat);
+  m.position.set(x, y, z); m.castShadow = true; g.add(m); return m;
+}
+const FONT = px => `700 ${px}px "IBM Plex Sans KR", "Malgun Gothic", ${EMOJI_FONT}`;
+// a printed surface: lines = [[text, size as share of height, color], ...] stacked evenly
+const board = (bg, lines, border) => (c, W, H) => {
+  c.fillStyle = bg; c.fillRect(0, 0, W, H);
+  if (border) { c.strokeStyle = border; c.lineWidth = Math.max(4, Math.min(W, H) * .04); c.strokeRect(c.lineWidth / 2, c.lineWidth / 2, W - c.lineWidth, H - c.lineWidth); }
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  lines.forEach(([t, sz, col], i) => {
+    let px = H * sz; c.font = FONT(px);
+    while (c.measureText(t).width > W * .88 && px > 8) { px -= 2; c.font = FONT(px); }
+    c.fillStyle = col || '#222'; c.fillText(t, W / 2, H * (i + .5) / lines.length + 2);
+  });
+};
+function panel(g, w, h, x, y, z, draw, ry = 0, lit = false) {
+  const tex = canvasTex(Math.round(w * 300), Math.round(h * 300), draw);
+  const mat = lit ? new THREE.MeshBasicMaterial({ map:tex }) : new THREE.MeshStandardMaterial({ map:tex, roughness:.9 });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+  m.position.set(x, y, z); m.rotation.y = ry; g.add(m); return m;
+}
+function plinth(g, h = .75, w = 1.1, d = .8, col = '#3a3430') { box(g, w, h, d, col, 0, h / 2, 0); return h; }
+function table(g, w = 1.4, d = .9, h = .74, col = '#7a5a3c') {
+  box(g, w, .05, d, col, 0, h - .025, 0);
+  for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) box(g, .06, h - .05, .06, col, x * (w / 2 - .06), (h - .05) / 2, z * (d / 2 - .06));
+  return h;
+}
+function person(g, x, z, shirt = '#3d6fb0', ry = 0, s = 1) {
+  const p = new THREE.Group(); p.position.set(x, 0, z); p.rotation.y = ry; p.scale.setScalar(s); g.add(p);
+  box(p, .13, .8, .16, '#33476b', -.09, .4, 0); box(p, .13, .8, .16, '#33476b', .09, .4, 0);
+  box(p, .42, .6, .24, shirt, 0, 1.1, 0);
+  box(p, .1, .55, .12, shirt, -.27, 1.12, 0); box(p, .1, .55, .12, shirt, .27, 1.12, 0);
+  sph(p, .13, '#d9a77f', 0, 1.56, 0);
+  return p;
+}
+const glassMat = () => new THREE.MeshStandardMaterial({ color:'#dff3f0', transparent:true, opacity:.45, roughness:.1 });
+
+Object.assign(B, {
+  // ---------------- 재활용
+  r_daysign(g) {
+    box(g, .08, 2.1, .08, '#6b6b6b', 0, 1.05, 0);
+    panel(g, 1.3, .8, 0, 1.75, .05, board('#1f6f4a', [['수요일만 배출', .3, '#fff'], ['♻ 재활용 요일', .2, '#cfe9d9']], '#fff'), 0, true);
+    cone(g, .14, .2, '#d9a43a', .5, 1.3, .1); sph(g, .04, '#8a6a20', .5, 1.19, .1);   // the bell
+    box(g, .7, .04, .5, '#c9a46e', 0, .02, .5);
+  },
+  r_flatbox(g) {
+    for (let i = 0; i < 7; i++) box(g, 1.2 - i * .02, .05, .85, i % 2 ? '#b8875a' : '#c4935f', (i % 3) * .03, .03 + i * .055, (i % 2) * .03);
+    box(g, .04, .42, .9, '#efe6d2', 0, .2, 0); box(g, 1.25, .42, .04, '#efe6d2', 0, .2, 0);   // twine
+    panel(g, .5, .22, 0, .42, .44, board('#c4935f', [['택배', .5, '#5a3e22']]), 0);
+  },
+  r_tissue(g) {
+    const h = plinth(g, .6, 1.2, .8, '#d6d1c7');
+    for (const [x, y] of [[-.35, 0], [0, 0], [.35, 0], [-.17, 1], [.17, 1], [0, 2]]) {
+      const m = cyl(g, .16, .16, .3, '#fbfbf7', x, h + .16 + y * .3, 0); m.rotation.x = Math.PI / 2;
+      const core = cyl(g, .05, .05, .31, '#c9b08a', x, h + .16 + y * .3, 0); core.rotation.x = Math.PI / 2;
+    }
+    for (let i = 0; i < 5; i++) { box(g, .14, .26, .14, '#f4f4f4', -.5 + i * .25, .13, .55); box(g, .14, .06, .14, '#3a7bd5', -.5 + i * .25, .23, .55); }
+  },
+  r_bins(g) {
+    [['#2f6db5', '플라스틱'], ['#e0b52a', '캔·유리'], ['#3f8f4e', '종이']].forEach(([col, name], i) => {
+      const x = (i - 1) * .58;
+      box(g, .5, .95, .55, col, x, .475, 0);
+      const lid = box(g, .52, .05, .57, col, x, .97, -.22, 0, -1.0); lid.position.y = 1.15;
+      box(g, .46, .02, .5, '#111', x, .951, 0);
+      panel(g, .44, .2, x, .6, .28, board('#fff', [[name, .55, col]]), 0);
+    });
+  },
+  r_can(g) {
+    const h = plinth(g, .7, .8, .8);
+    const met = new THREE.MeshStandardMaterial({ color:'#c9ccd1', metalness:.8, roughness:.25 });
+    cyl(g, .26, .26, .8, met, 0, h + .4, 0); cyl(g, .22, .26, .06, met, 0, h + .83, 0);
+    tor(g, .05, .015, '#9aa0a8', .08, h + .87, 0).rotation.x = Math.PI / 2;
+    const band = cyl(g, .265, .265, .3, '#c0392b', 0, h + .4, 0); band.material.metalness = .3;
+    sph(g, .03, '#9fd7ff', .15, h + .2, .24); sph(g, .025, '#9fd7ff', -.1, h + .55, .25);   // rinse drops
+  },
+  r_papers(g) {
+    for (let i = 0; i < 9; i++) box(g, 1.0, .07, .7, i % 2 ? '#ece6d6' : '#dcd5c3', (i % 3 - 1) * .02, .04 + i * .075, 0);
+    box(g, .03, .72, .74, '#a0784a', -.25, .35, 0); box(g, .03, .72, .74, '#a0784a', .25, .35, 0);
+    panel(g, .9, .3, 0, .9, 0, board('#fffbe8', [["폐지 모으는 날", .5, '#7a4a20']], '#7a4a20'), 0, true).position.y = .95;
+  },
+  r_jar(g) {
+    const h = plinth(g, .7, .8, .8);
+    const glass = glassMat();
+    cyl(g, .24, .24, .55, glass, 0, h + .28, 0);
+    cyl(g, .25, .25, .1, '#c0392b', 0, h + .6, 0);
+    cyl(g, .2, .2, .05, '#e74c3c', 0, h + .03, 0);
+    panel(g, .3, .2, 0, h + .28, .245, board('#fff', [['잼', .6, '#c0392b']]), 0);
+  },
+  r_cart(g) {
+    const wood = M('#8a6a45');
+    box(g, 1.4, .08, .9, wood, 0, .55, 0); box(g, 1.4, .25, .05, wood, 0, .7, .43); box(g, 1.4, .25, .05, wood, 0, .7, -.43);
+    box(g, .05, .25, .9, wood, -.68, .7, 0);
+    for (const s of [-1, 1]) { const w = tor(g, .32, .05, '#333', .1, .35, s * .5); w.rotation.y = 0; box(g, 1.0, .05, .05, '#555', .95, .6, s * .3); }
+    box(g, .05, .05, .65, '#555', 1.45, .6, 0);
+    for (let i = 0; i < 6; i++) { const b = cyl(g, .07, .07, .32, glassMat(), -.45 + (i % 3) * .3, .76, -.2 + Math.floor(i / 3) * .35); b.material.color.set(i % 2 ? '#7fbf7f' : '#a2672e'); }
+  },
+  r_trashbag(g) {
+    const bag = sph(g, .55, new THREE.MeshStandardMaterial({ color:'#e9ece6', roughness:.5, transparent:true, opacity:.92 }), 0, .5, 0, 1, .95, .9);
+    cone(g, .18, .35, '#e9ece6', 0, 1.05, 0);
+    sph(g, .12, '#7a5a3c', .2, .35, .35); sph(g, .1, '#c94', -.25, .45, .36); sph(g, .09, '#6a8', .05, .2, .42);   // mixed trash showing through
+    panel(g, .55, .3, 0, .62, .5, board('#d62828', [['수거 불가', .5, '#fff']]), 0, true);
+  },
+  r_truck(g) {
+    box(g, .9, .9, 1.2, '#2e7d4f', -.85, .75, 0); box(g, .04, .4, .9, '#bfe3ff', -1.31, .95, 0);   // cab + windshield
+    box(g, 1.6, .7, 1.25, '#3b9a63', .4, .75, 0); box(g, 1.6, .06, 1.25, '#2e7d4f', .4, 1.12, 0);
+    panel(g, 1.4, .45, .4, .8, .63, board('#fff', [['♻ 분리수거', .55, '#2e7d4f']]), 0);
+    for (const x of [-.85, .7]) for (const s of [-1, 1]) { const w = cyl(g, .25, .25, .18, '#222', x, .26, s * .58); w.rotation.x = Math.PI / 2; }
+  },
+  r_newspaper(g) {
+    const h = plinth(g, .9, .9, .6, '#4a4a4a');
+    const p = panel(g, .95, 1.1, 0, h + .5, 0, board('#f2efe6', [['환경일보', .1, '#222'], ['빨대·종이컵', .12, '#b00'], ['금지 연기', .12, '#b00'], ['━━━━━━', .06, '#888'], ['카페 사장님 한숨', .07, '#444']], '#ccc'), 0);
+    p.rotation.x = -.25; p.position.z = .05;
+  },
+  r_board(g) {
+    box(g, 1.6, 1.2, .08, '#a57a4c', 0, 1.5, 0); box(g, 1.5, 1.1, .02, '#c9a77d', 0, 1.5, .05);
+    for (const s of [-1, 1]) box(g, .08, 1.1, .08, '#6b6b6b', s * .7, .55, 0);
+    const a = panel(g, .62, .85, -.36, 1.48, .07, board('#e8e0c8', [['협조', .14, '#8a8a7a'], ['부탁', .14, '#8a8a7a'], ['드립니다', .09, '#9a9a8a']]), 0); a.rotation.z = .04;
+    panel(g, .62, .85, .36, 1.5, .07, board('#fff', [['위반 시', .13, '#c00'], ['과태료', .17, '#c00'], ['부과', .1, '#c00']], '#c00'), 0);
+    sph(g, .03, '#d33', -.36, 1.88, .09); sph(g, .03, '#d33', .36, 1.9, .09);
+  },
+  r_elevator(g) {
+    box(g, 1.7, 2.4, .2, '#9aa3ab', 0, 1.2, -.1);
+    const steel = new THREE.MeshStandardMaterial({ color:'#c7ccd1', metalness:.7, roughness:.3 });
+    box(g, .62, 2.0, .04, steel, -.33, 1.0, .02); box(g, .62, 2.0, .04, steel, .33, 1.0, .02);
+    panel(g, .9, .5, 0, 2.15, .02, board('#0d2a45', [['⚠ 환경 속보', .3, '#ffd166'], ['일회용품 규제', .26, '#fff']]), 0, true);
+    box(g, .1, .2, .04, '#333', .78, 1.1, .02);
+  },
+
+  // ---------------- 산업
+  i_dishwasher(g) {
+    box(g, .9, .85, .7, '#e7eaee', 0, .43, 0); box(g, .9, .1, .7, '#30363d', 0, .9, 0);
+    const door = box(g, .86, .7, .05, '#d5d9de', 0, .55, .38); door.rotation.x = .5; door.position.set(0, .22, .52);
+    for (let i = 0; i < 6; i++) { const p = cyl(g, .14, .14, .02, '#fff', -.3 + i * .12, .45, 0); p.rotation.x = Math.PI / 2; }
+    sph(g, .05, '#3ad16f', .3, .9, .36);
+    panel(g, .4, .08, -.15, .9, .36, board('#30363d', [['● START', .7, '#9ff']]), 0, true);
+  },
+  i_fishbox(g) {
+    const wood = M('#a07040');
+    box(g, 1.1, .45, .7, wood, 0, .23, 0);
+    for (let i = 0; i < 4; i++) { const f = sph(g, .11, '#b8a27a', -.35 + i * .23, .5, 0, 2.2, .5, 1); f.rotation.y = .3 * i; cone(g, .08, .12, '#9e8a62', -.35 + i * .23 + .26, .5, 0).rotation.z = Math.PI / 2; }
+    panel(g, 1.0, .34, 0, .24, .355, board('#c8955a', [['三星商會 · 1938', .45, '#3a2410'], ['건어물', .3, '#3a2410']]), 0);
+  },
+  i_chip(g) {
+    const h = plinth(g, .5, .9, .7, '#c9a646');
+    cyl(g, .22, .3, .25, '#d8b54a', 0, h + .12, 0); cyl(g, .06, .06, .3, '#d8b54a', 0, h + .4, 0);
+    box(g, .7, .06, .45, '#1d1f22', 0, h + .6, 0);
+    for (let i = 0; i < 8; i++) for (const s of [-1, 1]) box(g, .03, .04, .08, '#d4d4d4', -.3 + i * .085, h + .58, s * .26);
+    panel(g, .6, .18, 0, h + .64, .05, board('#1d1f22', [['MEMORY', .6, '#ddd']]), 0, true).rotation.x = -Math.PI / 2;
+    panel(g, .86, .2, 0, .25, .355, board('#c9a646', [['싸구려 → 세계 1위', .55, '#3a2a00']]), 0);
+  },
+  i_badge(g) {
+    box(g, .06, 1.9, .06, '#888', -.6, .95, 0); box(g, .06, 1.9, .06, '#888', .6, .95, 0); box(g, 1.26, .06, .06, '#888', 0, 1.9, 0);
+    const strap = M('#1f4fa3');
+    box(g, .06, .65, .02, strap, -.25, 1.55, .03).rotation.z = -.35; box(g, .06, .65, .02, strap, .25, 1.55, .03).rotation.z = .35;
+    panel(g, .6, .85, 0, .95, .04, (c, W, H) => {
+      board('#fff', [['', .1], ['', .1], ['', .1], ['대기업', .1, '#1f4fa3'], ['김사원', .12, '#222'], ['EMPLOYEE', .06, '#888']], '#1f4fa3')(c, W, H);
+      c.fillStyle = '#c9d3e6'; c.fillRect(W * .3, H * .1, W * .4, H * .35); c.fillStyle = '#d9a77f'; c.beginPath(); c.arc(W / 2, H * .25, W * .1, 0, 7); c.fill();
+    }, 0);
+  },
+  i_magnet(g) {
+    for (const s of [-1, 1]) box(g, .08, 2.5, .08, '#666', s * .8, 1.25, -.2);
+    box(g, 1.7, .08, .08, '#666', 0, 2.5, -.2);
+    const red = M('#c62828'), tip = M('#d0d4d8');
+    const arc = tor(g, .38, .13, red, 0, 1.75, 0); arc.geometry.dispose(); arc.geometry = new THREE.TorusGeometry(.38, .13, 12, 24, Math.PI); arc.rotation.z = 0;
+    box(g, .26, .35, .26, red, -.38, 1.58, 0); box(g, .26, .35, .26, red, .38, 1.58, 0);
+    box(g, .26, .14, .26, tip, -.38, 1.34, 0); box(g, .26, .14, .26, tip, .38, 1.34, 0);
+    box(g, .02, .4, .02, '#666', 0, 2.3, 0);
+    box(g, .9, .32, .05, '#222', 0, .5, .45); box(g, .05, .35, .05, '#222', 0, .17, .45);
+    panel(g, .86, .28, 0, .5, .476, board('#fff', [['IT·반도체', .55, '#c62828']]), 0, true);
+    for (let i = 0; i < 3; i++) { const l = box(g, .03, .5, .01, '#1f4fa3', -.2 + i * .2, 1.0, .05); l.rotation.z = (i - 1) * .2; }
+  },
+  i_certs(g) {
+    const easel = M('#6b4a2e');
+    box(g, .06, 1.7, .06, easel, -.45, .85, -.1).rotation.z = .1; box(g, .06, 1.7, .06, easel, .45, .85, -.1).rotation.z = -.1;
+    box(g, 1.1, .05, .12, easel, 0, .55, 0);
+    panel(g, .5, .65, -.27, .95, .04, board('#fdf8e6', [['CERTIFICATE', .08, '#7a5b00'], ['클라우드', .12, '#222'], ['자격증', .12, '#222'], ['★', .12, '#c9a646']], '#c9a646'), 0).rotation.z = .05;
+    panel(g, .5, .65, .27, 1.0, .05, board('#f4f7fb', [['수료증', .13, '#1f4fa3'], ['인턴', .11, '#222'], ['6개월', .13, '#222']], '#1f4fa3'), 0).rotation.z = -.05;
+  },
+  i_hqmodel(g) {
+    const h = plinth(g, .7, 1.1, .9, '#2b2f36');
+    const glass = new THREE.MeshStandardMaterial({ color:'#7fa7c9', metalness:.6, roughness:.2 });
+    box(g, .35, 1.3, .35, glass, -.15, h + .65, 0); box(g, .3, .9, .3, glass, .22, h + .45, .1); box(g, .5, .15, .5, '#cfd6dd', 0, h + .08, 0);
+    for (let i = 0; i < 10; i++) box(g, .36, .015, .36, '#dfe8f0', -.15, h + .15 + i * .12, 0);
+    panel(g, .9, .22, 0, .4, .455, board('#c9a646', [['취업 선호 1위', .6, '#1b1b1b']]), 0);
+  },
+  i_books(g) {
+    const cols = ['#c0392b', '#2c3e50', '#16a085', '#f39c12', '#8e44ad', '#2980b9', '#d35400', '#27ae60'];
+    for (let i = 0; i < 14; i++) { const b = box(g, .62 - (i % 3) * .04, .11, .45, cols[i % 8], (i % 2 - .5) * .06, .06 + i * .115, (i % 3 - 1) * .03); b.rotation.y = (i % 4 - 1.5) * .08; }
+    panel(g, .5, .1, 0, .06 + 3 * .115, .24, board('#2c3e50', [['TOEIC', .8, '#fff']]), 0);
+    panel(g, .5, .1, 0, .06 + 6 * .115, .24, board('#2980b9', [['코딩', .8, '#fff']]), 0);
+  },
+  i_robot(g) {
+    box(g, .5, .55, .32, '#9aa3ad', 0, .85, 0);
+    box(g, .14, .55, .14, '#6b7480', -.13, .28, 0); box(g, .14, .55, .14, '#6b7480', .13, .28, .1).rotation.x = -.3;   // mid-stride
+    box(g, .1, .5, .1, '#6b7480', -.33, .9, 0).rotation.z = .3; box(g, .1, .5, .1, '#6b7480', .33, 1.0, 0).rotation.z = -1.9;   // waving
+    box(g, .7, .03, .5, '#2b2f36', 0, 1.14, .05);
+    const scr = box(g, .7, .46, .03, '#2b2f36', 0, 1.38, -.18); scr.rotation.x = -.15;
+    panel(g, .62, .38, 0, 1.38, -.16, board('#0e1a2b', [['(^_^)/', .4, '#7ef'], ['IT로 오세요', .22, '#fff']]), 0, true).rotation.x = -.15;
+  },
+  i_tvs(g) {
+    box(g, 1.9, .5, .55, '#3a3f46', 0, .25, 0);
+    box(g, .75, .62, .6, '#4a4a4a', -.5, .82, 0);                                   // old, deep TV
+    panel(g, .6, .48, -.5, .82, .305, board('#5a6b5a', [['3년 전', .3, '#dfe']]), 0, true);
+    box(g, .9, .55, .03, '#111', .48, .9, 0); box(g, .2, .06, .2, '#111', .48, .53, 0); box(g, .04, .1, .04, '#111', .48, .6, 0);
+    panel(g, .85, .5, .48, .9, .017, board('#1a73e8', [['올해', .32, '#fff']]), 0, true);
+  },
+  i_robovac(g) {
+    box(g, 1.2, 1.0, .1, '#d9d9d9', 0, .5, -.6); box(g, .1, 1.0, 1.2, '#d9d9d9', -.6, .5, 0);   // corner
+    const v = new THREE.Group(); v.position.set(-.25, 0, -.25); v.rotation.z = .25; g.add(v); v.userData.spin = true;
+    cyl(v, .35, .35, .1, '#3b3f45', 0, .1, 0); cyl(v, .12, .12, .03, '#7a8088', 0, .17, 0); sph(v, .03, '#e33', .2, .16, .2);
+    for (let i = 0; i < 3; i++) { const t = tor(g, .5 + i * .15, .008, '#bbb', -.25, .02, -.25); t.rotation.x = Math.PI / 2; }
+    panel(g, .5, .16, .3, .9, -.54, board('#fff', [['1세대', .6, '#888']]), 0);
+  },
+  i_resume(g) {
+    const h = table(g, 1.4, .8);
+    const p = panel(g, .42, .58, -.35, h + .01, .05, board('#e6d29a', [['이력서', .1, '#6b5a2a'], ['────', .06, '#a08f5a'], ['────', .06, '#a08f5a'], ['5년 전', .08, '#6b5a2a']]), 0);
+    p.rotation.x = -Math.PI / 2; p.rotation.z = .2; p.position.y = h + .005;
+    box(g, .5, .02, .35, '#30343a', .35, h + .01, .05);
+    const s = box(g, .5, .32, .02, '#30343a', .35, h + .17, -.12); s.rotation.x = -.2;
+    panel(g, .46, .28, .35, h + .17, -.105, board('#ffffff', [['PORTFOLIO', .25, '#1a73e8'], ['■ ■ ■', .2, '#9ab']]), 0, true).rotation.x = -.2;
+  },
+  i_crowd(g) {
+    box(g, 1.6, .9, .6, '#f2f4f7', 0, .45, -.5);
+    panel(g, 1.4, .4, 0, 1.7, -.5, board('#1a73e8', [['스마트가전', .55, '#fff']]), 0, true);
+    box(g, .06, 1.0, .06, '#888', -.6, 1.4, -.55); box(g, .06, 1.0, .06, '#888', .6, 1.4, -.55);
+    [['#c0392b', -.55, .2], ['#2980b9', -.15, .35], ['#27ae60', .25, .25], ['#8e44ad', .6, .4], ['#f39c12', .05, .7], ['#555', -.4, .65]].forEach(([c, x, z], i) => person(g, x, z, c, Math.PI + (i % 3 - 1) * .3, .82));
+  },
+
+  // ---------------- 음식점
+  f_bksign(g) {
+    box(g, .12, 2.2, .12, '#555', 0, 1.1, 0);
+    const s = new THREE.Group(); s.position.y = 2.0; g.add(s); s.userData.spin = .6;
+    cyl(s, .5, .5, .14, '#f5ebdc', 0, 0, 0).rotation.x = Math.PI / 2;
+    panel(s, .9, .55, 0, 0, .075, (c, W, H) => { c.fillStyle = '#f5ebdc'; c.fillRect(0, 0, W, H); c.fillStyle = '#d62300'; c.beginPath(); c.ellipse(W / 2, H / 2, W * .45, H * .3, 0, 0, 7); c.fill(); board('rgba(0,0,0,0)', [['BURGER', .3, '#fff']])(c, W, H); }, 0, true);
+    panel(g, 1.0, .35, 0, 1.2, .07, board('#fff', [['집에서 걸어서 5분', .5, '#502314']], '#d62300'), 0, true);
+  },
+  f_tray(g) {
+    const h = table(g, 1.2, .8);
+    box(g, .9, .03, .6, '#c0392b', 0, h + .015, 0);
+    cyl(g, .17, .18, .07, '#d9a65a', -.2, h + .07, 0); cyl(g, .18, .18, .04, '#5a3a22', -.2, h + .12, 0); cyl(g, .19, .19, .02, '#5c9e3a', -.2, h + .15, 0); sph(g, .17, '#e0a85c', -.2, h + .17, 0, 1, .45, 1);
+    box(g, .16, .2, .1, '#d62300', .15, h + .13, .12); for (let i = 0; i < 6; i++) box(g, .02, .16, .02, '#f4c430', .1 + i * .02, h + .28, .12);
+    cyl(g, .07, .06, .24, '#d62300', .3, h + .14, -.12); cyl(g, .008, .008, .12, '#fff', .32, h + .31, -.12);
+  },
+  f_shrimp(g) {
+    const h = plinth(g, .7, .9, .8, '#2b2b2b');
+    cyl(g, .4, .35, .04, '#fafafa', 0, h + .02, 0);
+    for (let i = 0; i < 3; i++) {
+      const s = sph(g, .09, '#e5a94a', -.18 + i * .18, h + .12, 0, 1, 1, 3); s.rotation.y = .3 - i * .3;
+      cone(g, .06, .12, '#e85d3a', -.18 + i * .18 + Math.sin(.3 - i * .3) * .3, h + .12, Math.cos(.3 - i * .3) * .3).rotation.x = Math.PI / 2;
+    }
+  },
+  f_grill(g) {
+    const h = table(g, 1.2, .9, .74, '#5a4636');
+    cyl(g, .32, .28, .12, '#333', 0, h + .06, 0); const grate = cyl(g, .33, .33, .015, '#777', 0, h + .13, 0); grate.material.metalness = .7;
+    for (let i = 0; i < 4; i++) box(g, .12, .025, .4, i % 2 ? '#d98c7a' : '#c87563', -.2 + i * .13, h + .15, 0);
+    for (let i = 0; i < 3; i++) sph(g, .12 + i * .04, new THREE.MeshBasicMaterial({ color:'#cfcfcf', transparent:true, opacity:.25 - i * .06, depthWrite:false }), 0, h + .45 + i * .3, 0);
+  },
+  f_bell(g) {
+    const h = table(g, 1.0, .8, .74, '#5a4636');
+    cyl(g, .16, .18, .08, '#222', 0, h + .04, 0); sph(g, .1, '#e53935', 0, h + .1, 0, 1, .5, 1);
+    panel(g, .3, .1, 0, h + .05, .17, board('#222', [['호출', .7, '#fff']]), 0, true);
+    for (let i = 0; i < 2; i++) { const r = tor(g, .25 + i * .12, .01, new THREE.MeshBasicMaterial({ color:'#ffd166' }), 0, h + .25, 0); r.rotation.x = Math.PI / 2; }
+  },
+  f_babychair(g) {
+    const w = M('#9a7a55');
+    for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const l = box(g, .05, 1.0, .05, w, x * .22, .5, z * .2); l.rotation.z = -x * .06; l.rotation.x = z * .06; }
+    box(g, .46, .05, .42, w, 0, .75, 0); box(g, .46, .5, .05, w, 0, 1.0, -.2);
+    box(g, .46, .04, .15, w, 0, .95, .26); box(g, .04, .2, .04, w, -.21, .85, .2); box(g, .04, .2, .04, w, .21, .85, .2);
+    box(g, .3, .04, .3, w, 0, .3, .1);
+    box(g, .2, .02, .25, '#c9b48a', .12, .78, .05).rotation.y = .4;   // worn patch
+  },
+  f_drivethru(g) {
+    box(g, 1.6, 2.2, .3, '#e9dcc5', 0, 1.1, -.4);
+    box(g, .9, .7, .04, '#bfe3ff', 0, 1.3, -.24);
+    box(g, 1.1, .05, .4, '#666', 0, .95, -.1);
+    panel(g, 1.2, .3, 0, 1.95, -.24, board('#d62300', [['DRIVE THRU', .6, '#fff']]), 0, true);
+    box(g, .35, .45, .22, '#b5835a', 0, 1.2, -.05); box(g, .35, .1, .22, '#a0714a', 0, 1.42, -.05);
+    panel(g, .32, .2, 0, 1.2, .062, board('#b5835a', [['포장', .6, '#502314']]), 0);
+  },
+  f_chicken(g) {
+    const h = plinth(g, .7, .9, .8, '#2b2b2b');
+    box(g, .6, .2, .45, '#f6f1e7', 0, h + .1, 0);
+    const lid = box(g, .6, .02, .45, '#f6f1e7', 0, h + .35, -.32); lid.rotation.x = -1.2;
+    panel(g, .5, .14, 0, h + .1, .226, board('#f6f1e7', [['치킨', .7, '#c0392b']]), 0);
+    for (let i = 0; i < 5; i++) { sph(g, .08, '#c47a2c', -.18 + (i % 3) * .18, h + .24, -.08 + Math.floor(i / 3) * .16, 1.3, .9, 1); cyl(g, .02, .02, .12, '#f4e7cf', -.18 + (i % 3) * .18 + .1, h + .26, -.08 + Math.floor(i / 3) * .16).rotation.z = 1.3; }
+  },
+  f_pizza(g) {
+    for (let i = 0; i < 3; i++) {
+      box(g, .8 - i * .05, .07, .8 - i * .05, '#f2e6cf', (i - 1) * .04, .04 + i * .075, 0).rotation.y = (i - 1) * .15;
+      panel(g, .4, .05, (i - 1) * .04, .04 + i * .075, .405 - i * .025, board('#f2e6cf', [['PIZZA', .8, '#c0392b']]), 0);
+    }
+    const hat = cone(g, .18, .45, '#e84393', 0, .48, 0); sph(g, .05, '#ffd166', 0, .72, 0);
+    for (let i = 0; i < 4; i++) tor(g, .16 - i * .035, .01, '#ffd166', 0, .32 + i * .1, 0).rotation.x = Math.PI / 2;
+  },
+  f_menu(g) {
+    for (const s of [-1, 1]) box(g, .06, 1.2, .06, '#4a4a4a', s * .55, .6, 0);
+    panel(g, 1.3, 1.1, 0, 1.6, .04, board('#2f5d3a', [['SALAD', .09, '#cfe9d9'], ['350', .3, '#fff'], ['kcal', .08, '#cfe9d9'], ['단백질 30g', .12, '#ffd166']], '#cfe9d9'), 0, true);
+    box(g, 1.35, 1.15, .06, '#24452c', 0, 1.6, 0);
+  },
+  f_scale(g) {
+    const h = table(g, 1.4, .7);
+    cyl(g, .05, .07, .6, '#b08d57', 0, h + .3, 0);
+    const beam = box(g, 1.1, .04, .05, '#b08d57', 0, h + .62, 0); beam.rotation.z = .08;
+    for (const s of [-1, 1]) {
+      const py = h + .62 - s * .044 - .3;
+      cyl(g, .005, .005, .3, '#888', s * .5, py + .15, 0); cyl(g, .22, .18, .04, '#c9a66b', s * .5, py, 0);
+      for (let k = 0; k < 3; k++) { const kb = cyl(g, s > 0 ? .045 + k * .012 : .05, s > 0 ? .045 + k * .012 : .05, .1, '#1f1f1f', s * .5 + (k - 1) * .12, py + .07, 0); kb.rotation.x = Math.PI / 2; cyl(g, .03, .03, .102, '#f4f0e6', s * .5 + (k - 1) * .12, py + .07, 0).rotation.x = Math.PI / 2; }
+    }
+    panel(g, .45, .14, -.5, h - .12, .36, board('#fff', [['체인점', .7, '#1f4fa3']]), 0);
+    panel(g, .45, .14, .5, h - .12, .36, board('#fff', [['할머니', .7, '#a0522d']]), 0);
+  },
+  f_display(g) {
+    box(g, 1.5, .8, .6, '#3d342c', 0, .4, 0);
+    box(g, 1.5, .7, .55, glassMat(), 0, 1.15, 0); box(g, 1.52, .04, .6, '#3d342c', 0, 1.52, 0);
+    sph(g, .2, '#c98a3a', -.4, .95, 0, 1.6, .35, 1.1); box(g, .3, .02, .2, '#7a3d1a', -.4, 1.02, 0);
+    box(g, .6, .55, .06, '#222', .4, 1.15, 0);
+    panel(g, .54, .48, .4, 1.15, .035, board('#ffffff', [['주문은', .18, '#222'], ['여기서', .18, '#222'], ['▶ 터치', .14, '#e67e22']]), 0, true);
+  },
+  f_aboard(g) {
+    for (const s of [-1, 1]) { const b = box(g, .8, 1.15, .04, '#2b2b2b', 0, .56, s * .22); b.rotation.x = -s * .2; }
+    panel(g, .7, 1.0, 0, .58, .25, board('#2b2b2b', [['★ 4.8', .16, '#ffd166'], ['웨이팅', .11, '#fff'], ['30분', .16, '#fff']]), 0, true).rotation.x = -.2;
+  },
+  f_lunchbox(g) {
+    const h = table(g, 1.2, .8);
+    box(g, .7, .1, .5, '#1f1f1f', 0, h + .05, 0);
+    box(g, .3, .06, .4, '#e8dcc0', -.15, h + .1, 0); for (let i = 0; i < 25; i++) sph(g, .015, '#8a6a3a', -.27 + (i % 5) * .05, h + .135, -.12 + Math.floor(i / 5) * .06);
+    box(g, .3, .06, .18, '#f2d9b8', .18, h + .1, -.1); for (let i = 0; i < 3; i++) box(g, .25, .01, .02, '#c9965a', .18, h + .135, -.15 + i * .05);
+    sph(g, .06, '#3f8f3f', .12, h + .13, .12); sph(g, .05, '#3f8f3f', .22, h + .13, .12);
+  },
+  f_phone(g) {
+    const h = plinth(g, .5, .7, .6, '#2b2b2b');
+    box(g, .7, 1.35, .06, '#1b1b1b', 0, h + .72, 0);
+    panel(g, .62, 1.22, 0, h + .72, .032, (c, W, H) => {
+      c.fillStyle = '#e8eef3'; c.fillRect(0, 0, W, H);
+      c.strokeStyle = '#c3ccd5'; c.lineWidth = 10; for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(0, H * i / 6 + 30); c.lineTo(W, H * i / 6 - 20); c.stroke(); }
+      c.strokeStyle = '#1a73e8'; c.lineWidth = 8; c.setLineDash([16, 10]); c.beginPath(); c.moveTo(W * .2, H * .8); c.lineTo(W * .5, H * .5); c.lineTo(W * .75, H * .3); c.stroke(); c.setLineDash([]);
+      c.font = `${W * .12}px ${EMOJI_FONT}`; c.textAlign = 'center'; c.fillText('🛵', W * .5, H * .52); c.fillText('🏠', W * .78, H * .27);
+      c.fillStyle = '#1a73e8'; c.fillRect(0, H * .86, W, H * .14); c.fillStyle = '#fff'; c.font = FONT(W * .09); c.fillText('도착까지 23분', W / 2, H * .935);
+    }, 0, true);
+  },
+
+  // ---------------- 모임
+  m_beers(g) {
+    const h = table(g, 1.4, .9, .74, '#6b4a2e');
+    for (const [x, rz] of [[-.12, -.35], [.12, .35]]) {
+      const mug = new THREE.Group(); mug.position.set(x, h + .2, 0); mug.rotation.z = rz; g.add(mug);
+      cyl(mug, .1, .1, .3, glassMat(), 0, 0, 0); cyl(mug, .095, .095, .24, '#e8a525', 0, -.02, 0); cyl(mug, .1, .1, .06, '#fffbe8', 0, .15, 0);
+      tor(mug, .07, .015, glassMat(), x > 0 ? .13 : -.13, 0, 0).rotation.y = Math.PI / 2;
+    }
+    for (let i = 0; i < 6; i++) sph(g, .03 + (i % 3) * .01, '#fffbe8', (i - 2.5) * .05, h + .42 + (i % 2) * .06, 0);
+    for (let i = 0; i < 4; i++) cyl(g, .07, .07, .2, glassMat(), -.55 + i * .37, h + .1, .3).material.color.set('#e8c56a');
+  },
+  m_fish(g) {
+    const h = table(g, 1.3, .9);
+    cyl(g, .55, .5, .04, '#2b4f7a', 0, h + .02, 0).scale.set(1.2, 1, .7);
+    sph(g, .12, '#c9cfd6', 0, h + .12, 0, 4, 1, 1.4);
+    cone(g, .14, .2, '#aeb6bf', .55, h + .12, 0, 4).rotation.z = Math.PI / 2;
+    sph(g, .02, '#111', -.38, h + .16, .1);
+    for (let i = 0; i < 5; i++) sph(g, .05, '#f0f4f0', -.2 + i * .1, h + .05, .28);   // garnish
+    for (let i = 0; i < 4; i++) sph(g, .02, '#e8a525', -.3 + i * .2, h + .23, -.05);   // beer drops on top
+  },
+  m_pills(g) {
+    const h = plinth(g, .7, .9, .7, '#2b3a4a');
+    cyl(g, .12, .12, .42, '#f2c84b', -.2, h + .21, 0); cyl(g, .09, .12, .08, '#f2c84b', -.2, h + .46, 0); cyl(g, .05, .05, .06, '#333', -.2, h + .53, 0);
+    panel(g, .23, .16, -.2, h + .24, .121, board('#f2c84b', [['숙취', .7, '#5a3a00']]), 0);
+    box(g, .38, .03, .26, '#d8dde3', .2, h + .015, .05);
+    for (let i = 0; i < 6; i++) sph(g, .035, '#fff', .08 + (i % 3) * .12, h + .04, -.03 + Math.floor(i / 3) * .14, 1, .6, 1);
+    panel(g, .3, .1, .2, h + .2, -.05, board('#fff', [['위장약', .7, '#2b6cb0']]), 0, true);
+  },
+  m_mirrorball(g) {
+    for (const s of [-1, 1]) box(g, .08, 2.6, .08, '#333', s * .8, 1.3, -.3);
+    box(g, 1.7, .08, .08, '#333', 0, 2.6, -.3); box(g, .08, .08, .4, '#333', 0, 2.6, -.1);
+    box(g, .015, .45, .015, '#999', 0, 2.35, .1);
+    const ball = sph(g, .35, new THREE.MeshStandardMaterial({ color:'#dfe6f2', metalness:.35, roughness:.25, flatShading:true, emissive:'#3a3f55' }), 0, 1.8, .1);
+    ball.geometry.dispose(); ball.geometry = new THREE.SphereGeometry(.35, 12, 8); g.userData.spinBall = ball;
+    for (let i = 0; i < 8; i++) { const sp = new THREE.Mesh(new THREE.CircleGeometry(.07, 10), new THREE.MeshBasicMaterial({ color:['#ff6bcb', '#6bdcff', '#ffe66b'][i % 3], transparent:true, opacity:.7 })); sp.rotation.x = -Math.PI / 2; sp.position.set(Math.cos(i) * (.5 + i * .08), .013, Math.sin(i * 1.7) * .6); g.add(sp); }
+  },
+  m_tree(g) {
+    cyl(g, .08, .1, .3, '#6b4a2e', 0, .15, 0);
+    for (let i = 0; i < 3; i++) cone(g, .7 - i * .17, .8, '#2f7a3e', 0, .6 + i * .45, 0, 14);
+    cone(g, .1, .2, '#ffd166', 0, 2.0, 0, 5);
+    for (let i = 0; i < 26; i++) { const t = i / 26, a = i * 2.4, r = .62 - t * .5; sph(g, .04, new THREE.MeshBasicMaterial({ color:i % 4 ? '#ffd166' : '#ff6b6b' }), Math.cos(a) * r, .4 + t * 1.45, Math.sin(a) * r); }
+    for (let i = 0; i < 5; i++) { const b = sph(g, .05, '#ddd', Math.cos(i * 1.3) * .5, .5 + i * .3, Math.sin(i * 1.3) * .5 + .05); b.material.color.set('#555'); }   // popped bulbs
+  },
+  m_pump(g) {
+    cyl(g, .1, .12, .1, '#e53935', 0, .05, 0); cyl(g, .06, .06, .7, '#e53935', 0, .45, 0);
+    cyl(g, .015, .015, .4, '#666', 0, .95, 0); box(g, .4, .05, .05, '#333', 0, 1.15, 0);
+    const hose = cyl(g, .015, .015, .5, '#333', .2, .3, .15); hose.rotation.z = 1.0;
+    [['#e84393', .55, .8, .1], ['#00b894', .75, 1.3, -.1], ['#fdcb6e', .35, 1.6, -.2], ['#0984e3', -.5, 1.4, 0], ['#d63031', -.7, .9, .1]].forEach(([c, x, y, z]) => { sph(g, .2, c, x, y, z, 1, 1.2, 1); cyl(g, .003, .003, y - .2, '#aaa', x, (y - .2) / 2, z); });
+    sph(g, .12, '#a29bfe', .3, .45, .2, 1, 1.15, 1);
+  },
+  m_photos(g) {
+    const easel = M('#6b4a2e');
+    box(g, .06, 1.8, .06, easel, -.55, .9, -.1).rotation.z = .08; box(g, .06, 1.8, .06, easel, .55, .9, -.1).rotation.z = -.08;
+    box(g, 1.3, .05, .14, easel, 0, .6, 0);
+    box(g, .58, .72, .04, '#3a2a1a', -.32, 1.05, 0);
+    panel(g, .5, .64, -.32, 1.05, .022, (c, W, H) => { c.fillStyle = '#d9d9d9'; c.fillRect(0, 0, W, H); c.fillStyle = '#777'; c.beginPath(); c.arc(W / 2, H * .4, W * .18, 0, 7); c.fill(); c.fillRect(W * .25, H * .55, W * .5, H * .35); c.fillStyle = '#444'; c.font = FONT(H * .08); c.textAlign = 'center'; c.fillText('1990 돌', W / 2, H * .93); }).rotation.z = .12;
+    panel(g, .55, .75, .32, 1.07, .03, board('#fff7e0', [['✦ 첫 돌 ✦', .1, '#b8860b'], ['초대합니다', .1, '#7a5b00'], ['그랜드호텔', .08, '#7a5b00'], ['♛', .14, '#d4a017']], '#d4a017'), 0, true);
+  },
+  m_gavel(g) {
+    const h = table(g, 1.3, .8, .74, '#3a2a1a');
+    cyl(g, .16, .16, .05, '#5a3a20', 0, h + .025, 0);
+    const gv = new THREE.Group(); gv.position.set(0, h + .17, 0); gv.rotation.z = .5; g.add(gv);
+    const head = cyl(gv, .07, .07, .28, '#6b4220', 0, 0, 0); head.rotation.x = Math.PI / 2;
+    const hd = cyl(gv, .025, .02, .45, '#7a4e28', .23, 0, 0); hd.rotation.z = Math.PI / 2;
+    panel(g, .9, .2, 0, h + .3, -.38, board('#fff', [['축제 예산 회의', .55, '#222']]), 0, true);
+  },
+  m_speaker(g) {
+    box(g, .1, 2.4, .1, '#7a7a7a', 0, 1.2, 0);
+    for (const s of [-1, 1]) { const h = cone(g, .2, .4, '#d8d8d8', s * .2, 2.15, .1, 16); h.rotation.x = Math.PI / 2 + .15; h.rotation.z = s * .4; }
+    box(g, .4, .75, .05, '#1b1b1b', .55, 1.1, .1);
+    panel(g, .36, .68, .55, 1.1, .128, board('#b2c7da', [['단체방', .1, '#333'], ['📢 공지', .1, '#333'], ['오늘 저녁', .1, '#222'], ['모임!', .12, '#222']]), 0, true);
+  },
+  m_bottles(g) {
+    box(g, 1.5, .5, .1, '#8a99a8', 0, .45, -.5); box(g, 1.5, .1, .5, '#5f6c78', 0, .3, -.3);   // a parked car's bumper
+    const green = () => new THREE.MeshStandardMaterial({ color:'#2f8f5b', transparent:true, opacity:.75, roughness:.15 });
+    [[-.4, .1, 1.3], [.1, .25, .4], [.45, -.05, 1.9], [-.1, .4, 2.6]].forEach(([x, z, ry]) => {
+      const b = new THREE.Group(); b.position.set(x, .08, z); b.rotation.set(0, ry, Math.PI / 2); g.add(b);
+      cyl(b, .07, .07, .26, green(), 0, 0, 0); cyl(b, .025, .05, .1, green(), 0, .17, 0);
+    });
+    cyl(g, .07, .07, .26, green(), .6, .13, .4); cyl(g, .025, .05, .1, green(), .6, .3, .4);
+    for (let i = 0; i < 5; i++) box(g, .05, .01, .03, '#9fe0bc', -.5 + i * .2, .45, -.44).rotation.z = i;   // shatter sparkle
+  },
+});
+
+// ---------------------------------------------------------------- shared prop helpers (screens, phones, cars, bubbles)
+const emo = (e, bg = '#fff', cap, capCol = '#222') => (c, W, H) => {
+  c.fillStyle = bg; c.fillRect(0, 0, W, H); c.textAlign = 'center'; c.textBaseline = 'middle';
+  const s = Math.min(W, H) * (cap ? .5 : .7); c.font = `${s}px ${EMOJI_FONT}`; c.fillText(e, W / 2, cap ? H * .42 : H / 2 + s * .05);
+  if (cap) { let px = H * .12; c.font = FONT(px); while (c.measureText(cap).width > W * .9 && px > 8) { px -= 2; c.font = FONT(px); } c.fillStyle = capCol; c.fillText(cap, W / 2, H * .84); }
+};
+function phone(g, draw, h0 = .5) {
+  const h = plinth(g, h0, .7, .6, '#2b2b2b');
+  box(g, .7, 1.3, .06, '#1b1b1b', 0, h + .68, 0); panel(g, .62, 1.18, 0, h + .68, .032, draw, 0, true);
+  return h;
+}
+function monitor(g, draw, w = .9, hgt = .6, base) {
+  const h = base === undefined ? table(g, 1.3, .7) : base;
+  box(g, w + .06, hgt + .06, .05, '#1b1b1b', 0, h + .17 + hgt / 2, -.1); box(g, .06, .17, .06, '#1b1b1b', 0, h + .085, -.1);
+  panel(g, w, hgt, 0, h + .17 + hgt / 2, -.073, draw, 0, true);
+  return h;
+}
+function car(g, x, z, col, ry = 0, s = 1) {
+  const c = new THREE.Group(); c.position.set(x, 0, z); c.rotation.y = ry; c.scale.setScalar(s); g.add(c);
+  box(c, 1.0, .4, 2.0, col, 0, .4, 0); box(c, .9, .35, 1.0, col, 0, .78, -.1);
+  box(c, .86, .3, .02, '#bfe3ff', 0, .78, .41).rotation.x = -.3;
+  for (const [xx, zz] of [[-.5, .65], [.5, .65], [-.5, -.65], [.5, -.65]]) cyl(c, .18, .18, .12, '#222', xx, .18, zz).rotation.z = Math.PI / 2;
+  box(c, .2, .08, .02, '#ffeeaa', -.3, .45, 1.0); box(c, .2, .08, .02, '#ffeeaa', .3, .45, 1.0);
+  box(c, .2, .08, .02, '#d33', -.3, .45, -1.0); box(c, .2, .08, .02, '#d33', .3, .45, -1.0);
+  return c;
+}
+function bubble(g, text, x, y, z, w = 1.1, h = .55, col = '#ffffff', fg = '#222') {
+  const tex = canvasTex(Math.round(w * 300), Math.round(h * 300), (c, W, H) => {
+    c.fillStyle = col; c.beginPath();
+    if (c.roundRect) c.roundRect(4, 4, W - 8, H * .76, H * .2); else c.rect(4, 4, W - 8, H * .76);
+    c.fill(); c.beginPath(); c.moveTo(W * .22, H * .76); c.lineTo(W * .16, H - 2); c.lineTo(W * .36, H * .76); c.fill();
+    let px = H * .26; c.font = FONT(px); while (c.measureText(text).width > W * .86 && px > 8) { px -= 2; c.font = FONT(px); }
+    c.fillStyle = fg; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, W / 2, H * .4);
+  });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map:tex, transparent:true, side:THREE.DoubleSide }));
+  m.position.set(x, y, z); g.add(m); return m;
+}
+function easel(g) {
+  const e = M('#6b4a2e');
+  box(g, .06, 1.8, .06, e, -.5, .9, -.1).rotation.z = .08; box(g, .06, 1.8, .06, e, .5, .9, -.1).rotation.z = -.08;
+  box(g, 1.2, .05, .14, e, 0, .6, 0);
+}
+function post(g, h = 2.0, col = '#666') { box(g, .08, h, .08, col, 0, h / 2, -.05); }
+const steel = () => new THREE.MeshStandardMaterial({ color:'#c7ccd1', metalness:.6, roughness:.3 });
+
+Object.assign(B, {
+  // ---------------- 식품(추정)
+  g_broccoli(g) {
+    const h = plinth(g, .7, .9, .7, '#3a5a3a');
+    for (let i = 0; i < 3; i++) { cyl(g, .05, .07, .35, '#8fbf6a', -.25 + i * .25, h + .17, 0); for (let k = 0; k < 6; k++) sph(g, .1, '#2f7a3e', -.25 + i * .25 + Math.cos(k) * .1, h + .4 + (k % 2) * .06, Math.sin(k) * .1); }
+    box(g, .7, .03, .1, '#c0392b', 0, h + .2, .08);
+  },
+  g_magnifier(g) {
+    const wire = M('#b0b6bd');
+    box(g, 1.0, .5, .65, wire, 0, .75, 0).material.wireframe = true; box(g, 1.0, .02, .65, '#888', 0, .5, 0);
+    for (const [x, z] of [[-.45, -.28], [.45, -.28], [-.45, .28], [.45, .28]]) { box(g, .03, .5, .03, '#888', x, .25, z); sph(g, .05, '#222', x, .05, z); }
+    box(g, .03, .03, .7, '#444', .55, 1.05, 0); box(g, .03, .03, .7, '#444', .55, 1.05, 0).rotation.y = 0;
+    tor(g, .2, .03, '#333', .35, 1.35, .1); const lens = cyl(g, .19, .19, .01, glassMat(), .35, 1.35, .1); lens.rotation.x = Math.PI / 2;
+    box(g, .04, .3, .04, '#333', .5, 1.12, .1).rotation.z = .6;
+    panel(g, .3, .12, .35, 1.35, .12, board('#fff', [['~11.30', .7, '#c0392b']]), 0, true);
+  },
+  g_lunch(g) {
+    const h = table(g, 1.2, .8);
+    box(g, .6, .12, .4, '#e7d3a7', 0, h + .06, 0); box(g, .6, .12, .4, '#c48a4a', 0, h + .19, -.05).rotation.x = -.3;
+    for (let i = 0; i < 6; i++) sph(g, .05, ['#3f8f3f', '#e8a040', '#c0392b'][i % 3], -.2 + (i % 3) * .2, h + .13, -.08 + Math.floor(i / 3) * .15);
+    box(g, .16, .04, .12, '#8a4a2a', .15, h + .14, .1); box(g, .7, .015, .06, '#e84393', 0, h + .005, .3);
+  },
+  g_mackerel(g) {
+    const h = plinth(g, .6, 1.1, .7, '#d8e3ea');
+    for (let i = 0; i < 8; i++) box(g, .12, .08, .12, '#eef6fb', -.45 + (i % 4) * .3, h + .04, -.15 + Math.floor(i / 4) * .3);
+    const f = new THREE.Group(); f.position.set(0, h + .45, 0); f.rotation.z = .4; g.add(f);
+    sph(f, .12, '#3d5f7a', 0, 0, 0, 3.2, 1, 1); sph(f, .11, '#e9eef2', 0, -.03, 0, 3, .6, .9);
+    cone(f, .14, .22, '#3d5f7a', .46, 0, 0, 4).rotation.z = Math.PI / 2; sph(f, .025, '#111', -.3, .03, .08);
+    for (let i = 0; i < 5; i++) box(f, .02, .1, .2, '#1c2f3d', -.2 + i * .1, .06, 0);
+  },
+  g_milk(g) {
+    const h = table(g, 1.1, .8);
+    const cup = new THREE.Group(); cup.position.set(-.1, h + .08, 0); cup.rotation.z = 1.45; g.add(cup);
+    cyl(cup, .1, .09, .28, glassMat(), 0, 0, 0); cyl(cup, .085, .085, .2, '#fbfbf7', 0, -.02, 0);
+    const pool = cyl(g, .35, .35, .01, '#fbfbf7', .25, h + .006, .05); pool.scale.set(1.3, 1, .8);
+    box(g, .05, .18, .05, '#fbfbf7', .55, h - .09, .2);
+    panel(g, .5, .18, 0, h + .5, -.3, board('#fff', [['엄마가 매일', .6, '#3a7bd5']]), 0, true);
+  },
+  g_salad(g) {
+    const h = plinth(g, .7, .8, .7);
+    box(g, .55, .14, .4, glassMat(), 0, h + .07, 0);
+    for (let i = 0; i < 9; i++) sph(g, .07, ['#6ab04c', '#badc58', '#e55039'][i % 3], -.18 + (i % 3) * .18, h + .12, -.1 + Math.floor(i / 3) * .1, 1, .5, 1);
+    panel(g, .5, .15, 0, h + .35, 0, board('#fff', [['어제 점심', .65, '#2d7a3a']]), 0, true);
+  },
+  g_stew(g) {
+    const h = table(g, 1.1, .8, .74, '#5a4636');
+    cyl(g, .25, .2, .2, '#2a2420', 0, h + .1, 0); cyl(g, .22, .22, .02, '#c0392b', 0, h + .19, 0);
+    for (let i = 0; i < 5; i++) sph(g, .04, '#e74c3c', Math.cos(i * 1.3) * .12, h + .21, Math.sin(i * 1.3) * .12);
+    box(g, .08, .04, .06, '#f5e6c8', .05, h + .21, -.05); box(g, .06, .03, .1, '#3f8f3f', -.07, h + .21, .06);
+    for (let i = 0; i < 3; i++) sph(g, .12 + i * .05, new THREE.MeshBasicMaterial({ color:'#e8e8e8', transparent:true, opacity:.3 - i * .08, depthWrite:false }), 0, h + .45 + i * .28, 0);
+  },
+  g_onigiri(g) {
+    const h = plinth(g, .7, .8, .7);
+    const tri = new THREE.Shape(); tri.moveTo(-.35, 0); tri.lineTo(.35, 0); tri.lineTo(0, .6); tri.closePath();
+    const o = new THREE.Mesh(new THREE.ExtrudeGeometry(tri, { depth:.2, bevelEnabled:true, bevelSize:.04, bevelThickness:.03, bevelSegments:3 }), M('#fbfbf7'));
+    o.position.set(0, h + .02, -.1); o.castShadow = true; g.add(o);
+    o.scale.setScalar(1.25); box(g, .34, .28, .36, '#1d2b1d', 0, h + .16, .02);
+    panel(g, .3, .12, 0, h + .22, .205, board('#e74c3c', [['참치마요', .7, '#fff']]), 0);
+  },
+  g_pharmacy(g) {
+    post(g, 2.2); panel(g, .9, .5, 0, 1.95, .0, board('#2e8b57', [['✚ 약국', .55, '#fff']]), 0, true);
+    const p = person(g, .3, .35, '#d6a33a', -.5); p.rotation.x = .35; p.position.y = .05;
+    sph(g, .08, '#9bc46a', .1, 1.05, .55);
+  },
+  g_boxes(g) {
+    for (let i = 0; i < 9; i++) {
+      const x = (i % 3 - 1) * .48, y = .2 + Math.floor(i / 3) * .4;
+      box(g, .44, .38, .44, i % 2 ? '#f4f4f0' : '#c4935f', x + (i % 2) * .03, y, 0).rotation.y = (i % 4 - 1.5) * .06;
+      if (i < 3) panel(g, .34, .12, x, y, .225, board('#1a73e8', [['새벽배송', .7, '#fff']]), 0);
+    }
+  },
+  g_onion(g) {
+    const h = table(g, 1.2, .8);
+    box(g, .6, .04, .4, '#d9b382', 0, h + .02, 0);
+    for (let i = 0; i < 3; i++) { sph(g, .1, '#e8d9e8', -.15 + i * .15, h + .08, 0, 1, .5, 1); tor(g, .07, .012, '#b57ab5', -.15 + i * .15, h + .12, 0).rotation.x = Math.PI / 2; }
+    panel(g, .9, .45, 0, h + .55, -.35, board('#111', [['속보', .25, '#ffd166'], ['대장균 검출', .3, '#fff']]), 0, true);
+  },
+
+  // ---------------- 건강
+  h_sweetpotato(g) {
+    const h = plinth(g, .7, .9, .7, '#6b4a2e');
+    box(g, .7, .04, .5, '#c9a46e', 0, h + .02, 0);
+    for (let i = 0; i < 3; i++) sph(g, .09, '#7a2e46', -.2 + i * .2, h + .1, -.1, 2, 1, 1).rotation.y = i * .4;
+    for (let i = 0; i < 3; i++) sph(g, .07, '#f5f0e6', -.2 + i * .2, h + .1, .15, 1, 1.25, 1);
+  },
+  h_shoes(g) {
+    box(g, 1.6, .01, .6, '#c0563a', 0, .005, 0); box(g, 1.6, .012, .04, '#fff', 0, .01, -.25); box(g, 1.6, .012, .04, '#fff', 0, .01, .25);
+    for (const [x, z, lift] of [[-.25, -.1, 0], [.25, .1, .2]]) {
+      const s = new THREE.Group(); s.position.set(x, lift + .08, z); s.rotation.z = lift ? -.3 : 0; s.rotation.y = Math.PI / 2; g.add(s);
+      box(s, .2, .06, .5, '#fff', 0, 0, 0); box(s, .18, .14, .38, '#ff6b4a', 0, .1, -.04); box(s, .16, .1, .14, '#ff6b4a', 0, .18, -.16);
+    }
+    for (let i = 0; i < 3; i++) box(g, .3, .02, .02, '#fff', -.8, .2 + i * .1, 0);
+  },
+  h_watch(g) {
+    const h = plinth(g, .6, .8, .7);
+    box(g, .3, 1.0, .05, '#2b2b2b', 0, h + .5, -.05);
+    box(g, .5, .6, .12, '#111', 0, h + .5, 0);
+    panel(g, .44, .52, 0, h + .5, .061, (c, W, H) => {
+      c.fillStyle = '#000'; c.fillRect(0, 0, W, H); c.strokeStyle = '#888'; c.lineWidth = 4; c.beginPath(); c.arc(W * .3, H * .3, W * .18, Math.PI, 0); c.stroke();
+      c.beginPath(); c.moveTo(W * .3, H * .3); c.lineTo(W * .4, H * .17); c.stroke();
+      c.fillStyle = '#3ad16f'; c.font = FONT(H * .14); c.textAlign = 'center'; c.fillText('8,432', W / 2, H * .62); c.fillStyle = '#aaa'; c.font = FONT(H * .08); c.fillText('오늘 걸음', W / 2, H * .8);
+    }, 0, true);
+  },
+  h_basket(g) {
+    box(g, .8, .4, .5, '#e74c3c', 0, .2, 0).material.wireframe = true; box(g, .8, .02, .5, '#c0392b', 0, .01, 0);
+    tor(g, .3, .02, '#c0392b', 0, .45, 0).rotation.y = Math.PI / 2;
+    sph(g, .12, '#2f7a3e', -.2, .38, 0); cone(g, .05, .3, '#f39c12', 0, .4, 0).rotation.z = 1.2;
+    sph(g, .08, '#3d5f7a', .2, .35, .05, 2.5, .8, .8); sph(g, .1, '#c0392b', .1, .33, -.12);
+  },
+  h_tray(g) {
+    const h = table(g, 1.1, .8);
+    box(g, .7, .04, .5, steel(), 0, h + .02, 0);
+    [['#f5f0e6', -.18, .1], ['#c0392b', .18, .1], ['#3f8f3f', -.22, -.12], ['#e8a040', 0, -.12], ['#8a5a3a', .22, -.12]].forEach(([c, x, z]) => box(g, .2, .05, .16, c, x, h + .06, z));
+    sph(g, .05, '#f39c12', .05, h + .12, .2);
+  },
+  h_tv(g) {
+    box(g, 1.6, .45, .5, '#3a3f46', 0, .22, 0);
+    box(g, 1.4, .82, .05, '#111', 0, .95, 0);
+    panel(g, .66, .76, -.34, .95, .027, board('#5a6b5a', [['아침', .14, '#fff'], ['건강 프로', .12, '#fff'], ['📺 옛날', .1, '#cfc']]), 0, true);
+    panel(g, .66, .76, .34, .95, .027, board('#d62828', [['▶', .2, '#fff'], ['유튜브', .12, '#fff'], ['건강 채널', .1, '#fff']]), 0, true);
+  },
+  h_medal(g) {
+    const p = person(g, 0, 0, '#2e7d4f', 0);
+    box(p, .02, .3, .02, '#c62828', -.08, 1.25, .13).rotation.z = .3; box(p, .02, .3, .02, '#c62828', .08, 1.25, .13).rotation.z = -.3;
+    cyl(p, .1, .1, .02, '#e2b33a', 0, 1.06, .14).rotation.x = Math.PI / 2;
+    cone(g, .5, .9, '#6b8f5a', .7, .45, -.3, 5); cone(g, .15, .15, '#fff', .7, .85, -.3, 5);
+  },
+  h_meditation(g) {
+    box(g, .7, .02, 1.6, '#8e7cc3', 0, .01, 0);
+    box(g, .5, 1.0, .06, '#1b1b1b', 0, .9, -.6); panel(g, .44, .9, 0, .9, -.568, board('#2d2a4a', [['🧘', .2, '#fff'], ['명상 앱', .1, '#d7ccff'], ['숨을', .09, '#fff'], ['들이쉬세요', .08, '#fff']]), 0, true);
+    box(g, .04, .45, .04, '#1b1b1b', 0, .22, -.6);
+  },
+  h_phoneoff(g) {
+    phone(g, (c, W, H) => { c.fillStyle = '#0a0a0a'; c.fillRect(0, 0, W, H); c.strokeStyle = '#555'; c.lineWidth = W * .03; c.beginPath(); c.arc(W / 2, H * .45, W * .16, -1.1, 4.25); c.stroke(); c.beginPath(); c.moveTo(W / 2, H * .3); c.lineTo(W / 2, H * .44); c.stroke(); c.fillStyle = '#888'; c.font = FONT(H * .06); c.textAlign = 'center'; c.fillText('주말엔 OFF', W / 2, H * .7); });
+  },
+  h_stetho(g) {
+    box(g, 1.5, .06, .45, '#8a6a45', 0, .45, 0); box(g, 1.5, .4, .06, '#8a6a45', 0, .7, -.2);
+    for (const x of [-.65, .65]) box(g, .06, .45, .4, '#444', x, .22, 0);
+    const tube = tor(g, .25, .02, '#222', 0, .5, .05); tube.rotation.x = Math.PI / 2; tube.scale.y = .7;
+    cyl(g, .07, .07, .03, steel(), .3, .5, .15); box(g, .2, .02, .02, steel(), -.25, .5, -.08);
+  },
+  h_thermo(g) {
+    for (const s of [-1, 1]) box(g, .08, 2.4, .08, '#555', s * .6, 1.2, -.1);
+    panel(g, 1.25, .55, 0, 2.05, -.05, board('#111', [['폭염 40도', .35, '#ff4d4d'], ['응급실 급증', .25, '#ffd166']]), 0, true);
+    cyl(g, .07, .07, 1.1, '#f2f2f2', 0, 1.05, 0); cyl(g, .04, .04, 1.0, '#e53935', 0, 1.0, .02); sph(g, .14, '#e53935', 0, .45, 0);
+  },
+  h_tape(g) {
+    post(g, 2.2); for (const s of [-1, 1]) cone(g, .18, .35, '#d8d8d8', s * .22, 2.05, .1, 16).rotation.x = Math.PI / 2 + .1;
+    const h = plinth(g, .7, .9, .5);
+    box(g, .8, .5, .08, '#222', 0, h + .25, 0); panel(g, .6, .2, 0, h + .38, .041, board('#f2e6cf', [['국민체조', .65, '#c0392b']]), 0);
+    for (const x of [-.18, .18]) { cyl(g, .07, .07, .09, '#eee', x, h + .18, 0).rotation.x = Math.PI / 2; }
+    box(g, .3, .01, .01, '#5a3a20', 0, h + .12, .05).rotation.z = .3;
+  },
+  h_erdoor(g) {
+    box(g, 1.7, 2.5, .2, '#e8ecef', 0, 1.25, -.1);
+    box(g, .62, 2.0, .04, glassMat(), -.32, 1.0, .02); box(g, .62, 2.0, .04, glassMat(), .32, 1.0, .02);
+    panel(g, 1.0, .3, 0, 2.25, .01, board('#c62828', [['응급실', .65, '#fff']]), 0, true);
+    panel(g, .45, .6, .32, 1.2, .045, board('#fff', [['전공의', .15, '#c00'], ['사직으로', .15, '#222'], ['진료 불가', .15, '#c00']], '#c00'), 0);
+  },
+
+  // ---------------- 지형
+  t_map(g) {
+    const h = table(g, 1.5, 1.0, .7, '#4a4a4a');
+    box(g, 1.4, .04, .9, '#4f8fc0', 0, h + .02, 0);
+    box(g, .45, .06, .7, '#6f9a4d', -.05, h + .06, -.05).rotation.y = .2; box(g, .35, .06, .3, '#6f9a4d', .05, h + .06, .3);
+    for (let i = 0; i < 6; i++) cone(g, .08 + (i % 2) * .03, .25 + (i % 3) * .08, '#7a6a4a', -.05 + Math.sin(i) * .12, h + .2, -.3 + i * .1, 6);
+  },
+  t_hiker(g) {
+    cone(g, .8, 1.0, '#7a8f5a', 0, .5, -.2, 7);
+    const p = person(g, .3, .3, '#e67e22', -.4, .8); box(p, .03, .9, .03, '#555', .3, .45, .1).rotation.z = -.2;
+    box(p, .3, .4, .18, '#2c3e50', 0, 1.1, -.18);
+  },
+  t_bucket(g) {
+    sph(g, .6, '#e3cf9f', 0, 0, 0, 1.3, .35, 1.1);
+    cyl(g, .26, .2, .35, '#e53935', 0, .38, .1); tor(g, .25, .015, '#c62828', 0, .7, .1).rotation.x = .3;
+    box(g, .08, .5, .03, '#f1c40f', .4, .35, .2).rotation.z = -.5; box(g, .16, .2, .03, '#f1c40f', .52, .14, .2).rotation.z = -.5;
+  },
+  t_sandcastle(g) {
+    sph(g, .7, '#e3cf9f', 0, 0, 0, 1.4, .3, 1);
+    box(g, .5, .35, .8, '#d9c08a', -.05, .3, 0).rotation.y = .2;
+    for (const [x, z] of [[-.35, -.3], [.3, -.3], [-.3, .35], [.05, .45]]) { cyl(g, .12, .14, .5, '#d9c08a', x, .35, z); cone(g, .15, .2, '#cdb27a', x, .7, z, 8); }
+    box(g, .02, .25, .02, '#555', .3, .95, -.3); box(g, .15, .08, .01, '#e53935', .37, 1.03, -.3);
+    for (let i = 0; i < 4; i++) box(g, .6, .02, .05, '#bfe3ff', .6, .02, .5 + i * .1).rotation.y = .4;
+  },
+  t_parasols(g) {
+    [['#e74c3c', -.5, -.3], ['#3498db', .1, -.4], ['#f1c40f', .6, -.2], ['#2ecc71', -.3, .3], ['#9b59b6', .35, .35]].forEach(([c, x, z]) => {
+      box(g, .03, 1.6, .03, '#ddd', x, .8, z); const u = cone(g, .55, .3, c, x, 1.65, z, 10);
+    });
+  },
+  t_cottage(g) {
+    box(g, 1.1, .8, .9, '#b08a5a', 0, .4, 0);
+    const roof = cone(g, .85, .55, '#7a3b2e', 0, 1.07, 0, 4); roof.rotation.y = Math.PI / 4;
+    box(g, .25, .45, .02, '#5a3a20', 0, .23, .46); box(g, .25, .22, .02, '#bfe3ff', .32, .5, .46);
+    box(g, .15, .4, .15, '#6b4a2e', .3, 1.2, -.15);
+    for (let i = 0; i < 3; i++) sph(g, .1 + i * .04, new THREE.MeshBasicMaterial({ color:'#ddd', transparent:true, opacity:.4 - i * .1, depthWrite:false }), .3 + i * .1, 1.55 + i * .22, -.15);
+  },
+  t_doll(g) {
+    const h = plinth(g, .7, .7, .6, '#2b2b2b');
+    cyl(g, .16, .22, .55, '#c0392b', 0, h + .28, 0); box(g, .34, .06, .02, '#f1c40f', 0, h + .3, .2);
+    const head = new THREE.Group(); head.position.set(0, h + .68, 0); head.rotation.z = .25; g.add(head);
+    sph(head, .16, '#f5e0c8', 0, 0, 0); sph(head, .17, '#111', 0, .05, -.03, 1, .9, 1);
+    sph(head, .015, '#111', -.05, 0, .15); sph(head, .015, '#111', .05, 0, .15); sph(head, .02, '#c0392b', 0, -.06, .15);
+  },
+  t_crab(g) {
+    const h = plinth(g, .6, .9, .8);
+    cyl(g, .4, .35, .04, '#fafafa', 0, h + .02, 0);
+    sph(g, .2, '#d9480f', 0, h + .14, 0, 1.4, .5, 1);
+    for (let i = 0; i < 4; i++) for (const s of [-1, 1]) box(g, .3, .03, .03, '#c0390c', s * .32, h + .1, -.12 + i * .08).rotation.z = s * .3;
+    for (const s of [-1, 1]) { sph(g, .08, '#d9480f', s * .3, h + .2, .25, 1.4, .8, 1); box(g, .08, .02, .1, '#c0390c', s * .34, h + .24, .32).rotation.y = s * .4; }
+    sph(g, .025, '#111', -.05, h + .24, .17); sph(g, .025, '#111', .05, h + .24, .17);
+  },
+  t_torii(g) {
+    const red = M('#c0392b');
+    for (const s of [-1, 1]) cyl(g, .07, .08, 2.0, red, s * .6, 1.0, -.4);
+    box(g, 1.7, .1, .14, '#222', 0, 2.05, -.4); box(g, 1.5, .08, .12, red, 0, 1.75, -.4);
+    cyl(g, .05, .07, .5, '#555', 0, .9, .45).rotation.x = Math.PI / 2 - .2; for (const s of [-1, 1]) box(g, .02, .9, .02, '#555', s * .15, .45, .45).rotation.z = s * .2;
+  },
+  t_shell(g) {
+    const h = plinth(g, .7, .7, .6);
+    const sh = new THREE.Group(); sh.position.set(0, h + .2, 0); sh.rotation.z = -1.2; g.add(sh);
+    cone(sh, .2, .55, '#f3d9c0', 0, 0, 0, 16); for (let i = 0; i < 4; i++) tor(sh, .17 - i * .035, .025, '#e8b98a', 0, -.15 + i * .1, 0).rotation.x = Math.PI / 2;
+    sph(g, .12, '#f7c9b0', -.15, h + .1, .05, 1, .6, 1);
+  },
+  t_calendar(g) {
+    post(g, 1.0, '#444');
+    box(g, .8, 1.0, .05, '#222', 0, 1.4, 0);
+    for (let i = 0; i < 3; i++) { const p = panel(g, .5, .6, -.55 - i * .25, 1.6 + i * .2, .1, board('#fff', [[String(2015 + i * 3), .25, '#c0392b']], '#ddd'), 0); p.rotation.set(-.3, .4, .3 + i * .3); p.material.side = THREE.DoubleSide; }
+    panel(g, .72, .86, 0, 1.4, .028, board('#fff', [['2025', .22, '#c0392b'], ['10년', .14, '#222']], '#ddd'), 0);
+  },
+  t_flightboard(g) {
+    for (const s of [-1, 1]) box(g, .08, 2.2, .08, '#555', s * .7, 1.1, -.1);
+    box(g, 1.6, 1.1, .1, '#111', 0, 1.7, -.05);
+    panel(g, 1.5, 1.0, 0, 1.7, .006, (c, W, H) => {
+      c.fillStyle = '#111'; c.fillRect(0, 0, W, H); c.font = FONT(H * .09); c.textBaseline = 'middle';
+      [['✈ 도쿄', '매진'], ['✈ 오사카', '매진'], ['✈ 후쿠오카', '매진'], ['✈ 삿포로', '매진']].forEach(([a, b], i) => { c.fillStyle = '#ffd166'; c.textAlign = 'left'; c.fillText(a, W * .06, H * (.18 + i * .21)); c.fillStyle = '#ff4d4d'; c.textAlign = 'right'; c.fillText(b, W * .94, H * (.18 + i * .21)); });
+    }, 0, true);
+  },
+  t_armistice(g) {
+    const h = plinth(g, .8, 1.1, .7, '#3a3430');
+    box(g, 1.0, .5, .6, glassMat(), 0, h + .25, 0);
+    for (const x of [-.38, .38]) cyl(g, .05, .05, .45, '#8a6a45', x, h + .1, 0).rotation.x = Math.PI / 2;
+    panel(g, .72, .4, 0, h + .1, 0, board('#efe2c0', [['1953', .3, '#5a3a20'], ['정전협정', .3, '#5a3a20']]), 0).rotation.x = -Math.PI / 2 + .3;
+    panel(g, .9, .14, 0, .5, .355, board('#c9a646', [['휴전일 뿐, 평화조약 아님', .55, '#222']]), 0);
+  },
+});
+
+Object.assign(B, {
+  // ---------------- 인터넷
+  n_search(g) {
+    box(g, 1.5, 1.0, .6, '#30343a', 0, .5, -.2);
+    monitor(g, (c, W, H) => {
+      c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.strokeStyle = '#4285f4'; c.lineWidth = 6; c.strokeRect(W * .08, H * .2, W * .84, H * .2);
+      c.fillStyle = '#333'; c.font = FONT(H * .08); c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('🔍 맛집 영업시간 여행', W * .12, H * .3);
+      ['맛집 추천 ★4.7', '영업시간 9-22시', '부산 여행 코스'].forEach((t, i) => { c.fillStyle = '#1a0dab'; c.fillText(t, W * .1, H * (.55 + i * .14)); });
+    }, .9, .6, 1.0);
+  },
+  n_headline(g) { phone(g, board('#eaf4ff', [['☀ 23°', .1, '#f39c12'], ['맑음', .06, '#555'], ['━━━━', .04, '#bbb'], ['오늘의', .06, '#222'], ['헤드라인', .07, '#222'], ['📰', .1, '#222']])); },
+  n_modem(g) {
+    const h = table(g, 1.2, .8);
+    box(g, .5, .12, .35, '#d9d4c8', -.1, h + .06, 0);
+    for (let i = 0; i < 5; i++) sph(g, .015, ['#3ad16f', '#ffcc00', '#ff4d4d'][i % 3], -.28 + i * .08, h + .08, .18);
+    box(g, .22, .06, .5, '#2b2b2b', .4, h + .05, 0); cyl(g, .01, .01, .6, '#222', .2, h + .02, .2).rotation.z = Math.PI / 2;
+    bubble(g, '삐— 지지직', 0, h + .65, 0, 1.1, .5);
+  },
+  n_alerts(g) {
+    monitor(g, (c, W, H) => {
+      c.fillStyle = '#f3f3f3'; c.fillRect(0, 0, W, H); c.font = FONT(H * .075); c.textAlign = 'left'; c.textBaseline = 'middle';
+      for (let i = 0; i < 6; i++) { c.fillStyle = '#ffe600'; c.fillRect(W * .06, H * (.06 + i * .15), W * .88, H * .12); c.fillStyle = '#3a1d1d'; c.fillText(`💬 새 메시지 ${32 - i}`, W * .1, H * (.12 + i * .15)); }
+    });
+    sph(g, .1, '#e53935', .45, 1.6, -.05); panel(g, .18, .12, .45, 1.6, .06, board('#e53935', [['32', .8, '#fff']]), 0, true);
+  },
+  n_youtube(g) {
+    post(g, 1.2, '#444');
+    box(g, 1.2, .8, .12, '#ff0000', 0, 1.6, 0);
+    panel(g, 1.1, .7, 0, 1.6, .061, (c, W, H) => { c.fillStyle = '#ff0000'; c.fillRect(0, 0, W, H); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(W * .4, H * .25); c.lineTo(W * .65, H * .5); c.lineTo(W * .4, H * .75); c.closePath(); c.fill(); }, 0, true);
+  },
+  n_hourglass(g) { monitor(g, emo('⏳', '#0a1a2a', '로딩 중...', '#9cf'), .9, .6); },
+  n_banking(g) { phone(g, board('#0f6e5a', [['🏦', .1, '#fff'], ['이체 완료', .09, '#fff'], ['✓', .14, '#7dffb2'], ['50,000원', .07, '#e0fff2']])); },
+  n_crt(g) {
+    const h = table(g, 1.2, .8);
+    box(g, .7, .6, .6, '#d9d4c8', 0, h + .35, -.05); box(g, .5, .45, .4, '#cfc9bc', 0, h + .33, -.4);
+    panel(g, .58, .46, 0, h + .36, .252, (c, W, H) => { c.fillStyle = '#0a2a0a'; c.fillRect(0, 0, W, H); c.fillStyle = '#7dff7d'; for (let i = 0; i < 4; i++) c.fillRect(W * .08, H * (.12 + i * .14), W * (.84 - (i === 3 ? .4 : 0)), H * .06); }, 0, true);
+    box(g, .6, .04, .2, '#d9d4c8', 0, h + .02, .3);
+  },
+  n_report(g) {
+    const h = table(g, 1.2, .8);
+    for (let i = 0; i < 6; i++) box(g, .45, .015, .6, '#fafafa', (i % 2) * .02, h + .01 + i * .016, 0).rotation.y = (i - 3) * .03;
+    ['#ffd166', '#ff8fab', '#8fd3ff', '#b5f28a', '#ffd166', '#ff8fab'].forEach((c, i) => box(g, .1, .1, .005, c, -.15 + (i % 3) * .15, h + .16 + Math.floor(i / 3) * .03, .29 + Math.floor(i / 3) * .005).rotation.x = -.2);
+    panel(g, .4, .1, 0, h + .11, .305, board('#fafafa', [['보고서', .7, '#222']]), 0);
+  },
+  n_mukbang(g) { box(g, 1.7, 1.1, .1, '#111', 0, 1.6, -.1); post(g, 1.1, '#333'); panel(g, 1.6, 1.0, 0, 1.6, -.04, emo('🍜', '#ffe7c2', '먹방 LIVE', '#c0392b'), 0, true); },
+  n_charging(g) {
+    phone(g, board('#111', [['🔋', .16, '#3ad16f'], ['100%', .08, '#3ad16f'], ['하루 종일', .06, '#aaa']]));
+    const cable = tor(g, .3, .015, '#eee', .45, .4, 0); cable.rotation.y = Math.PI / 2;
+    box(g, .12, .18, .06, '#fff', .7, .25, -.25);
+  },
+  n_catpiano(g) {
+    const h = table(g, 1.3, .6, .7, '#111');
+    for (let i = 0; i < 12; i++) box(g, .09, .03, .35, '#fff', -.55 + i * .1, h + .02, 0); for (let i = 0; i < 8; i++) if (i % 7 !== 2) box(g, .05, .04, .2, '#111', -.5 + i * .14, h + .05, -.07);
+    const cat = new THREE.Group(); cat.position.set(0, h + .1, -.2); g.add(cat);
+    sph(cat, .18, '#f39c4a', 0, .15, 0, 1, 1.1, .9); sph(cat, .13, '#f39c4a', 0, .42, .02);
+    for (const s of [-1, 1]) { cone(cat, .05, .1, '#f39c4a', s * .08, .55, 0, 4); box(cat, .06, .2, .06, '#f39c4a', s * .12, .15, .2).rotation.x = -.8; }
+    sph(cat, .02, '#111', -.05, .45, .13); sph(cat, .02, '#111', .05, .45, .13);
+  },
+  n_shorts(g) {
+    for (let i = 0; i < 4; i++) { box(g, .5, .9, .03, '#1b1b1b', (i - 1.5) * .08, 1.1 + i * .05, -.3 + i * .1); }
+    panel(g, .46, .84, .12, 1.25, .015, emo('🎞️', '#111', '다음 ↑', '#fff'), 0, true);
+    post(g, .7, '#333');
+  },
+  n_dogcook(g) {
+    const h = table(g, 1.1, .7);
+    const dog = new THREE.Group(); dog.position.set(-.15, h, -.1); g.add(dog);
+    box(dog, .3, .35, .25, '#c99a5e', 0, .25, 0); sph(dog, .14, '#c99a5e', 0, .55, .05); box(dog, .1, .08, .1, '#a57a44', 0, .52, .17);
+    for (const s of [-1, 1]) box(dog, .06, .16, .04, '#7a5530', s * .12, .58, 0);
+    box(dog, .3, .4, .02, '#fff', 0, .25, .13); cyl(dog, .14, .14, .18, '#fff', 0, .72, 0);
+    cyl(g, .16, .16, .04, '#333', .3, h + .3, .05); box(g, .25, .03, .03, '#333', .5, h + .3, .05); sph(g, .07, '#f9d66b', .3, h + .45, .05, 1, .3, 1);
+  },
+  n_daycal(g) {
+    box(g, .9, .02, .7, '#e9e2d6', 0, .01, 0);
+    box(g, .5, .6, .1, '#c0392b', 0, 1.3, -.3); post(g, 1.0, '#555');
+    panel(g, .46, .5, 0, 1.25, -.248, board('#fff', [['11', .4, '#222'], ['오늘', .14, '#888']]), 0);
+    const p = panel(g, .46, .5, .1, .02, .1, board('#fff', [['21', .4, '#c0392b'], ['어제', .14, '#c0392b']]), 0); p.rotation.x = -Math.PI / 2; p.rotation.z = .4;
+  },
+  n_phishing(g) {
+    phone(g, board('#f4f4f4', [['[택배]', .08, '#555'], ['주소 확인', .1, '#c00'], ['바랍니다', .07, '#222'], ['http://xx.kr', .06, '#1a0dab']]));
+    const hook = new THREE.Mesh(new THREE.TorusGeometry(.18, .025, 8, 20, Math.PI * 1.3), M('#9aa0a8')); hook.position.set(.15, 1.75, .25); hook.rotation.z = Math.PI; g.add(hook);
+    box(g, .015, .9, .015, '#ccc', .33, 2.25, .25);
+  },
+  n_grandma(g) {
+    const gm = person(g, -.3, 0, '#8e5ea2', .3, .85); sph(gm, .14, '#ccc', 0, 1.62, -.02);
+    box(gm, .2, .35, .03, '#111', .15, 1.15, .2);
+    const teen = person(g, .35, .05, '#2d98da', -.6, .92); box(teen, .1, .5, .1, '#2d98da', -.3, 1.25, .2).rotation.z = 1.2;
+    bubble(g, '할머니 그거 사기야!', .4, 2.0, 0, 1.3, .5);
+  },
+
+  // ---------------- 전화기
+  p_camera(g) {
+    const h = plinth(g, .5, .7, .6, '#2b2b2b');
+    box(g, .7, 1.3, .06, '#2c3e50', 0, h + .68, 0);
+    for (const [x, y] of [[-.15, .3], [.08, .3], [-.15, .1]]) { cyl(g, .09, .09, .06, '#111', x, h + .68 + y, .05).rotation.x = Math.PI / 2; cyl(g, .05, .05, .07, '#3a6ea5', x, h + .68 + y, .055).rotation.x = Math.PI / 2; }
+    sph(g, .05, new THREE.MeshBasicMaterial({ color:'#fffbe0' }), .08, h + .88, .05);
+    for (let i = 0; i < 8; i++) box(g, .3, .02, .01, '#fff7c2', .08 + Math.cos(i * .8) * .25, h + .88 + Math.sin(i * .8) * .25, .05).rotation.z = i * .8;
+  },
+  p_payment(g) {
+    const h = table(g, 1.2, .7, .9, '#ddd');
+    box(g, .3, .12, .45, '#222', 0, h + .06, 0); const s = box(g, .28, .2, .03, '#222', 0, h + .2, -.18); s.rotation.x = -.4;
+    panel(g, .25, .17, 0, h + .2, -.165, board('#0f6e5a', [['결제 완료!', .45, '#fff']]), 0, true).rotation.x = -.4;
+    box(g, .2, .005, .32, '#e2b33a', .05, h + .14, .05).rotation.z = .3;
+  },
+  p_brick(g) {
+    const h = plinth(g, .7, .7, .6);
+    box(g, .25, .7, .14, '#2b2b2b', 0, h + .35, 0); cyl(g, .02, .02, .3, '#111', .08, h + .85, 0);
+    panel(g, .18, .1, 0, h + .55, .071, board('#9fb08a', [['010', .7, '#222']]), 0, true);
+    for (let i = 0; i < 12; i++) box(g, .04, .03, .01, '#888', -.06 + (i % 3) * .06, h + .4 - Math.floor(i / 3) * .05, .07);
+  },
+  p_earbuds(g) {
+    const h = plinth(g, .7, .8, .6);
+    box(g, .4, .25, .2, '#f4f4f4', 0, h + .13, 0);
+    for (const s of [-1, 1]) { sph(g, .09, '#fff', s * .25, h + .45, .05); cyl(g, .03, .03, .25, '#fff', s * .25, h + .3, .05); }
+    for (let i = 0; i < 3; i++) panel(g, .12, .12, -.4 + i * .4, h + .8 + (i % 2) * .1, 0, emo('🎵', '#00000000'), 0, true).material.transparent = true;
+  },
+  p_flip(g) {
+    const h = plinth(g, .7, .7, .6);
+    box(g, .3, .45, .05, '#8e9aa6', 0, h + .25, 0); const top = box(g, .3, .45, .05, '#8e9aa6', 0, h + .68, -.05); top.rotation.x = -.2;
+    panel(g, .24, .3, 0, h + .7, -.02, board('#6aa0d8', [['12:30', .3, '#fff']]), 0, true).rotation.x = -.2;
+    for (let i = 0; i < 12; i++) panel(g, .06, .05, -.08 + (i % 3) * .08, h + .38 - Math.floor(i / 3) * .065, .026, board('#ddd', [[String((i + 1) % 10), .7, '#222']]), 0);
+  },
+  p_battery(g) {
+    for (const s of [-1, 1]) box(g, .06, 1.2, .06, '#555', s * .5, .6, -.05);
+    box(g, 1.2, .55, .08, '#222', 0, 1.45, 0); box(g, .1, .2, .08, '#222', .65, 1.45, 0);
+    box(g, .2, .45, .02, '#e53935', -.43, 1.45, .05);
+    panel(g, .6, .2, .1, 1.45, .045, board('#222', [['1%', .7, '#e53935']]), 0, true);
+  },
+  p_talkbubble(g) {
+    phone(g, board('#2c3e50', [['📞', .14, '#fff'], ['친구', .08, '#fff'], ['통화 중', .06, '#9cf']]));
+    bubble(g, '오늘 차 막혀 죽는 줄!', 0, 1.85, .3, 1.3, .5);
+  },
+  p_dishes(g) {
+    box(g, 1.4, .9, .6, '#e9ecef', 0, .45, -.1); box(g, .6, .1, .4, '#b0b6bd', -.2, .88, -.1);
+    for (let i = 0; i < 4; i++) cyl(g, .14, .12, .02, '#fff', -.2, .95 + i * .03, -.1);
+    const p = person(g, .45, .3, '#e67e22', 0, .9); box(p, .06, .2, .12, '#111', .17, 1.4, 0).rotation.z = .5;
+    for (let i = 0; i < 5; i++) sph(g, .05, new THREE.MeshBasicMaterial({ color:'#fff', transparent:true, opacity:.7 }), -.3 + i * .08, 1.05 + (i % 2) * .05, 0);
+  },
+  p_voicemail(g) {
+    phone(g, (c, W, H) => {
+      c.fillStyle = '#1e1e2e'; c.fillRect(0, 0, W, H); c.fillStyle = '#fff'; c.font = FONT(H * .06); c.textAlign = 'center'; c.fillText('음성 메시지', W / 2, H * .2);
+      c.fillStyle = '#7dd3fc'; for (let i = 0; i < 14; i++) { const hh = H * (.04 + Math.abs(Math.sin(i * 1.7)) * .12); c.fillRect(W * (.1 + i * .057), H * .45 - hh / 2, W * .035, hh); }
+      c.fillStyle = '#fff'; c.font = FONT(H * .1); c.fillText('▶ 0:42', W / 2, H * .72);
+    });
+  },
+  p_tiktok(g) {
+    phone(g, emo('🎵', '#111', '친구가 보낸 링크', '#fff'));
+    for (let i = 0; i < 4; i++) tor(g, .09, .025, '#9aa0a8', .45 + i * .13, 1.0 + i * .12, .1).rotation.y = i % 2 ? Math.PI / 2 : 0;
+  },
+  p_walkcall(g) {
+    box(g, 1.6, .01, .5, '#d0c8bc', 0, .005, 0);
+    const p = person(g, 0, 0, '#16a085', Math.PI / 2); box(p, .06, .2, .12, '#111', .2, 1.55, 0);
+    p.children[0].rotation.x = .3; p.children[1].rotation.x = -.3;
+    bubble(g, '엄마, 30분째 통화 중', 0, 1.9, .2, 1.2, .45);
+  },
+  p_galaxy(g) {
+    const h = plinth(g, .6, .9, .7);
+    box(g, .7, .12, .5, '#111', 0, h + .06, 0); const lid = box(g, .7, .5, .04, '#111', 0, h + .35, -.25);
+    panel(g, .6, .4, 0, h + .35, -.228, emo('▶', '#e53935', '비교 영상', '#fff'), 0, true);
+    panel(g, .5, .08, 0, h + .07, .251, board('#111', [['Galaxy', .8, '#fff']]), 0, true);
+  },
+  p_capsule(g) {
+    const h = plinth(g, .5, .8, .6);
+    cyl(g, .25, .25, .6, steel(), -.2, h + .3, 0); sph(g, .25, steel(), -.2, h + .6, 0);
+    const lid = sph(g, .25, steel(), .35, h + .2, .1, 1, .5, 1);
+    box(g, .16, .3, .05, '#555', .15, h + .45, .2).rotation.z = -.3;
+    bubble(g, '5년 전', .2, h + 1.05, 0, .7, .35);
+  },
+  p_turtles(g) {
+    [[-.5, 0], [0, .15], [.5, 0]].forEach(([x, z], i) => {
+      const p = person(g, x, z, ['#e84393', '#0984e3', '#00b894'][i], 0, .85);
+      p.children[2].rotation.x = .3; p.children[5].position.z = .14; p.children[5].position.y = 1.48;
+      box(p, .1, .16, .02, '#111', 0, 1.05, .25).rotation.x = -.8;
+    });
+  },
+
+  // ---------------- 기술
+  k_kiosk(g) {
+    box(g, .7, 1.6, .4, '#2b2f36', 0, .8, -.1);
+    panel(g, .6, .7, 0, 1.15, .101, (c, W, H) => { c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); for (let i = 0; i < 9; i++) for (let j = 0; j < 9; j++) if ((i * 7 + j * 3 + i * j) % 3 === 0 || (i < 3 && j < 3) || (i < 3 && j > 5) || (i > 5 && j < 3)) { c.fillStyle = '#111'; c.fillRect(W * (.1 + i * .09), H * (.1 + j * .09), W * .085, H * .085); } }, 0, true);
+    person(g, .7, .4, '#c0392b', -2.5, .85);
+  },
+  k_myphone(g) {
+    phone(g, (c, W, H) => {
+      c.fillStyle = '#4a6fa5'; c.fillRect(0, 0, W, H); const icons = ['📅', '💳', '💬', '🗺️', '📷', '🎵', '📧', '🛒', '⚙️'];
+      c.font = `${W * .2}px ${EMOJI_FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; icons.forEach((e, i) => c.fillText(e, W * (.2 + (i % 3) * .3), H * (.2 + Math.floor(i / 3) * .2)));
+    });
+  },
+  k_navi(g) {
+    box(g, 1.5, .7, .6, '#2b2b2b', 0, .35, 0); box(g, 1.5, .1, .3, '#333', 0, .75, -.15);
+    box(g, .7, .45, .05, '#111', 0, 1.0, -.1);
+    panel(g, .64, .4, 0, 1.0, -.074, (c, W, H) => { c.fillStyle = '#dfe9d8'; c.fillRect(0, 0, W, H); c.strokeStyle = '#1a73e8'; c.lineWidth = 10; c.beginPath(); c.moveTo(W * .5, H); c.lineTo(W * .5, H * .4); c.lineTo(W * .8, H * .2); c.stroke(); c.fillStyle = '#222'; c.font = FONT(H * .12); c.textAlign = 'center'; c.fillText('300m 우회전', W / 2, H * .15); }, 0, true);
+    tor(g, .2, .03, '#222', -.4, .95, .15).rotation.x = -.4;
+  },
+  k_atlas(g) {
+    box(g, 1.2, .06, .8, '#7a3b2e', 0, .03, 0);
+    for (const s of [-1, 1]) { const p = panel(g, .56, .74, s * .29, .065, 0, (c, W, H) => { c.fillStyle = '#f3ecd6'; c.fillRect(0, 0, W, H); c.strokeStyle = '#c0392b'; c.lineWidth = 4; for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(0, H * Math.random()); c.bezierCurveTo(W * .3, H * Math.random(), W * .6, H * Math.random(), W, H * Math.random()); c.stroke(); } c.fillStyle = '#4a7a3a'; c.fillRect(W * .2, H * .3, W * .2, H * .2); }); p.rotation.x = -Math.PI / 2; p.rotation.y = s * .1; }
+    panel(g, .5, .16, 0, .45, -.3, board('#7a3b2e', [['전국 지도', .6, '#f3ecd6']]), 0, true);
+  },
+  k_taxi(g) {
+    car(g, 0, -.2, '#f4c430', 1.2, .8);
+    box(g, .3, .12, .15, '#fff', -.05, .87, -.1).rotation.y = 1.2;
+    panel(g, .9, .3, 0, 1.55, .3, board('#e53935', [['떠나 버린 택시', .55, '#fff']]), 0, true);
+    for (let i = 0; i < 3; i++) box(g, .4, .02, .02, '#ccc', .9 + i * .1, .3 + i * .1, .3);
+  },
+
+  // ---------------- 날씨
+  w_tree(g) {
+    cyl(g, .1, .14, 1.2, '#6b4a2e', 0, .6, 0);
+    [['#f4a6c1', -.3, .3], ['#4caf50', .3, .3], ['#e67e22', -.3, -.3], ['#f5f7fa', .3, -.3]].forEach(([c, x, z]) => sph(g, .45, c, x * .9, 1.55, z * .9));
+    for (let i = 0; i < 12; i++) sph(g, .05, ['#f4a6c1', '#4caf50', '#e67e22', '#fff'][i % 4], Math.cos(i) * .8, .05, Math.sin(i * 1.3) * .6, 1, .3, 1);
+  },
+  w_slush(g) {
+    sph(g, .7, new THREE.MeshStandardMaterial({ color:'#b9c3c9', roughness:.2 }), 0, 0, 0, 1.4, .18, 1);
+    for (let i = 0; i < 20; i++) sph(g, .05 + (i % 3) * .02, i % 2 ? '#e8eef2' : '#8d98a0', Math.cos(i * 2.1) * .7, .1, Math.sin(i * 1.7) * .5);
+    for (let i = 0; i < 12; i++) box(g, .015, .15, .015, '#cfe3f2', -.6 + i * .11, 1.0 + (i % 3) * .3, (i % 2) * .2).rotation.z = .3;
+  },
+  w_typhoon(g) {
+    for (let i = 0; i < 6; i++) { const t = tor(g, .2 + i * .12, .05, new THREE.MeshStandardMaterial({ color:'#9aa8b5', transparent:true, opacity:.8 - i * .08 }), 0, .3 + i * .33, 0); t.rotation.x = Math.PI / 2; }
+    cone(g, .15, .3, '#6c7a89', 0, .15, 0);
+    const spin = new THREE.Group(); g.add(spin); spin.userData.spin = 2;
+    for (let i = 0; i < 8; i++) box(spin, .06, .02, .02, '#4caf50', Math.cos(i) * .6, .5 + i * .2, Math.sin(i) * .6);
+  },
+  w_calendar(g) {
+    post(g, 1.1, '#555');
+    box(g, .8, .9, .05, '#fff', 0, 1.5, 0);
+    panel(g, .76, .86, 0, 1.5, .03, board('#eaf4ff', [['❄ 1월', .14, '#1a5fb4'], ['영하 10도!', .17, '#1a5fb4'], ['🌸 ☀ 🍁 ❄', .12, '#222']]), 0);
+    for (let i = 0; i < 4; i++) box(g, .4, .015, .015, '#bfe3ff', .55 + i * .05, 1.3 + i * .12, .2);
+  },
+  w_coffee(g) {
+    box(g, .7, .45, .6, '#7a5a3c', 0, .22, 0); box(g, .7, .55, .1, '#7a5a3c', 0, .72, -.25);
+    box(g, .75, .08, .65, '#c0392b', 0, .5, .05).rotation.x = .1; box(g, .75, .5, .06, '#c0392b', 0, .3, .35);
+    cyl(g, .12, .1, .22, '#fff', .2, .65, .15); tor(g, .06, .015, '#fff', .34, .66, .15);
+    for (let i = 0; i < 3; i++) sph(g, .07 + i * .03, new THREE.MeshBasicMaterial({ color:'#eee', transparent:true, opacity:.35 - i * .1, depthWrite:false }), .2, .9 + i * .18, .15);
+  },
+  w_snowman(g) {
+    box(g, 1.3, 1.5, .06, '#8a6a45', 0, 1.25, -.05); box(g, 1.2, 1.4, .02, glassMat(), 0, 1.25, 0);
+    panel(g, 1.1, 1.3, 0, 1.25, .015, (c, W, H) => { c.fillStyle = 'rgba(230,240,245,.85)'; c.fillRect(0, 0, W, H); c.strokeStyle = '#7a8c99'; c.lineWidth = 8; c.beginPath(); c.arc(W / 2, H * .62, W * .2, 0, 7); c.stroke(); c.beginPath(); c.arc(W / 2, H * .32, W * .13, 0, 7); c.stroke(); c.lineWidth = 5; for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(W * (.3 + i * .08), H * .82); c.lineTo(W * (.3 + i * .08), H * (.88 + (i % 3) * .04)); c.stroke(); } }, 0, true).material.transparent = true;
+    box(g, 1.3, .05, .2, '#8a6a45', 0, .5, .05);
+  },
+  w_watermelon(g) {
+    const h = table(g, 1.2, .8);
+    for (const s of [-1, 1]) {
+      const half = new THREE.Mesh(new THREE.SphereGeometry(.28, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), M('#2e7d32'));
+      half.rotation.x = Math.PI; half.position.set(s * .25, h + .28, 0); half.castShadow = true; g.add(half);
+      cyl(g, .275, .275, .012, '#e53935', s * .25, h + .285, 0);
+    }
+    for (let i = 0; i < 8; i++) sph(g, .015, '#111', (i % 2 ? .25 : -.25) + Math.cos(i) * .14, h + .292, Math.sin(i) * .14, 1, .4, 1.6);
+  },
+  w_thermometer(g) {
+    box(g, .5, 2.3, .1, '#fff', 0, 1.25, -.05);
+    cyl(g, .07, .07, 1.8, '#eee', 0, 1.35, .05); cyl(g, .045, .045, 1.75, '#e53935', 0, 1.33, .07); sph(g, .14, '#e53935', 0, .38, .05);
+    for (let i = 0; i < 8; i++) panel(g, .16, .07, .17, .55 + i * .23, .005, board('#fff', [[String(i * 5 + 5) + '°', .8, i === 7 ? '#e53935' : '#333']]), 0);
+    panel(g, .4, .15, 0, 2.5, .005, board('#e53935', [['40°!', .8, '#fff']]), 0, true);
+  },
+  w_flood(g) {
+    car(g, .1, 0, '#3a6ea5', .4, .8);
+    const water = new THREE.Mesh(new THREE.BoxGeometry(1.8, .45, 1.8), new THREE.MeshStandardMaterial({ color:'#5b8db8', transparent:true, opacity:.75, roughness:.1 })); water.position.y = .23; g.add(water);
+    for (let i = 0; i < 5; i++) tor(g, .1 + i * .06, .01, '#dbe9f5', -.5, .46, .5).rotation.x = Math.PI / 2;
+  },
+
+  // ---------------- 교통
+  v_bus(g) {
+    box(g, 1.0, 1.1, 2.2, '#2e7d4f', 0, .7, -.3); box(g, .02, .5, 1.9, '#bfe3ff', .51, .95, -.3); box(g, .9, .5, .02, '#bfe3ff', 0, .95, .81);
+    for (const [x, z] of [[-.5, .4], [.5, .4], [-.5, -1.0], [.5, -1.0]]) cyl(g, .2, .2, .12, '#222', x, .2, z).rotation.z = Math.PI / 2;
+    for (let i = 0; i < 5; i++) sph(g, .1, '#d9a77f', .3 - (i % 2) * .5, 1.0, .5 - i * .35);
+    for (let i = 0; i < 3; i++) person(g, .3 + i * .3, .9 + (i % 2) * .2, ['#c0392b', '#555', '#2980b9'][i], .3, .7);
+  },
+  v_card(g) {
+    box(g, .3, 1.0, 1.0, '#9aa3ab', -.4, .5, 0); box(g, .3, 1.0, 1.0, '#9aa3ab', .4, .5, 0);
+    for (const s of [-1, 1]) box(g, .3, .2, .03, '#e53935', s * .17, .75, 0).rotation.y = s * .4;
+    box(g, .2, .02, .25, '#1a73e8', -.4, 1.02, .2);
+    panel(g, .4, .25, .1, 1.35, .3, board('#1a73e8', [['T-money', .4, '#fff'], ['삑', .45, '#ffd166']]), 0, true).rotation.z = -.2;
+  },
+  v_trains(g) {
+    box(g, 1.7, .02, .2, '#555', 0, .01, -.35); box(g, 1.7, .02, .2, '#555', 0, .01, .35);
+    box(g, .9, .55, .38, '#3a5f8f', -.4, .32, -.35); box(g, .88, .1, .4, '#c0392b', -.4, .2, -.35);
+    const k = box(g, 1.4, .5, .38, '#f4f6f8', .3, .3, .35); const nose = cone(g, .2, .5, '#f4f6f8', 1.2, .3, .35); nose.rotation.z = -Math.PI / 2; box(g, 1.4, .06, .39, '#1a5fb4', .3, .3, .35);
+    for (let i = 0; i < 4; i++) box(g, .4, .02, .02, '#ccc', -1.0 - i * .1, .3 + i * .06, .35);
+  },
+  v_cars(g) { [['#c0392b', -.5, -.5], ['#ecf0f1', .5, -.3], ['#2c3e50', -.5, .8], ['#7f8c8d', .5, .9]].forEach(([c, x, z]) => car(g, x, z, c, 0, .55)); },
+  v_map(g) {
+    car(g, 0, -.3, '#7f8c8d', Math.PI / 2, .7);
+    const m = panel(g, .9, .6, .5, 1.25, .2, (c, W, H) => { c.fillStyle = '#f3ecd6'; c.fillRect(0, 0, W, H); c.strokeStyle = '#c0392b'; c.lineWidth = 5; c.beginPath(); c.moveTo(0, H * .7); c.lineTo(W * .4, H * .5); c.lineTo(W, H * .3); c.stroke(); c.strokeStyle = '#999'; c.lineWidth = 3; for (let i = 1; i < 3; i++) { c.beginPath(); c.moveTo(W * i / 3, 0); c.lineTo(W * i / 3, H); c.stroke(); } }, 0);
+    m.rotation.set(-.4, .5, .3); m.material.side = THREE.DoubleSide;
+  },
+  v_traffic(g) {
+    box(g, .1, 2.2, .1, '#333', -.6, 1.1, -.4); box(g, .3, .8, .25, '#222', -.6, 2.0, -.3);
+    sph(g, .09, new THREE.MeshBasicMaterial({ color:'#ff3b30' }), -.6, 2.25, -.17); sph(g, .09, '#553', -.6, 2.0, -.17); sph(g, .09, '#353', -.6, 1.75, -.17);
+    car(g, .3, -.2, '#c0392b', 0, .5); car(g, .3, .9, '#2980b9', 0, .5);
+    panel(g, .8, .22, -.1, 1.35, .3, board('#fff', [['귀성길 2시간 반', .55, '#c0392b']], '#c0392b'), 0, true);
+  },
+});
+
+function hanger(g, y = 2.0) { box(g, .06, y, .06, '#555', -.6, y / 2, -.2); box(g, .06, y, .06, '#555', .6, y / 2, -.2); box(g, 1.26, .05, .05, '#555', 0, y, -.2); }
+function tshirt(g, col, x, y, z, s = 1) {
+  const t = new THREE.Group(); t.position.set(x, y, z); t.scale.setScalar(s); g.add(t);
+  box(t, .5, .6, .06, col, 0, 0, 0); box(t, .22, .18, .06, col, -.33, .18, 0).rotation.z = .5; box(t, .22, .18, .06, col, .33, .18, 0).rotation.z = -.5;
+  return t;
+}
+Object.assign(B, {
+  // ---------------- 패션
+  s_mannequin(g) {
+    const p = person(g, 0, 0, '#2c3e50', 0);
+    box(p, .44, .6, .02, '#2c3e50', 0, 1.1, .12); box(p, .06, .35, .02, '#c0392b', .02, 1.15, .135).rotation.z = .6;   // loosened tie
+    box(p, .22, .3, .02, '#f39c12', .11, .95, .14);   // casual half
+    sph(p, .13, '#e8e1d8', 0, 1.56, 0);
+    cyl(g, .3, .3, .05, '#ddd', 0, .025, 0);
+  },
+  s_tshirt(g) { hanger(g); tshirt(g, '#ffd166', 0, 1.45, -.15, 1.4); panel(g, .5, .2, 0, 1.45, -.1, board('#ffd166', [['☀', .8, '#e67e22']]), 0); bubble(g, '오늘 날씨엔 이거지', .3, 2.3, 0, 1.2, .45); },
+  s_bellbottom(g) {
+    hanger(g, 2.2); box(g, .5, .15, .1, '#3a6ea5', 0, 2.0, -.2);
+    for (const s of [-1, 1]) { const leg = cone(g, .2, 1.6, '#3a6ea5', s * .13, 1.1, -.2, 12); leg.rotation.z = Math.PI; }
+    panel(g, .5, .15, 0, .25, .1, board('#fff', [['1990s', .7, '#3a6ea5']]), 0, true);
+  },
+  s_scarf(g) {
+    post(g, 1.4, '#ddd'); sph(g, .15, '#e8e1d8', 0, 1.55, -.05);
+    for (let i = 0; i < 8; i++) box(g, .2, .08, .08, i % 2 ? '#c0392b' : '#f5f5f5', .15 + i * .14, 1.4 + Math.sin(i * .8) * .12, -.05 + i * .02).rotation.z = Math.sin(i) * .3;
+    for (let i = 0; i < 3; i++) box(g, .5, .015, .015, '#cfe3f2', -.6, 1.2 + i * .15, 0);
+  },
+  s_ytscreen(g) { post(g, 1.1, '#333'); box(g, 1.5, .95, .08, '#111', 0, 1.6, -.05); panel(g, 1.42, .87, 0, 1.6, -.005, board('#fff', [['▶ 패션 채널', .12, '#e53935'], ['엄마가 사 준 옷', .13, '#888'], ['↓', .12, '#222'], ['내가 고른 코디', .15, '#222']]), 0, true); },
+  s_shoes(g) {
+    box(g, 1.2, 1.4, .4, '#e9e2d6', 0, .7, -.2);
+    for (const y of [.45, .9, 1.3]) box(g, 1.1, .03, .35, '#bba', 0, y, -.05);
+    const shoe = new THREE.Group(); shoe.position.set(0, .92, 0); g.add(shoe); box(shoe, .16, .1, .38, '#2b1a12', 0, .05, 0); box(shoe, .14, .12, .14, '#2b1a12', 0, .12, -.1); box(shoe, .04, .12, .04, '#2b1a12', 0, .02, -.16);
+    panel(g, .5, .22, .2, 1.15, .15, board('#e53935', [['품절', .7, '#fff']]), 0, true).rotation.z = -.2;
+  },
+  s_sunglasses(g) {
+    const p = person(g, 0, 0, '#e84393', 0); p.rotation.z = .35; p.position.x = -.3;
+    box(p, .3, .06, .03, '#111', 0, 1.58, .13);
+    for (let i = 0; i < 4; i++) box(g, .3, .015, .015, '#fff', .5, .6 + i * .15, 0).rotation.z = -.3;
+  },
+  s_parcels(g) {
+    box(g, 1.4, 1.8, .4, '#9aa3ab', 0, .9, -.4); for (let i = 0; i < 6; i++) box(g, .42, .52, .02, '#c7ccd1', -.45 + (i % 3) * .45, .5 + Math.floor(i / 3) * .6, -.19);
+    for (let i = 0; i < 7; i++) box(g, .35, .25, .3, '#c4935f', -.4 + (i % 4) * .28, .13 + Math.floor(i / 4) * .25, .2 + (i % 2) * .15).rotation.y = i * .5;
+  },
+  s_sweater(g) {
+    const h = table(g, 1.2, .8);
+    tshirt(g, '#8e5ea2', 0, h + .03, 0, .8).rotation.x = -Math.PI / 2;
+    panel(g, .5, .18, 0, h + .3, -.3, board('#fff', [['반품', .65, '#c0392b']], '#c0392b'), 0, true);
+  },
+  s_billboard(g) {
+    for (const s of [-1, 1]) box(g, .08, 1.2, .08, '#444', s * .6, .6, -.2);
+    box(g, 1.5, 1.2, .08, '#111', 0, 1.8, -.2);
+    panel(g, 1.4, 1.1, 0, 1.8, -.155, emo('🧍', '#f5d6e0', 'NEW SEASON', '#222'), 0, true);
+    person(g, .2, .4, '#e84393', -.3, .8);
+  },
+  s_pricetag(g) {
+    post(g, 1.2, '#888');
+    const t = panel(g, .7, 1.0, 0, 1.55, .0, (c, W, H) => { c.fillStyle = '#f5e6c8'; c.fillRect(0, 0, W, H); c.fillStyle = '#fff'; c.beginPath(); c.arc(W / 2, H * .12, W * .06, 0, 7); c.fill(); c.fillStyle = '#222'; c.textAlign = 'center'; c.font = FONT(H * .1); c.fillText('₩39,000', W / 2, H * .45); c.strokeStyle = '#c0392b'; c.lineWidth = 6; c.beginPath(); c.moveTo(W * .1, H * .45); c.lineTo(W * .9, H * .45); c.stroke(); c.fillStyle = '#c0392b'; c.fillText('₩29,000', W / 2, H * .65); }, 0);
+    t.rotation.y = .5; t.material.side = THREE.DoubleSide;
+  },
+  s_mirror(g) {
+    box(g, 1.0, 2.0, .1, '#c9a646', 0, 1.05, -.2); box(g, .9, 1.9, .02, '#cfe0ea', 0, 1.05, -.14);
+    const kid = person(g, 0, -.12, '#f4d35e', 0, .6); box(kid, .44, .4, .02, '#3a6ea5', 0, .95, .13); box(kid, .06, .4, .02, '#3a6ea5', -.12, 1.25, .13); box(kid, .06, .4, .02, '#3a6ea5', .12, 1.25, .13);
+  },
+
+  // ---------------- 은행
+  b_fxboard(g) {
+    for (const s of [-1, 1]) box(g, .08, 2.2, .08, '#555', s * .7, 1.1, -.1);
+    box(g, 1.6, 1.0, .1, '#111', 0, 1.75, -.05);
+    panel(g, 1.5, .9, 0, 1.75, .006, board('#111', [['USD  1,380', .17, '#ffd166'], ['JPY    912', .17, '#ffd166'], ['EUR  1,495', .17, '#ffd166']]), 0, true);
+    for (let i = 0; i < 6; i++) panel(g, .14, .14, -.5 + i * .2, .9 - (i % 3) * .2, .1, board('#111', [[String((i * 7) % 10), .8, '#ffd166']]), 0, true);
+  },
+  b_bankapp(g) { phone(g, board('#1a73e8', [['잔액', .07, '#cfe0ff'], ['1,245,000', .09, '#fff'], ['+ 1,380', .08, '#7dffb2'], ['+ 912', .08, '#7dffb2']])); },
+  b_piggy(g) {
+    const h = plinth(g, .6, .8, .7);
+    sph(g, .35, '#e84a5f', 0, h + .38, 0, 1.3, 1, 1);
+    cyl(g, .1, .1, .12, '#d63c50', 0, h + .38, .45).rotation.x = Math.PI / 2;
+    for (const s of [-1, 1]) { cone(g, .08, .14, '#d63c50', s * .2, h + .72, .15, 4); sph(g, .03, '#111', s * .12, h + .5, .32); }
+    for (const [x, z] of [[-.25, -.15], [.25, -.15], [-.25, .15], [.25, .15]]) cyl(g, .06, .06, .1, '#d63c50', x, h + .05, z);
+    box(g, .15, .02, .03, '#5a1a22', 0, h + .73, 0);
+  },
+  b_guard(g) {
+    const p = person(g, 0, 0, '#1f2d4a', 0); cyl(p, .15, .15, .08, '#1f2d4a', 0, 1.72, 0); box(p, .2, .02, .1, '#111', 0, 1.68, .12);
+    p.children[4].rotation.z = -1.3; p.children[4].position.set(.42, 1.35, 0);
+    bubble(g, '다음 분!', .5, 2.2, 0, .9, .45);
+  },
+  b_passbook(g) {
+    const h = table(g, 1.2, .8, .9, '#ddd');
+    const b = new THREE.Group(); b.position.set(0, h + .55, 0); b.rotation.set(.6, .3, .2); b.scale.setScalar(1.8); g.add(b);
+    box(b, .5, .02, .35, '#1a5fb4', 0, 0, 0); panel(b, .46, .3, 0, .012, 0, board('#f5f0e6', [['통장', .3, '#1a5fb4'], ['🔴 도장', .25, '#c0392b']]), 0).rotation.x = -Math.PI / 2;
+    for (let i = 0; i < 3; i++) box(g, .3, .015, .015, '#ccc', -.5 - i * .05, h + .5 + i * .1, 0);
+  },
+  b_ticket(g) {
+    box(g, .5, 1.3, .4, '#e9ecef', 0, .65, -.1); panel(g, .4, .3, 0, 1.05, .101, board('#111', [['대기 10명', .5, '#ffd166']]), 0, true);
+    panel(g, .3, .4, 0, .6, .2, board('#fff', [['번호표', .15, '#555'], ['137', .35, '#222'], ['대기 10', .15, '#c0392b']]), 0).rotation.x = -.6;
+    box(g, .1, .04, .3, '#888', .55, 1.6, 0); panel(g, .5, .5, .55, 1.95, 0, emo('🕐', '#fff', '점심시간', '#c0392b'), 0, true);
+  },
+
+  // ---------------- 호텔
+  o_revolving(g) {
+    cyl(g, .8, .8, .08, '#c9a646', 0, 2.2, -.2); cyl(g, .8, .8, .03, '#c9a646', 0, .015, -.2);
+    const rot = new THREE.Group(); rot.position.set(0, 0, -.2); g.add(rot); rot.userData.spin = .6;
+    for (let i = 0; i < 4; i++) { const w = box(rot, .78, 2.1, .03, glassMat(), 0, 1.1, 0); w.rotation.y = i * Math.PI / 4; w.position.set(0, 1.1, 0); }
+    panel(g, 1.4, .3, 0, 2.45, -.2, board('#2b2622', [['★★★★★', .7, '#ffd166']]), 0, true);
+  },
+  o_cardkey(g) {
+    box(g, 1.2, 2.2, .1, '#8a6a45', 0, 1.1, -.2); box(g, .14, .3, .06, '#222', .4, 1.1, -.12); sph(g, .02, new THREE.MeshBasicMaterial({ color:'#3ad16f' }), .4, 1.22, -.08);
+    panel(g, .5, .32, .2, 1.1, .1, board('#c9a646', [['ROOM KEY', .3, '#222'], ['1208', .35, '#222']]), 0, true).rotation.y = -.3;
+  },
+  o_sunrise(g) {
+    box(g, 1.5, 1.4, .08, '#e9e2d6', 0, 1.3, -.2);
+    panel(g, 1.3, 1.2, 0, 1.3, -.155, (c, W, H) => { const gr = c.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#ff9a5a'); gr.addColorStop(.6, '#ffd27a'); gr.addColorStop(.61, '#3a6ea5'); gr.addColorStop(1, '#22476e'); c.fillStyle = gr; c.fillRect(0, 0, W, H); c.fillStyle = '#ff4d2e'; c.beginPath(); c.arc(W / 2, H * .6, W * .16, Math.PI, 0); c.fill(); }, 0, true);
+    for (const s of [-1, 1]) box(g, .3, 1.4, .05, '#c0392b', s * .85, 1.3, -.1).rotation.y = s * .5;
+  },
+  o_pool(g) {
+    box(g, 1.7, .5, 1.4, '#e9ecef', 0, .25, 0);
+    const water = new THREE.Mesh(new THREE.BoxGeometry(1.5, .05, 1.2), new THREE.MeshStandardMaterial({ color:'#3ec1d3', roughness:.05, transparent:true, opacity:.9 })); water.position.y = .5; g.add(water);
+    box(g, 1.5, .02, .1, '#9fe8f2', 0, .48, -.65);
+    sph(g, .1, '#d9a77f', .2, .55, .1); box(g, .5, .05, .12, '#d9a77f', .2, .52, .35);
+  },
+  o_massage(g) {
+    box(g, .7, .1, 1.7, '#f5efe6', 0, .7, 0); for (const [x, z] of [[-.3, -.7], [.3, -.7], [-.3, .7], [.3, .7]]) box(g, .05, .65, .05, '#8a6a45', x, .33, z);
+    box(g, .6, .05, .5, '#fff', 0, .78, .3); cyl(g, .1, .1, .5, '#e8d9c0', 0, .82, -.7).rotation.z = Math.PI / 2;
+    for (let i = 0; i < 3; i++) box(g, .6, .02, .02, '#bfe3ff', 0, .45 - i * .08, .9 + i * .1);
+  },
+  o_suitcase(g) {
+    box(g, 1.0, .2, .7, '#c0392b', 0, .1, 0); const lid = box(g, 1.0, .7, .1, '#c0392b', 0, .45, -.4); lid.rotation.x = -.2;
+    [['#f1c40f', -.3], ['#3498db', 0], ['#fff', .3]].forEach(([c, x], i) => tshirt(g, c, x, .3 + i * .05, .1 + i * .1, .4).rotation.x = -1.2);
+    sph(g, .06, '#333', .4, .2, .3);
+  },
+
+  // ---------------- 예약
+  y_directory(g) {
+    box(g, 1.1, 2.0, .1, '#2b2f36', 0, 1.0, -.1);
+    panel(g, 1.0, 1.8, 0, 1.05, -.045, board('#2b2f36', [['층별 안내', .06, '#c9a646'], ['5F 필라테스', .06, '#fff'], ['4F 미용실', .06, '#fff'], ['3F 치과', .06, '#ffd166'], ['2F 안과', .06, '#fff'], ['1F 약국', .06, '#fff']]), 0, true);
+  },
+  y_sms(g) { phone(g, board('#f4f4f4', [['📩', .12, '#222'], ['예약 확정', .1, '#2e7d4f'], ['11/30 15:00', .07, '#222'], ['3층 치과', .07, '#555']])); },
+  y_hairdresser(g) {
+    const p = person(g, 0, 0, '#222', 0); sph(p, .17, '#8e44ad', 0, 1.62, -.02, 1.1, 1, 1.1);
+    p.children[4].rotation.z = -1.4; p.children[4].position.set(.42, 1.35, .1);
+    const sc = new THREE.Group(); sc.position.set(.7, 1.4, .15); g.add(sc);
+    for (const r of [-.3, .3]) { box(sc, .3, .03, .02, '#bbb', .1, 0, 0).rotation.z = r; tor(sc, .05, .012, '#e84393', -.1, r * .2, 0); }
+  },
+  y_scaler(g) {
+    box(g, .7, .4, 1.6, '#5bc0be', 0, .55, 0).rotation.x = -.1; box(g, .7, .9, .2, '#5bc0be', 0, .95, -.75).rotation.x = -.4;
+    cyl(g, .1, .2, .35, '#ddd', 0, .18, 0);
+    const arm = box(g, .05, .05, .8, '#ddd', .5, 1.4, -.1); box(g, .05, .8, .05, '#ddd', .5, 1.0, -.5);
+    box(g, .02, .02, .2, '#eee', .5, 1.32, .3).rotation.x = .5;
+    for (let i = 0; i < 3; i++) tor(g, .05 + i * .04, .006, '#9cf', .5, 1.25, .42).rotation.y = Math.PI / 2;
+  },
+  y_scissors(g) {
+    const h = plinth(g, .6, .8, .6);
+    const sc = new THREE.Group(); sc.position.set(0, h + .5, 0); g.add(sc);
+    for (const r of [-.35, .35]) { const b = box(sc, .9, .06, .03, steel(), .2, 0, 0); b.rotation.z = r; tor(sc, .12, .03, '#2c3e50', -.3, r * -.6, 0); }
+    sph(sc, .03, '#555', 0, 0, .03);
+  },
+  y_ring(g) {
+    phone(g, emo('💍', '#fff5f7', '약혼했어요!', '#e84393'));
+    tor(g, .2, .04, '#e2b33a', .55, 1.7, .1); cone(g, .09, .12, glassMat(), .55, 1.95, .1, 8).rotation.x = Math.PI;
+  },
+
+  // ---------------- 자유시간
+  l_tent(g) {
+    const t = new THREE.Mesh(new THREE.CylinderGeometry(.01, 1.0, 1.4, 4, 1, true), new THREE.MeshStandardMaterial({ color:'#e67e22', side:THREE.DoubleSide })); t.position.y = .7; t.rotation.y = Math.PI / 4; t.castShadow = true; g.add(t);
+    const flap = box(g, .5, .9, .02, '#d35400', .25, .5, .62); flap.rotation.y = -.8;
+    box(g, .02, .02, .02, '#333', 0, 1.42, 0);
+  },
+  l_bag(g) {
+    box(g, .55, .7, .3, '#2c3e50', 0, .4, 0); box(g, .45, .3, .1, '#34495e', 0, .3, .2);
+    for (const s of [-1, 1]) box(g, .06, .6, .03, '#1a252f', s * .18, .45, -.17);
+    panel(g, .4, .1, 0, .65, .155, board('#2c3e50', [['○○학원', .7, '#fff']]), 0);
+    box(g, .3, .4, .25, '#ecf0f1', -.5, .2, .1).rotation.y = .3;
+  },
+  l_tickets(g) {
+    const h = table(g, 1.2, .8);
+    for (let i = 0; i < 5; i++) { const t = panel(g, .4, .18, -.2 + i * .1, h + .01 + i * .003, 0, board('#f4d35e', [['🎬 ADMIT ONE', .45, '#c0392b']], '#c0392b'), 0); t.rotation.x = -Math.PI / 2; t.rotation.z = (i - 2) * .3; }
+    box(g, .3, .2, .15, '#2c3e50', .4, h + .1, -.2);
+  },
+  l_bike(g) {
+    for (const x of [-.55, .55]) tor(g, .35, .03, '#222', x, .38, 0);
+    const fr = M('#27ae60');
+    box(g, .7, .04, .04, fr, 0, .6, 0); box(g, .04, .5, .04, fr, -.2, .5, 0).rotation.z = .4; box(g, .04, .5, .04, fr, .45, .5, 0).rotation.z = -.3;
+    box(g, .2, .04, .12, '#222', -.25, .8, 0); box(g, .04, .04, .4, '#222', .52, .85, 0);
+    box(g, .3, .2, .25, '#888', .65, .7, 0).material.wireframe = true;
+    panel(g, .5, .15, -.3, 1.15, 0, board('#27ae60', [['강변공원 대여', .6, '#fff']]), 0, true);
+  },
+  l_hourglass(g) {
+    const h = plinth(g, .6, .7, .6);
+    for (const y of [0, .9]) cyl(g, .3, .3, .05, '#8a6a45', 0, h + .03 + y, 0);
+    for (const [x, z] of [[-.25, 0], [.25, 0]]) cyl(g, .025, .025, .9, '#8a6a45', x, h + .48, z);
+    const gl = glassMat(); cone(g, .22, .42, gl, 0, h + .27, 0).rotation.x = Math.PI; cone(g, .22, .42, gl, 0, h + .69, 0);
+    cone(g, .17, .18, '#e3c48e', 0, h + .14, 0); cone(g, .12, .12, '#e3c48e', 0, h + .6, 0).rotation.x = Math.PI;
+    box(g, .01, .3, .01, '#e3c48e', 0, h + .35, 0);
+  },
+  l_cards(g) {
+    const h = table(g, 1.2, .9, .74, '#2e5d3a');
+    for (let i = 0; i < 6; i++) { const c = panel(g, .2, .3, -.3 + i * .12, h + .01 + i * .002, 0, board('#fff', [[['A♠', 'K♥', '7♣', 'Q♦', '3♥', 'J♠'][i], .3, i % 2 ? '#c0392b' : '#111']], '#c0392b'), 0); c.rotation.x = -Math.PI / 2; c.rotation.z = (i - 2.5) * .2; }
+    for (let i = 0; i < 3; i++) cyl(g, .05, .05, .15, '#2f8f5b', -.4 + i * .4, h + .08, -.3);
+  },
+  l_exam(g) {
+    const h = table(g, 1.2, .8);
+    for (let i = 0; i < 7; i++) { const p = panel(g, .4, .55, -.5 + i * .17, h + .5 + (i % 3) * .3, (i % 2) * .2 - .1, board('#fff', [['중간고사', .1, '#222'], ['1. ______', .07, '#888'], ['2. ______', .07, '#888'], ['58점', .12, '#c0392b']]), 0); p.rotation.set(-.4 + i * .2, i * .4, i * .3); p.material.side = THREE.DoubleSide; }
+  },
+  l_pasta(g) {
+    const h = table(g, 1.1, .8);
+    cyl(g, .3, .22, .06, '#fff', 0, h + .03, 0);
+    for (let i = 0; i < 6; i++) tor(g, .1 + (i % 3) * .03, .018, '#f2d16b', (i % 2) * .05, h + .08 + i * .012, 0).rotation.x = Math.PI / 2;
+    for (let i = 0; i < 4; i++) sph(g, .04, '#ff7f6b', Math.cos(i * 1.6) * .15, h + .14, Math.sin(i * 1.6) * .15, 1.5, .7, 1);
+    for (let i = 0; i < 3; i++) sph(g, .08 + i * .03, new THREE.MeshBasicMaterial({ color:'#eee', transparent:true, opacity:.3 - i * .08, depthWrite:false }), 0, h + .35 + i * .18, 0);
+  },
+
+  // ---------------- 휴일
+  d_songpyeon(g) {
+    const h = table(g, 1.2, .8, .74, '#7a5a3c');
+    cyl(g, .3, .28, .04, '#5a3a20', 0, h + .02, 0);
+    for (let i = 0; i < 7; i++) sph(g, .06, ['#f5f0e6', '#e8a7c0', '#b5d98a'][i % 3], Math.cos(i) * .18, h + .08, Math.sin(i) * .15, 1.4, .8, 1);
+    sph(g, .16, '#f5f0e6', -.4, h + .1, .2, 1.2, .7, 1);
+    const p = person(g, .5, -.4, '#7f4a8a', -.6, .85); sph(p, .14, '#ccc', 0, 1.62, -.02);
+  },
+  d_coaster(g) {
+    tor(g, .8, .05, '#c0392b', 0, 1.1, -.2); tor(g, .7, .03, '#c0392b', 0, 1.1, -.2);
+    for (const s of [-1, 1]) box(g, .06, 1.1, .06, '#888', s * .6, .55, -.35);
+    box(g, .3, .25, .4, '#f1c40f', 0, 1.95, -.2); sph(g, .07, '#d9a77f', 0, 2.15, -.1);
+    box(g, 1.6, .04, .1, '#c0392b', 0, .3, .5);
+  },
+  d_gate(g) {
+    box(g, 1.8, .15, .7, '#3a3a3a', 0, 2.25, 0); cone(g, 1.1, .4, '#2a2a2a', 0, 2.5, 0, 4).rotation.y = Math.PI / 4;
+    for (const s of [-1, 1]) { box(g, .14, 2.2, .14, '#6b3a1e', s * .75, 1.1, 0); const d = box(g, .7, 2.0, .06, '#8a4a22', s * .55, 1.0, .25); d.rotation.y = s * -.9; d.position.x = s * .95; d.position.z = .35; }
+    box(g, .25, .06, .02, '#c9a646', 0, 2.05, .36);
+  },
+  d_icecream(g) {
+    cone(g, .25, .7, '#d9a35a', 0, .35, 0, 16).rotation.x = Math.PI;
+    sph(g, .28, '#fbeee0', 0, .8, 0); sph(g, .22, '#f4a6c1', .05, 1.05, 0);
+    sph(g, .8, '#fbeee0', .2, .0, .3, 1, .08, 1);
+    for (let i = 0; i < 5; i++) cyl(g, .05, .05, .3, '#fbeee0', Math.cos(i * 1.3) * .25, .55, Math.sin(i * 1.3) * .25);
+  },
+  d_popcorn(g) {
+    box(g, 1.2, .4, .5, '#8a3b3b', 0, .2, -.2); box(g, 1.2, .4, .15, '#8a3b3b', 0, .55, -.4);
+    cyl(g, .18, .13, .4, '#e53935', 0, .6, -.1);
+    for (let i = 0; i < 6; i++) box(g, .03, .4, .02, '#fff', -.12 + i * .05, .6, .065);
+    for (let i = 0; i < 14; i++) sph(g, .05, '#fff3c4', Math.cos(i * 2) * .12, .83 + (i % 3) * .04, -.1 + Math.sin(i * 2) * .12);
+  },
+  d_calendar(g) {
+    post(g, 1.0, '#555'); box(g, 1.0, 1.1, .05, '#fff', 0, 1.5, 0);
+    panel(g, .96, 1.06, 0, 1.5, .03, (c, W, H) => { c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.fillStyle = '#222'; c.font = FONT(H * .08); c.textAlign = 'center'; c.fillText('9월 · 추석', W / 2, H * .08); for (let i = 0; i < 28; i++) { const x = W * (.07 + (i % 7) * .14), y = H * (.25 + Math.floor(i / 7) * .19); const red = i % 7 === 0 || (i >= 15 && i <= 17); c.fillStyle = red ? '#e53935' : '#eee'; c.fillRect(x - W * .06, y - H * .07, W * .12, H * .14); c.fillStyle = red ? '#fff' : '#555'; c.font = FONT(H * .06); c.fillText(String(i + 1), x, y + 3); } }, 0);
+  },
+  d_bottles(g) {
+    const h = table(g, 1.3, .8, .4, '#7a5a3c');
+    const green = () => new THREE.MeshStandardMaterial({ color:'#2f8f5b', transparent:true, opacity:.75, roughness:.15 });
+    for (let i = 0; i < 6; i++) { const x = -.45 + i * .18, lying = i % 3 === 2; const b = new THREE.Group(); b.position.set(x, h + (lying ? .07 : .13), (i % 2) * .15); if (lying) b.rotation.z = Math.PI / 2; g.add(b); cyl(b, .06, .06, .24, green(), 0, 0, 0); cyl(b, .022, .045, .09, green(), 0, .16, 0); }
+    bubble(g, '적당히 좀 마셔!', 0, 1.6, 0, 1.2, .5);
+  },
+
+  // ---------------- 가족친구
+  c_boots(g) {
+    [[-.35, '#6b4a2e'], [.35, '#3d5a3d']].forEach(([x, col], k) => { for (const s of [-1, 1]) { const b = new THREE.Group(); b.position.set(x + s * .12, s > 0 ? .12 : 0, s * .1); b.rotation.x = s > 0 ? -.3 : 0; g.add(b); box(b, .16, .08, .34, '#222', 0, .04, .03); box(b, .15, .3, .2, col, 0, .22, -.04); } });
+    for (let i = 0; i < 4; i++) box(g, .1, .005, .2, '#8a7a6a', -.4 + i * .25, .003, .6 + (i % 2) * .15);
+  },
+  c_cups(g) {
+    const h = table(g, 1.2, .8);
+    for (const [x, rz] of [[-.1, -.3], [.1, .3]]) { const c = new THREE.Group(); c.position.set(x, h + .1, 0); c.rotation.z = rz; g.add(c); cyl(c, .08, .06, .14, '#fff', 0, 0, 0); cyl(c, .075, .075, .01, '#5a3a20', 0, .065, 0); tor(c, .04, .012, '#fff', x > 0 ? .09 : -.09, 0, 0).rotation.y = Math.PI / 2; }
+    for (let i = 0; i < 2; i++) cyl(g, .1, .1, .01, '#fff', -.15 + i * .3, h + .005, .05);
+    bubble(g, '요즘 어때?', -.35, h + .65, 0, .8, .4); bubble(g, '그래서 말이야~', .35, h + .9, 0, .9, .4);
+  },
+  c_tacos(g) {
+    const h = plinth(g, .7, .9, .7, '#c0392b');
+    for (let i = 0; i < 3; i++) { const t = new THREE.Mesh(new THREE.CylinderGeometry(.18, .18, .08, 20, 1, false, 0, Math.PI), M('#e8b65a')); t.rotation.set(0, 0, Math.PI / 2); t.position.set(-.25 + i * .25, h + .18, 0); g.add(t); sph(g, .06, '#6ab04c', -.25 + i * .25, h + .25, 0, 1, .5, 1); sph(g, .05, '#c0392b', -.22 + i * .25, h + .24, .02, 1, .5, 1); }
+    panel(g, .8, .16, 0, .35, .355, board('#f1c40f', [['FOOD TRUCK', .65, '#c0392b']]), 0);
+  },
+  c_dog(g) {
+    const d = new THREE.Group(); d.position.y = 0; g.add(d);
+    box(d, .3, .3, .65, '#f5f0e6', 0, .4, 0); sph(d, .17, '#f5f0e6', 0, .65, .38); box(d, .1, .08, .12, '#e0d6c8', 0, .6, .52); sph(d, .03, '#111', 0, .62, .58);
+    for (const s of [-1, 1]) { box(d, .08, .16, .05, '#c9a27a', s * .14, .72, .35).rotation.z = s * .4; sph(d, .02, '#111', s * .06, .7, .52); }
+    for (const [x, z] of [[-.1, -.25], [.1, -.25], [-.1, .25], [.1, .25]]) box(d, .07, .28, .07, '#f5f0e6', x, .14, z);
+    box(d, .04, .04, .25, '#f5f0e6', 0, .55, -.4).rotation.x = -.6; d.rotation.y = .3;
+    for (let i = 0; i < 3; i++) box(g, .3, .015, .015, '#ccc', -.5, .3 + i * .1, -.5);
+  },
+  c_clock(g) {
+    const h = plinth(g, .5, .9, .6, '#5a3a20');
+    const c = new THREE.Group(); c.position.set(.1, .15, .5); c.rotation.set(-1.2, 0, .3); g.add(c);
+    cyl(c, .25, .25, .1, '#8a5a2a', 0, 0, 0).rotation.x = Math.PI / 2; panel(c, .4, .4, 0, 0, .052, (cx, W, H) => { cx.fillStyle = '#f5ecd6'; cx.beginPath(); cx.arc(W / 2, H / 2, W / 2, 0, 7); cx.fill(); cx.strokeStyle = '#222'; cx.lineWidth = 6; cx.beginPath(); cx.moveTo(W / 2, H / 2); cx.lineTo(W / 2, H * .2); cx.moveTo(W / 2, H / 2); cx.lineTo(W * .7, H / 2); cx.stroke(); cx.strokeStyle = '#555'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(W * .2, H * .3); cx.lineTo(W * .5, H * .55); cx.lineTo(W * .45, H * .9); cx.stroke(); }).material.transparent = true;
+    for (let i = 0; i < 6; i++) box(g, .05, .01, .04, '#cfe0ea', -.3 + i * .12, .01, .3 + (i % 2) * .2).rotation.y = i;
+    panel(g, .6, .15, 0, h + .2, 0, board('#5a3a20', [['VINTAGE', .7, '#f5ecd6']]), 0, true);
+  },
+  c_photo(g) {
+    easel(g);
+    box(g, .9, .7, .04, '#c9a646', 0, 1.05, 0);
+    panel(g, .8, .6, 0, 1.05, .022, (c, W, H) => { const gr = c.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#8fd0f0'); gr.addColorStop(.55, '#4a90c0'); gr.addColorStop(.56, '#f0dca0'); gr.addColorStop(1, '#e0c080'); c.fillStyle = gr; c.fillRect(0, 0, W, H); c.fillStyle = '#8a5a3a'; c.fillRect(W * .6, H * .35, W * .25, H * .25); c.fillStyle = '#5a2a1a'; c.beginPath(); c.moveTo(W * .57, H * .36); c.lineTo(W * .725, H * .2); c.lineTo(W * .88, H * .36); c.fill(); c.font = `${H * .18}px ${EMOJI_FONT}`; c.fillText('🧑‍🤝‍🧑', W * .15, H * .8); }, 0);
+  },
+  c_golf(g) {
+    const p = person(g, -.2, 0, '#f4f4f4', .4);
+    const club = new THREE.Group(); club.position.set(.15, 1.1, .2); club.rotation.z = 2.2; g.add(club);
+    box(club, .025, 1.0, .025, '#999', 0, .5, 0); box(club, .1, .06, .05, '#333', 0, 1.0, .02);
+    sph(g, .04, '#fff', .5, .04, .3);
+    box(g, 1.6, .02, 1.0, '#6f9a4d', 0, .01, 0);
+  },
+  c_beans(g) {
+    const h = table(g, 1.2, .8, .74, '#7a5a3c');
+    box(g, .3, .45, .15, '#c9a27a', -.2, h + .22, 0).rotation.z = -.5; panel(g, .22, .15, -.18, h + .25, .08, board('#c9a27a', [['ROASTERY', .5, '#3a2410']]), 0).rotation.z = -.5;
+    for (let i = 0; i < 30; i++) sph(g, .025, '#4a2c1a', Math.cos(i * 2.4) * (.1 + i * .02), h + .02 + (i % 5) * .15 * (i < 10 ? 1 : 0), Math.sin(i * 2.4) * (.1 + i * .015), 1, .6, 1.3);
+  },
+  c_doorbell(g) {
+    box(g, 1.3, 2.3, .15, '#f5f0e6', 0, 1.15, -.2); box(g, .8, 2.0, .05, '#2c3e50', 0, 1.0, -.1);
+    sph(g, .03, '#c9a646', .3, 1.0, -.05);
+    box(g, .1, .16, .04, '#333', .6, 1.3, -.1); sph(g, .03, new THREE.MeshBasicMaterial({ color:'#ffd166' }), .6, 1.3, -.07);
+    panel(g, .7, .2, 0, 2.15, -.07, board('#2c3e50', [["MIKE · Austin, TX", .55, '#fff']]), 0, true);
+    bubble(g, '딩동!', .7, 1.8, .1, .6, .35);
+  },
+  c_slippers(g) {
+    box(g, 1.6, .02, 1.0, '#c9b48a', 0, .01, 0);
+    for (const [x, rz] of [[-.2, .3], [.2, -.2]]) { const s = new THREE.Group(); s.position.set(x, .03, 0); s.rotation.y = rz; g.add(s); box(s, .2, .04, .45, '#f4a6c1', 0, 0, 0); box(s, .2, .08, .15, '#f4a6c1', 0, .05, .12); }
+    for (let i = 0; i < 3; i++) box(g, .3, .015, .015, '#fff', -.6 + i * .05, .05, -.3 - i * .1).rotation.y = .5;
+  },
+  c_dinner(g) {
+    const h = table(g, 1.3, .9, .35, '#8a5a2a');
+    for (let i = 0; i < 2; i++) cyl(g, .1, .08, .1, '#fff', -.3 + i * .6, h + .05, .2);
+    sph(g, .08, '#fafafa', -.3, h + .1, .2, 1, .6, 1);
+    for (let i = 0; i < 5; i++) cyl(g, .08, .06, .05, '#e8e1d8', -.4 + i * .2, h + .025, -.15);
+    for (let i = 0; i < 5; i++) sph(g, .04, ['#c0392b', '#3f8f3f', '#e8a040', '#8a4a2a', '#c0392b'][i], -.4 + i * .2, h + .07, -.15);
+    box(g, .02, .01, .25, '#c9a646', .1, h + .01, .2); box(g, .02, .01, .25, '#c9a646', .13, h + .01, .2);
+  },
+  c_curry(g) {
+    const h = plinth(g, .7, .8, .7);
+    cyl(g, .3, .2, .15, '#fff', 0, h + .08, 0); cyl(g, .28, .28, .02, '#7fb048', 0, h + .14, 0);
+    for (let i = 0; i < 6; i++) sph(g, .04, ['#f5f0e6', '#c0392b', '#3f8f3f'][i % 3], Math.cos(i) * .15, h + .16, Math.sin(i) * .15);
+    for (let i = 0; i < 3; i++) sph(g, .05 + i * .02, new THREE.MeshBasicMaterial({ color:'#a6d66a', transparent:true, opacity:.4 - i * .1 }), 0, h + .3 + i * .12, 0);
+  },
+  c_balance(g) {
+    const h = plinth(g, .4, .8, .6, '#5a3a20');
+    cyl(g, .04, .06, .8, '#b08d57', 0, h + .4, 0);
+    const beam = new THREE.Group(); beam.position.set(0, h + .82, 0); beam.rotation.z = -.15; g.add(beam);
+    box(beam, 1.3, .04, .05, '#b08d57', 0, 0, 0);
+    for (const s of [-1, 1]) {
+      box(beam, .005, .3, .005, '#888', s * .6, -.15, 0); cyl(beam, .2, .17, .03, '#c9a66b', s * .6, -.3, 0);
+      const d = new THREE.Group(); d.position.set(s * .6, -.28, 0); d.scale.setScalar(.25); beam.add(d); person(d, 0, 0, s < 0 ? '#e84393' : '#2980b9', 0);
+    }
+    panel(g, .25, .1, -.6, h + .9, .15, board('#fff', [['🐶 엄마', .6, '#e84393']]), 0, true); panel(g, .25, .1, .6, h + .65, .15, board('#fff', [['🍺 아빠', .6, '#2980b9']]), 0, true);
+  },
+  c_cushion(g) {
+    box(g, 1.7, .4, .8, '#7f8c8d', 0, .25, 0); box(g, 1.7, .55, .2, '#7f8c8d', 0, .7, -.32);
+    const cush = new THREE.Group(); cush.position.set(.2, .7, -.1); g.add(cush);
+    sph(cush, .3, '#fff', 0, 0, 0, 1.4, 1, .4); cone(cush, .1, .2, '#fff', -.25, -.28, 0, 8).rotation.z = .6;
+    panel(cush, .6, .22, 0, 0, .125, board('#fff', [['이직 어때?', .4, '#222'], ['넷플 뭐 봐?', .35, '#555']]), 0);
+  },
+});
+
+// ---------------------------------------------------------------- themes
+const THEMES = {
+  home:     { floor:'wood',    a:'#b48a5e', b:'#a37a50', wall:'#e9e2d6', plinth:'#d8cbb8' },
+  expo:     { floor:'carpet',  a:'#5b6470', b:'#4f5762', wall:'#dfe3e8', plinth:'#f2f2f2' },
+  mart:     { floor:'tile',    a:'#e8e6e1', b:'#c9c5bd', wall:'#eef0ef', plinth:'#cfd8d6' },
+  pcbang:   { floor:'carpet',  a:'#2e3440', b:'#262b35', wall:'#3b4252', plinth:'#4c566a', dim:true },
+  marble:   { floor:'marble',  a:'#e9e4dc', b:'#cfc6b8', wall:'#efe8dd', plinth:'#b9ab95' },
+  street:   { floor:'stone',   a:'#a39d93', b:'#8f897f', wall:'#b7ad9e', plinth:'#d6cbb9', out:true, sky:'#a9cbe8' },
+  concrete: { floor:'asphalt', a:'#8d8f8f', b:'#7c7e7e', wall:'#b9bcbc', plinth:'#d3d6d6', out:true, sky:'#b6cde0' },
+  park:     { floor:'grass',   a:'#6f9a4d', b:'#5e8a40', wall:'#4f7a3a', plinth:'#d9d0bf', out:true, sky:'#9fcaf0' },
+  beach:    { floor:'sand',    a:'#e3cf9f', b:'#d4bd88', wall:'#c9b48a', plinth:'#f1ead9', out:true, sky:'#8fc6f2' },
+  road:     { floor:'asphalt', a:'#5d5f63', b:'#525458', wall:'#a2a59c', plinth:'#d9d4c8', out:true, sky:'#c4d4e4' },
+};
+function floorTex(t) {
+  const tex = canvasTex(512, 512, (c, w, h) => {
+    const rnd = (n, col, a, sz) => { c.globalAlpha = a; c.fillStyle = col; for (let k = 0; k < n; k++) c.fillRect(Math.random() * w, Math.random() * h, sz(), sz()); c.globalAlpha = 1; };
+    c.fillStyle = t.a; c.fillRect(0, 0, w, h);
+    if (t.floor === 'wood') {
+      for (let i = 0; i < 8; i++) for (let j = -1; j < 3; j++) { c.fillStyle = (i + j) % 2 ? t.a : t.b; c.fillRect(i * 64, j * 256 + (i % 2) * 128, 63, 255); }
+      c.globalAlpha = .07; c.fillStyle = '#000'; for (let k = 0; k < 900; k++) c.fillRect(Math.random() * w, Math.random() * h, 1, 18 + Math.random() * 30); c.globalAlpha = 1;
+    } else if (t.floor === 'tile' || t.floor === 'marble') {
+      const n = t.floor === 'tile' ? 8 : 4;
+      if (t.floor === 'marble') { c.strokeStyle = t.b; c.globalAlpha = .35; c.lineWidth = 2; for (let k = 0; k < 14; k++) { c.beginPath(); let x = Math.random() * w, y = Math.random() * h; c.moveTo(x, y); for (let s = 0; s < 6; s++) { x += (Math.random() - .3) * 60; y += (Math.random() - .5) * 60; c.lineTo(x, y); } c.stroke(); } c.globalAlpha = 1; }
+      c.strokeStyle = t.b; c.lineWidth = 3; for (let i = 0; i <= n; i++) { c.beginPath(); c.moveTo(i * w / n, 0); c.lineTo(i * w / n, h); c.moveTo(0, i * h / n); c.lineTo(w, i * h / n); c.stroke(); }
+    } else if (t.floor === 'stone') {
+      for (let j = 0; j < 8; j++) for (let i = -1; i < 5; i++) { c.fillStyle = (i * 7 + j * 3) % 3 ? t.a : t.b; c.fillRect(i * 128 + (j % 2) * 64 + 2, j * 64 + 2, 124, 60); }
+      rnd(1500, '#000', .08, () => 2);
+    } else {
+      const fine = { carpet:[4000, 2], asphalt:[5000, 3], grass:[6000, 4], sand:[5000, 2] }[t.floor];
+      rnd(fine[0], t.b, .9, () => 1 + Math.random() * fine[1]);
+      rnd(fine[0] / 3, '#fff', .06, () => 1 + Math.random() * fine[1]);
+    }
+  });
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping; return tex;
+}
+
+// ---------------------------------------------------------------- world (rebuilt per topic)
+const L = 12, W = 14, DOOR = 1.3;
+const LAYOUT = { 3:[[-4.3, -3.2], [4.3, -6.1], [-4.3, -9.1]], 2:[[-4.3, -3.8], [4.3, -8.3]], 1:[[-4.3, -6]] };
+let world = null, items = [], spinners = [], topic = null, nSt = 0, theme = THEMES.home;
+const CIRCLED = '①②③④⑤⑥⑦⑧⑨';
+
+function emojiTex(e, ring) {
+  return canvasTex(256, 256, (c) => {
+    c.beginPath(); c.arc(128, 128, 118, 0, Math.PI * 2); c.fillStyle = 'rgba(255,250,240,.94)'; c.fill();
+    c.lineWidth = 8; c.strokeStyle = ring; c.stroke();
+    c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `140px ${EMOJI_FONT}`; c.fillText(e, 128, 140);
+  });
+}
+function numTex(n) {
+  return canvasTex(128, 128, (c) => {
+    c.beginPath(); c.arc(64, 64, 58, 0, Math.PI * 2); c.fillStyle = '#f3c86b'; c.fill();
+    c.fillStyle = '#2b2622'; c.font = '700 74px "IBM Plex Mono", monospace'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(n, 64, 68);
+  });
+}
+function signMesh(g, text, sub, w, x, y, z) {
+  const t = canvasTex(1024, 260, (c, Wd, Hh) => {
+    c.fillStyle = '#2b2622'; c.fillRect(0, 0, Wd, Hh);
+    c.strokeStyle = '#c9a86a'; c.lineWidth = 6; c.strokeRect(10, 10, Wd - 20, Hh - 20);
+    c.fillStyle = '#f4efe7'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    let fs = 72; c.font = `700 ${fs}px "IBM Plex Sans KR", ${EMOJI_FONT}`;
+    while (c.measureText(text).width > Wd - 70 && fs > 36) { fs -= 4; c.font = `700 ${fs}px "IBM Plex Sans KR", ${EMOJI_FONT}`; }
+    c.fillText(text, Wd / 2, 98);
+    c.fillStyle = '#c9b89a'; fs = 44; c.font = `500 ${fs}px "IBM Plex Sans KR", ${EMOJI_FONT}`;
+    while (c.measureText(sub).width > Wd - 70 && fs > 24) { fs -= 3; c.font = `500 ${fs}px "IBM Plex Sans KR", ${EMOJI_FONT}`; }
+    c.fillText(sub, Wd / 2, 192);
+  });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 260 / 1024), new THREE.MeshBasicMaterial({ map:t }));
+  m.position.set(x, y, z); g.add(m); return m;
+}
+function disposeWorld() {
+  if (!world) return;
+  scene.remove(world);
+  world.traverse(o => {
+    if (o.geometry) o.geometry.dispose();
+    if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); }
+  });
+  world = null; items = []; spinners = [];
+}
+function buildWorld(t) {
+  disposeWorld();
+  topic = t; nSt = t.stations.length; theme = THEMES[t.theme] || THEMES.home;
+  world = new THREE.Group(); scene.add(world);
+  const len = nSt * L, out = !!theme.out, H = out ? 1.1 : 3.6;
+  const bgc = out ? theme.sky : (theme.dim ? '#1d2027' : '#2a2420');
+  scene.background = new THREE.Color(bgc); scene.fog.color.set(bgc);
+  hemi.intensity = out ? 1.0 : theme.dim ? .55 : .75;
+  hemi.color.set(out ? '#ffffff' : '#fff4e2');
+
+  // floor (plus a forecourt outside the entrance)
+  const ft = floorTex(theme); ft.repeat.set(W / 4, (len + 10) / 4);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(out ? W + 24 : W, len + 10), new THREE.MeshStandardMaterial({ map:ft, roughness:.85 }));
+  if (out) ft.repeat.set((W + 24) / 4, (len + 10) / 4);
+  floor.rotation.x = -Math.PI / 2; floor.position.z = 5 - (len + 10) / 2; floor.receiveShadow = true; world.add(floor);
+
+  const wallMat = M(theme.wall);
+  // side + back walls
+  box(world, .2, H, len, wallMat, -W / 2 - .1, H / 2, -len / 2);
+  box(world, .2, H, len, wallMat, W / 2 + .1, H / 2, -len / 2);
+  box(world, W + .4, H, .2, wallMat, 0, H / 2, -len - .1);
+  // boundaries 0..n-1 with a doorway and a gate sign naming the space you are entering
+  for (let b = 0; b < nSt; b++) {
+    const z = -b * L, sw = (W / 2 - DOOR);
+    box(world, sw, H, .2, wallMat, -(DOOR + W / 2) / 2, H / 2, z);
+    box(world, sw, H, .2, wallMat, (DOOR + W / 2) / 2, H / 2, z);
+    if (!out) box(world, DOOR * 2, H - 2.5, .2, wallMat, 0, 2.5 + (H - 2.5) / 2, z);
+    else for (const sx of [-1, 1]) box(world, .14, 3.45, .14, '#4a3b2e', sx * (DOOR + .25), 1.72, z);
+    const st = t.stations[b];
+    signMesh(world, `${CIRCLED[b] || b + 1} ${st.name}`, st.bg.join('  ·  '), 3.4, 0, 3.0, z + .13);
+    // floor number for the overhead view
+    const fn = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshBasicMaterial({ map:numTex(b + 1), transparent:true, opacity:.55, depthWrite:false }));
+    fn.rotation.x = -Math.PI / 2; fn.position.set(0, .012, z - L / 2); world.add(fn);
+  }
+  if (!out) {
+    const ceil = new THREE.Mesh(new THREE.PlaneGeometry(W, len), M(theme.dim ? '#2b2f38' : '#efe9e0'));
+    ceil.rotation.x = Math.PI / 2; ceil.position.set(0, H, -len / 2); world.add(ceil);
+    for (let z = -3; z > -len; z -= 6) {
+      const p = new THREE.Mesh(new THREE.PlaneGeometry(3, .6), new THREE.MeshBasicMaterial({ color:theme.dim ? '#8fb3ff' : '#fff8ea' }));
+      p.rotation.x = Math.PI / 2; p.position.set(0, H - .01, z); world.add(p);
+    }
+  }
+
+  // objects
+  t.stations.forEach((st, si) => {
+    const lay = LAYOUT[st.items.length] || LAYOUT[3];
+    st.items.forEach((it, idx) => {
+      let [x, lz] = lay[idx % lay.length]; if (si % 2) x = -x;
+      const z = -si * L + lz;
+      const near = !!(it.build && B[it.build]);   // props are smaller than the emoji standees, so stand closer
+      const stand = new THREE.Vector3(x - Math.sign(x) * (near ? 2.0 : 2.6), 1.6, z + (near ? .9 : 1.1));
+      const ry = Math.atan2(stand.x - x, stand.z - z);
+      const g = new THREE.Group(); g.position.set(x, 0, z); world.add(g);
+      let sprY, sprS, lookY = 1.4, bespoke = !!(it.build && B[it.build]);
+      if (bespoke) {
+        const inner = new THREE.Group(); inner.rotation.y = ry; B[it.build](inner); g.add(inner);
+        g.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(g);
+        sprY = bb.max.y + .55; sprS = .62; lookY = Math.min(1.5, Math.max(.6, (bb.min.y + bb.max.y) / 2));
+        inner.traverse(o => { if (o.userData.spin) spinners.push([o, o.userData.spin === true ? 1.2 : o.userData.spin]); });
+        if (inner.userData.spinBall) spinners.push([inner.userData.spinBall, .5]);
+      } else {
+        cyl(g, .55, .62, .8, theme.plinth, 0, .4, 0);
+        cyl(g, .62, .62, .06, M('#2b2622'), 0, .83, 0);
+        sprY = 1.75; sprS = 1.1;
+      }
+      const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map:emojiTex(it.emoji, '#f3c86b'), depthWrite:false }));
+      spr.position.set(x, sprY, z); spr.scale.setScalar(bespoke ? 0 : sprS); world.add(spr);
+      if (!bespoke) spr.material.color.set('#8a847c');
+      const ring = new THREE.Mesh(new THREE.PlaneGeometry(.55, .55), new THREE.MeshBasicMaterial({ map:numTex(idx + 1), transparent:true, opacity:0, depthWrite:false }));
+      ring.rotation.x = -Math.PI / 2; ring.position.set(x + Math.sin(ry) * 1.3, .02, z + Math.cos(ry) * 1.3); world.add(ring);
+      const glow = new THREE.Mesh(new THREE.CircleGeometry(1.0, 32), new THREE.MeshBasicMaterial({ color:'#f3c86b', transparent:true, opacity:0, depthWrite:false }));
+      glow.rotation.x = -Math.PI / 2; glow.position.set(x, .015, z); world.add(glow);
+      items.push(Object.assign({}, it, { si, idx, g, spr, ring, glow, bespoke, sprS, baseY:sprY,
+        center:new THREE.Vector3(x, lookY, z), stand, shown:-1, bounce:-9 }));
+    });
+  });
+}
+
+// ---------------------------------------------------------------- HUD
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const beatHtml = s => esc(s).replace(/\{([^}]*)\}/g, '<b>$1</b>');
+const plain = s => s.replace(/[{}]/g, '');
+let sceneIdx = 0, run = 0, move = null, clock = 0, tIdx = 0;
+const NS = () => nSt + 2;   // 0 = title, 1..n = spaces, n+1 = recap
+function renderDots() {
+  $('dots').innerHTML = Array.from({ length:NS() }, (_, i) => `<i class="${i === sceneIdx ? 'on' : i < sceneIdx ? 'done' : ''}"></i>`).join('');
+}
+function setPlace(name, chips) { $('placeName').textContent = name; $('placeChips').innerHTML = chips.map(c => `<span class="chip">${esc(c)}</span>`).join(''); }
+function setHint(on, text) { $('hint').textContent = text || '클릭하면 다음 장면'; $('hint').classList.toggle('show', on); }
+$('topics').innerHTML = DATA.map((t, i) => `<button data-i="${i}"><span class="n">${i + 1}</span><span class="tx"><b>${esc(t.topic)}</b><span class="sub">${esc(t.palace)} · 공간 ${t.stations.length}</span></span></button>`).join('');
+
+// ---------------------------------------------------------------- tour
+const cam = new THREE.Vector3(), look = new THREE.Vector3(), lookGoal = new THREE.Vector3();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = (ms, token) => new Promise(r => setTimeout(() => r(token === run), ms));
+const roomOf = z => z > 0 ? -1 : Math.min(nSt - 1, Math.floor(-z / L));
+function walkTo(dest, lookAt, token, speed = 2.3) {
+  const pts = [cam.clone()];
+  if (cam.y < 3 && dest.y < 3) {
+    const a = roomOf(cam.z), b = roomOf(dest.z), dir = Math.sign(b - a);
+    for (let r = a; r !== b; r += dir) {
+      const bz = -(dir > 0 ? r + 1 : r) * L;   // boundary between r and r+dir
+      pts.push(new THREE.Vector3(0, 1.6, bz + 1.6 * dir), new THREE.Vector3(0, 1.6, bz - 1.6 * dir));
+    }
+  }
+  pts.push(dest.clone());
+  const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+  const dur = reduce ? .01 : Math.max(.9, curve.getLength() / speed);
+  return new Promise(res => { move = { curve, t:0, dur, lookAt:lookAt.clone(), res, token }; });
+}
+function aimSun(z) { sun.position.set(-10, 14, z + 8); sun.target.position.set(0, 0, z); }
+async function playBeat(it, token) {
+  await walkTo(it.stand, it.center, token);
+  if (token !== run) return false;
+  it.bounce = clock; it.shown = clock;
+  const st = topic.stations[it.si];
+  const prev = st.items.slice(0, it.idx).map(x => `<p class="old">${beatHtml(x.beat)}</p>`).join('');
+  $('sig').innerHTML = `<span>${esc(it.emoji)}</span><span class="el">${it.idx + 1}. ${esc(it.key)}</span><span>${esc(it.type)}</span>${it.signal ? `<span class="en">“…${esc(it.signal)}…”</span>` : ''}`;
+  $('lines').innerHTML = prev + `<p>${beatHtml(it.beat)}</p>`;
+  return wait(1200 + plain(it.beat).length * 55, token);
+}
+async function playStation(si) {
+  const token = ++run, st = topic.stations[si];
+  scene.fog.far = 30; scene.fog.near = 16; aimSun(-si * L - L / 2);
+  setPlace(`공간 ${si + 1} · ${st.name}`, st.bg); setHint(false);
+  $('cap').hidden = false; $('lines').innerHTML = ''; $('sig').innerHTML = '';
+  for (const it of items.filter(i => i.si === si)) if (!(await playBeat(it, token))) return;
+  $('sig').innerHTML = `<span class="el">콤보</span><span>${st.items.map(i => `${esc(i.emoji)} ${esc(i.key)}`).join(' → ')}</span>`;
+  setHint(true, si === nSt - 1 ? '클릭하면 전체 보기' : '클릭하면 다음 공간');
+}
+async function playRecap() {
+  const token = ++run, len = nSt * L;
+  scene.fog.near = 200; scene.fog.far = 400; aimSun(-len / 2);
+  sun.shadow.camera.top = sun.shadow.camera.right = len / 2 + 8; sun.shadow.camera.bottom = sun.shadow.camera.left = -len / 2 - 8; sun.shadow.camera.updateProjectionMatrix();
+  items.forEach(it => { if (it.shown < 0) it.shown = clock; });
+  setPlace(`${topic.palace} 전체`, [`콤보 ${nSt}개`]); setHint(false);
+  $('cap').hidden = false;
+  $('lines').innerHTML = topic.stations.map((st, i) => `<p style="font-size:14.5px">${CIRCLED[i] || i + 1} <b>${esc(st.name)}</b>  ${st.items.map(x => `${esc(x.emoji)} ${esc(x.key)}`).join(' → ')}</p>`).join('');
+  $('sig').innerHTML = '<span>첫 질문이 같아도 공간이 다르면 다음 질문이 갈립니다.</span>';
+  const h = Math.max(20, len * .95);
+  await walkTo(new THREE.Vector3(0, h, -len / 2 + h * .38), new THREE.Vector3(0, 0, -len / 2), token, Math.max(8, h / 2.5));
+  if (token === run) setHint(true, tIdx < DATA.length - 1 ? `클릭하면 다음 주제: ${DATA[tIdx + 1].topic}` : '클릭하면 첫 주제로');
+}
+function shadowsNear() { Object.assign(sun.shadow.camera, { left:-14, right:14, top:14, bottom:-14 }); sun.shadow.camera.updateProjectionMatrix(); }
+function openTopic(i) {
+  tIdx = (i + DATA.length) % DATA.length; ++run; move = null;
+  const t = DATA[tIdx]; buildWorld(t); shadowsNear();
+  try { history.replaceState(null, '', '#t' + (tIdx + 1)); } catch (_) {}
+  cam.set(0, 1.6, 4.2); look.set(0, 1.5, -6); lookGoal.copy(look); aimSun(-6);
+  scene.fog.near = 16; scene.fog.far = 30;
+  sceneIdx = 0; renderDots();
+  $('topicLabel').textContent = `${t.topic} · ${t.palace}`;
+  setPlace('입구', []); $('cap').hidden = true; setHint(false);
+  $('titleEyebrow').textContent = `돌발주제 ${tIdx + 1} / ${DATA.length} · ${t.topic}`;
+  $('titleName').textContent = t.palace;
+  $('titleSub').textContent = `공간 ${nSt}개 = 콤보 ${nSt}개. 클릭할 때마다 다음 공간으로 걸어갑니다.`;
+  $('title').hidden = false; $('menu').hidden = true;
+}
+function next() {
+  if (!$('menu').hidden) return;
+  if (sceneIdx === NS() - 1) return openTopic(tIdx + 1);
+  sceneIdx++; shadowsNear();
+  $('title').hidden = true;
+  if (sceneIdx <= nSt) playStation(sceneIdx - 1); else playRecap();
+  renderDots();
+}
+function showMenu() { ++run; move = null; $('menu').hidden = false; try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {} }
+$('app').addEventListener('click', next);
+$('listBtn').addEventListener('click', e => { e.stopPropagation(); showMenu(); });
+$('menu').addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('button[data-i]'); if (b) openTopic(+b.dataset.i); });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') return showMenu();
+  if (!$('menu').hidden) return;
+  if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); next(); }
+});
+
+// ---------------------------------------------------------------- loop
+function resize() { const w = app.clientWidth, h = app.clientHeight; renderer.setSize(w, h, false); renderer.domElement.style.width = w + 'px'; renderer.domElement.style.height = h + 'px'; camera.aspect = w / h; camera.fov = w < h ? 80 : 68; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+let lastT = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - lastT) / 1000); lastT = now; clock += dt;
+  if (move) {
+    move.t = Math.min(1, move.t + dt / move.dur);
+    const e = ease(move.t); cam.copy(move.curve.getPoint(e));
+    const ahead = move.curve.getPoint(Math.min(1, e + .08)); ahead.y = Math.min(ahead.y, 1.45);
+    const w = Math.max(0, (move.t - .45) / .55);
+    lookGoal.copy(ahead.add(ahead.clone().sub(cam).multiplyScalar(2))).lerp(move.lookAt, move.t >= 1 ? 1 : ease(w));
+    if (cam.y > 3) lookGoal.copy(move.lookAt);
+    if (move.t >= 1) { const m = move; move = null; m.res(); }
+  } else if (sceneIdx === 0) {
+    lookGoal.set(Math.sin(clock * .25) * 2.5, 1.5, -6);
+  }
+  look.lerp(lookGoal, Math.min(1, dt * (move ? 5 : 3)));
+  const bob = move && move.dur > 1 && !reduce && cam.y < 3 ? Math.sin(clock * 8) * .02 : 0;
+  camera.position.set(cam.x, cam.y + bob, cam.z); camera.lookAt(look);
+
+  items.forEach((it, i) => {
+    const t = clock - it.bounce, on = it.shown >= 0;
+    const b = t < 1.2 && !reduce ? Math.sin(t * 14) * Math.exp(-t * 3.5) * .12 : 0;
+    it.g.scale.set(1 - b * .5, 1 + b, 1 - b * .5);
+    const halves = it.g.children[0] && it.g.children[0].userData.halves;
+    if (halves) { const s = on ? Math.min(1, (clock - it.shown) * 1.5) * .14 : 0; halves[0].position.x = -.27 - s; halves[1].position.x = .27 + s; }
+    const target = it.bespoke ? (on ? .62 : 0) : (on ? it.sprS * 1.3 : it.sprS);
+    it.spr.scale.setScalar(it.spr.scale.x + (target - it.spr.scale.x) * Math.min(1, dt * 7));
+    if (!it.bespoke) it.spr.material.color.lerp(on ? WHITE : DIM, Math.min(1, dt * 4));
+    it.ring.material.opacity += ((on ? 1 : 0) - it.ring.material.opacity) * Math.min(1, dt * 4);
+    it.glow.material.opacity += ((on ? .22 : 0) - it.glow.material.opacity) * Math.min(1, dt * 4);
+    it.spr.position.y = it.baseY + (reduce ? 0 : Math.sin(clock * 2 + i) * .06);
+  });
+  if (!reduce) spinners.forEach(([o, sp]) => { o.rotation.y += sp * dt; });
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+const WHITE = new THREE.Color('#ffffff'), DIM = new THREE.Color('#8a847c');
+const m = /^#t(\d+)$/.exec(location.hash);
+openTopic(m ? +m[1] - 1 : 0);
+if (!m) showMenu();
+// 점검용: ?shot=주제.사물 (예: ?shot=2.4 = 2번 주제의 4번째 사물) → 투어에서 그 사물 앞에 선 정지 화면
+const shot = /^(\d+)\.(\d+)$/.exec(new URLSearchParams(location.search).get('shot') || '');
+if (shot) {
+  openTopic(+shot[1] - 1); const it = items[+shot[2] - 1];
+  $('title').hidden = true; $('menu').hidden = true; sceneIdx = 1; it.shown = -5;
+  cam.copy(it.stand); look.copy(it.center); lookGoal.copy(look); aimSun(it.center.z);
+  setPlace(`${it.emoji} ${it.key}`, [it.thing]);
+}
+requestAnimationFrame(frame);
+})();
+</script>

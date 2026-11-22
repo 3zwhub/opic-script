@@ -43,3 +43,11 @@ combos.txt만 바뀐 경우에는 다시 만들 필요 없이 앱의 설정 > co
 - 영어 신호·답변 번호·키워드는 앱이 combos.txt와 답변 파일에서 가져옵니다
 - build.py가 빌드 전에 palace_build.py로 콤보·이야기 순서를 검사하고, 틀리면 빌드를 멈춥니다
 - 새 이야기를 쓸 때 기준: 궁전_스토리_프롬프트.md
+
+3D 궁전 걷기 (palace_walk.html, 콤보 궁전 화면의 '3D로 걷기')
+- palace_stories.txt + combos.txt로 만듭니다. 이야기를 고친 뒤 (프로젝트 폴더에서):
+    python -I trainer_src/palace_walk_build.py .          → palace_walk.html, docs/palace_walk.html
+    python -I trainer_src/palace_walk_build.py . --beats  → 사물별로 나뉜 이야기 줄만 확인
+- 이야기는 사물마다 한 줄씩 자동으로 나눕니다. 끊는 자리가 어색하면 이야기 줄에 ' / ' 를 넣어 직접 정합니다
+  (콤보 궁전 탭에서는 ' / ' 가 보이지 않음).
+- 화면 틀: trainer_src/palace_walk_template.html. 주제별 바닥·벽 분위기는 palace_walk_build.py의 THEME 표.

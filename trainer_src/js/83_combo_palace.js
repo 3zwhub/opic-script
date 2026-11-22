@@ -25,7 +25,7 @@ const ComboPalace = {
                 return;
             }
             if (!st) return;
-            if (line.startsWith('  이야기:')) { st.story = line.slice(line.indexOf(':') + 1).trim(); return; }
+            if (line.startsWith('  이야기:')) { st.story = line.slice(line.indexOf(':') + 1).trim().split(' / ').join(' '); return; }
             const m = line.match(/^ {2}(\S+): (.+)$/);
             if (m) { const [e, thing, why] = m[2].split('|').map(s => s.trim()); st.objs[m[1]] = { e, thing, why: why || '' }; }
         });
@@ -89,6 +89,9 @@ const ComboPalace = {
         const list = this.topics();
         el.innerHTML = `<div class="wrap">
             <div class="card mb-3 text-sm">돌발 주제마다 어울리는 공간 하나를 궁전으로 씁니다. <b>장소 하나 = 콤보 하나</b>이고, 장소의 1번 사물이 2번을, 2번이 3번을 불러내는 이야기로 질문 순서를 외웁니다. 사물은 내 답변에 나오는 내용입니다.</div>
+            <a class="row-item mb-3" href="palace_walk.html" target="_blank" rel="noopener"><span class="num"><i class="fas fa-person-walking"></i></span>
+                <span class="flex-1 min-w-0"><span class="block font-semibold">3D 궁전 걷기</span><span class="block text-xs muted">클릭할 때마다 다음 공간으로 걸어가며 이야기를 봅니다 (새 탭)</span></span>
+                <i class="fas fa-chevron-right text-gray-300"></i></a>
             <div class="space-y-2">${list.map((p, i) => {
                 const bad = this.mismatches(p).length;
                 return `<button class="row-item" data-act="open" data-t="${U.esc(p.topic)}">
@@ -138,6 +141,7 @@ const ComboPalace = {
                 <div class="flex gap-2 mb-3">
                     <button class="btn btn-primary text-sm" data-act="play"><i class="fas fa-play"></i> 장면 재생</button>
                     <button class="btn ${quiz ? 'btn-soft' : 'btn-gray'} text-sm" data-act="quiz">🙈 맞히기 ${quiz ? '끄기' : ''}</button>
+                    <a class="btn btn-soft text-sm" href="palace_walk.html#t${this.topics().findIndex(x => x.topic === p.topic) + 1}" target="_blank" rel="noopener"><i class="fas fa-person-walking"></i> 3D로 걷기</a>
                 </div>
                 <div class="card" style="padding:0;overflow:hidden">
                     <div class="px-4 pt-3 pb-1"><span class="font-bold" style="color:#d9480f">장소 ${si + 1}</span> <span class="font-bold">${U.esc(s.name)}</span></div>
