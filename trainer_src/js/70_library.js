@@ -325,6 +325,9 @@ const ElementEditor = {
         const split = roles.length > 1 && new Set(roles.map(r => r.next.join())).size > 1;
         const sceneField = (id, label, val) => `<div class="field mb-2"><label>${label}</label><textarea id="${id}" rows="2" placeholder="이 질문의 기호가 다음 후보들의 기호와 얽히는 한 장면">${U.esc(val)}</textarea></div>`;
         const roleText = r => `${Data.roleLabel(r.role)} → ${r.next.join(' / ')}`;
+        // 역할마다 읽는 칸: 1번째 → 장면1, 2번째 → 장면2, 14번 → 장면 (Data.forks 와 같은 규칙)
+        const SCENE_KEY = { '1': '장면1', '2': '장면2', 'p': '장면' };
+        const sceneOf = r => (r.role === '1' && i.scene1) || (r.role === '2' && i.scene2) || i.scene || i.scene1 || i.scene2 || '';
         UI.modal(`
             <h3 class="text-lg font-bold mb-1">${U.esc(t.name)} · ${U.esc(name)}</h3>
             ${i.orig ? `<p class="text-sm muted mb-2">교재 원문: ${U.esc(i.orig)} ${i.level ? '· ' + U.esc(i.level) : ''}</p>` : ''}
@@ -339,7 +342,7 @@ const ElementEditor = {
             </div>
             <div class="field mb-2"><label>연결 (위치와 기호를 한 그림으로 묶는 서술)</label><textarea id="xLink" rows="2" placeholder="예: 소파 위 쿠션을 들추자 그 밑에 빛바랜 가족사진이 깔려 있다">${U.esc(i.link)}</textarea></div>
             ${!roles.length ? '' : split
-                ? sceneField('xSc1', `장면 · ${U.esc(roleText(roles.find(r => r.role === '1') || roles[0]))}`, i.scene1 || i.scene) + sceneField('xSc2', `장면 · ${U.esc(roleText(roles.find(r => r.role === '2') || roles[1]))}`, i.scene2)
+                ? roles.map(r => sceneField('xSc_' + r.role, `장면 · ${U.esc(roleText(r))}`, sceneOf(r))).join('')
                 : sceneField('xSc', `가리키는 장면 · ${U.esc(roles.map(roleText).join(' · '))}`, i.scene || i.scene1 || i.scene2)}
             <div class="field mb-2"><label>영어 키워드 (쉼표)</label><input id="xK" value="${U.esc(i.K)}"></div>
             <div class="grid grid-cols-2 gap-2 mb-2">
@@ -360,7 +363,11 @@ const ElementEditor = {
                         기호: v('xSym'), 연결: v('xLink'), 신호: v('xSig'), K: v('xK'), 메모: v('xMemo')
                     };
                     if (v('xSc') !== null) values['장면'] = v('xSc');
-                    if (v('xSc1') !== null) { values['장면1'] = v('xSc1'); values['장면2'] = v('xSc2'); if (i.scene) values['장면'] = ''; }
+                    if (split) {
+                        roles.forEach(r => { values[SCENE_KEY[r.role]] = v('xSc_' + r.role); });
+                        // 14번 역할이 없으면 예전 '장면' 칸은 비워 1번째·2번째 칸만 쓰게 합니다
+                        if (!roles.some(r => r.role === 'p') && i.scene) values['장면'] = '';
+                    }
                     Data.updateEl(t, name, values);
                     UI.toast('저장했습니다');
                     if (onSaved) onSaved();

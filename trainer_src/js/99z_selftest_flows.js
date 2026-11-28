@@ -134,6 +134,23 @@ SelfTest.extra = async (tryCheck) => {
         Data.replaceCombosText(before);
         return [ok && Data.combosText() === before, ok ? '형식 정상' : block];
     });
+    await tryCheck('요소 편집기 장면 칸: 역할마다 이름·내용이 맞고, 그대로 저장해도 장면 유지 (산업/진로노력 = 2번째 + 14번)', () => {
+        const before = Data.combosText();
+        const t = Data.topic('산업'), name = '진로노력';
+        const want = Object.fromEntries(Data.forks(t).filter(f => f.name === name).map(f => [f.role, f.scene]));
+        ElementEditor.open(t, name);
+        const m = document.querySelector('#modalRoot .modal');
+        const box = role => m.querySelector('#xSc_' + role);
+        const label = role => box(role) ? box(role).closest('.field').querySelector('label').textContent : '';
+        const shown = box('2') && box('p') && !box('1') && /2번째/.test(label('2')) && /14번/.test(label('p'))
+            && box('2').value === want['2'] && box('p').value === want['p'];
+        m.querySelector('[data-x="1"]').click();
+        const after = Object.fromEntries(Data.forks(Data.topic('산업')).filter(f => f.name === name).map(f => [f.role, f.scene]));
+        const kept = after['2'] === want['2'] && after['p'] === want['p'];
+        Data.replaceCombosText(before);
+        document.querySelectorAll('#modalRoot .modal-bg').forEach(x => x.remove());
+        return [shown && kept && Data.combosText() === before, `칸 ${shown ? '정상' : '이상'} (${label('2')} | ${label('p')}), 저장 후 유지 ${kept}`];
+    });
     await tryCheck('궁전 게임: 모든 주제 그림·위치, 걷기, 맞히기 흐름', async () => {
         const errs = [];
         for (const t of Data.topics()) {
