@@ -31,6 +31,10 @@ if '</script' in js.lower():
 
 out = shell.replace('<!--SEED-->', '<!-- 내장 데이터 (빌드할 때 프로젝트 폴더의 파일을 그대로 넣음) -->\n' + '\n'.join(seeds))
 out = out.replace('<!--SCRIPT-->', '<script>\n"use strict";\n' + js + '\n</script>')
+# 상단 버전 표시: 빌드한 시각(한국 시간). 빌드 직후 커밋하므로 배포본의 커밋 시각과 같습니다
+import datetime
+kst = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
+out = out.replace('__BUILD_STAMP__', kst.strftime('v%m.%d %H:%M'))
 dst = os.path.join(PROJECT, 'opic_trainer.html')
 with open(dst, 'w', encoding='utf-8', newline='\n') as f:
     f.write(out)

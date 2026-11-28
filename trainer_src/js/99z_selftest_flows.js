@@ -151,7 +151,9 @@ SelfTest.extra = async (tryCheck) => {
         Cards.lastTopic = '재활용';
         Cards.render(el, []);
         const row = el.querySelector('[data-q="Q072"]');
-        const listOk = !!row && /만능 3/.test(row.textContent) && /수거변화\(14·15\)/.test(row.textContent);
+        const listOk = !!row && /만능 3/.test(row.textContent) && /수거변화\(14·15\)/.test(row.textContent)
+            && !el.querySelector('#ansList .truncate')   // 긴 제목·질문 줄이 폰에서 잘리지 않게 (말줄임 대신 줄바꿈)
+            && /^v\d\d\.\d\d \d\d:\d\d$/.test(document.getElementById('buildStamp').textContent);   // 상단 빌드 시각
         const el2 = document.createElement('div');
         Cards.renderAnswer(el2, 'Q072');
         const box = el2.querySelector('.uses-box');

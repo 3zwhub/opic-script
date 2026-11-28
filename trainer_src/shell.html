@@ -38,7 +38,9 @@
         .tabbar button i { font-size: 1.1rem; }
         .tabbar button.on { color: #2563eb; font-weight: 700; }
         .topbar { display: flex; align-items: center; gap: 8px; background: #fff; border-bottom: 1px solid #e5e7eb; padding: 10px 12px; padding-top: max(10px, env(safe-area-inset-top)); }
-        .topbar h1 { flex: 1; font-size: 1.05rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .topbar h1 { flex: 1; min-width: 0; font-size: 1.05rem; font-weight: 700; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .build-stamp { flex-shrink: 0; font-size: 0.68rem; color: #9ca3af; white-space: nowrap; }
+        .wrap-text { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
         .icon-btn { width: 40px; height: 40px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; color: #4b5563; }
         .icon-btn:hover { background: #f3f4f6; }
         .row-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; background: #fff; border: 1px solid #e5e7eb; width: 100%; text-align: left; }
@@ -215,6 +217,7 @@
         <button id="backBtn" class="icon-btn hidden" aria-label="뒤로"><i class="fas fa-chevron-left"></i></button>
         <h1 id="pageTitle">OPIc 트레이너</h1>
         <button id="ttsStopTop" class="icon-btn hidden" aria-label="음성 정지"><i class="fas fa-stop text-red-500"></i></button>
+        <span id="buildStamp" class="build-stamp" title="이 버전을 빌드한 시각 (한국 시간, 빌드 직후 커밋)">__BUILD_STAMP__</span>
         <button id="settingsBtn" class="icon-btn" aria-label="설정"><i class="fas fa-gear"></i></button>
     </header>
 

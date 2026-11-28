@@ -44,9 +44,9 @@ const Cards = {
             const t = el.querySelector('#ansTopic').value; Cards.lastTopic = t;
             el.querySelector('#ansList').innerHTML = f.scripts.filter(s => Parse.scriptTopic(s) === t).map(s => {
                 const u = uses.get(s.id) || [];
-                const sub = u.length ? `<span class="block text-xs muted truncate">${u.length > 1 ? `<b class="text-blue-600">만능 ${u.length}</b> · ` : ''}${u.map(x => U.esc(x.name) + (Cards.is1415(x) ? '(14·15)' : '')).join(' · ')}</span>` : '';
+                const sub = u.length ? `<span class="block text-xs muted wrap-text">${u.length > 1 ? `<b class="text-blue-600">만능 ${u.length}</b> · ` : ''}${u.map(x => U.esc(x.name) + (Cards.is1415(x) ? '(14·15)' : '')).join(' · ')}</span>` : '';
                 return `<button class="row-item" data-act="answer" data-q="${U.esc(s.id)}"><span class="num">${U.esc(s.id.replace(/^Q0*/, ''))}</span>
-                <span class="flex-1 min-w-0"><span class="block font-semibold truncate">${U.esc(s.title)}</span>${sub}</span><i class="fas fa-chevron-right text-gray-300"></i></button>`;
+                <span class="flex-1 min-w-0"><span class="block font-semibold wrap-text">${U.esc(s.title)}</span>${sub}</span><i class="fas fa-chevron-right text-gray-300"></i></button>`;
             }).join('');
         };
         el.querySelector('#ansTopic').onchange = drawList; drawList();
