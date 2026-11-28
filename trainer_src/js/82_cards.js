@@ -39,11 +39,15 @@ const Cards = {
             <div class="field mb-2"><select id="ansTopic">${topics.map(t => `<option ${Cards.lastTopic === t ? 'selected' : ''}>${U.esc(t)}</option>`).join('')}</select></div>
             <div class="space-y-2" id="ansList"></div>
         </div>`;
+        const uses = Cards.usesByScript();
         const drawList = () => {
             const t = el.querySelector('#ansTopic').value; Cards.lastTopic = t;
-            el.querySelector('#ansList').innerHTML = f.scripts.filter(s => Parse.scriptTopic(s) === t).map(s => `
-                <button class="row-item" data-act="answer" data-q="${U.esc(s.id)}"><span class="num">${U.esc(s.id.replace(/^Q0*/, ''))}</span>
-                <span class="flex-1 min-w-0 font-semibold truncate">${U.esc(s.title)}</span><i class="fas fa-chevron-right text-gray-300"></i></button>`).join('');
+            el.querySelector('#ansList').innerHTML = f.scripts.filter(s => Parse.scriptTopic(s) === t).map(s => {
+                const u = uses.get(s.id) || [];
+                const sub = u.length ? `<span class="block text-xs muted truncate">${u.length > 1 ? `<b class="text-blue-600">만능 ${u.length}</b> · ` : ''}${u.map(x => U.esc(x.name) + (Cards.is1415(x) ? '(14·15)' : '')).join(' · ')}</span>` : '';
+                return `<button class="row-item" data-act="answer" data-q="${U.esc(s.id)}"><span class="num">${U.esc(s.id.replace(/^Q0*/, ''))}</span>
+                <span class="flex-1 min-w-0"><span class="block font-semibold truncate">${U.esc(s.title)}</span>${sub}</span><i class="fas fa-chevron-right text-gray-300"></i></button>`;
+            }).join('');
         };
         el.querySelector('#ansTopic').onchange = drawList; drawList();
         UI.bind(el, {
@@ -54,6 +58,30 @@ const Cards = {
                 if (it) { UI.toast('추가했습니다'); Cards.render(el, []); }
             }
         });
+    },
+
+    // 답변 하나가 어느 질문(요소)들에 쓰이는지: 만능 스크립트면 여러 개
+    usesByScript() {
+        const m = new Map();
+        Data.topics().forEach(t => t.chain.forEach(n => {
+            const i = Data.el(t, n);
+            i.answer.refs.forEach(q => { if (!m.has(q)) m.set(q, []); m.get(q).push(i); });
+        }));
+        return m;
+    },
+    // 14·15번 문항으로 나오는 요소 (2문항 콤보에 들어 있음)
+    is1415(info) { return info.topic.combos.some(c => c.length === 2 && c.includes(info.name)); },
+    usesBox(linked) {
+        const head = linked.length > 1
+            ? `<span class="chip chip-blue">만능 스크립트</span> 이 답변 하나로 답하는 질문 ${linked.length}개`
+            : '이 답변이 쓰이는 질문';
+        return `<div class="mb-3 uses-box"><div class="text-xs font-semibold mb-1">${head}</div>${linked.map(i => {
+            const q = Data.question(i);
+            return `<div class="flex gap-2 items-start py-2" style="border-top:1px solid var(--line, #eee)">
+                ${q.en ? `<button class="icon-btn flex-shrink-0" style="width:28px;height:28px" ${UI.say(q.en)}><i class="fas fa-volume-high"></i></button>` : ''}
+                <div class="min-w-0"><div class="text-xs"><b>${U.esc(i.topic.name)} · ${U.esc(i.name)}</b>${this.is1415(i) ? ' <span class="chip">14·15번</span>' : ''}${i.symbol ? ' <span class="muted">🔹' + U.esc(i.symbol) + '</span>' : ''}</div>
+                ${q.en ? `<p class="text-sm">${U.esc(q.en)}</p>` : ''}<p class="text-xs muted">${U.esc(q.ko)}</p></div></div>`;
+        }).join('')}</div>`;
     },
 
     runDeck(el, deck) {
@@ -140,8 +168,7 @@ const Cards = {
             el.innerHTML = `<div class="wrap space-y-3">
                 <div class="seg">${[['blank', '빈칸'], ['first', '첫 글자'], ['sent', '문장 키워드'], ['keys', '키워드만'], ['map', '연결'], ['full', '전체']].map(([v, t]) => `<button data-act="mode" data-m="${v}" class="${mode === v ? 'on' : ''}">${t}</button>`).join('')}</div>
                 <div class="card">
-                    ${Parse.hasQuestion(s) ? `<div class="flex gap-2 items-start mb-3"><button class="icon-btn flex-shrink-0" style="width:32px;height:32px" ${UI.say(s.question)}><i class="fas fa-volume-high"></i></button><p class="text-sm">${U.esc(s.question)}</p></div>` : ''}
-                    ${linked.length ? `<div class="text-xs muted mb-2">궁전: ${linked.map(i => `${U.esc(i.topic.name)} · ${U.esc(i.name)}${i.symbol ? ' 🔹' + U.esc(i.symbol) : ''}`).join(' / ')}</div>` : ''}
+                    ${linked.length ? Cards.usesBox(linked) : Parse.hasQuestion(s) ? `<div class="flex gap-2 items-start mb-3"><button class="icon-btn flex-shrink-0" style="width:32px;height:32px" ${UI.say(s.question)}><i class="fas fa-volume-high"></i></button><p class="text-sm">${U.esc(s.question)}</p></div>` : ''}
                     ${main}
                 </div>
                 <div class="flex gap-2">

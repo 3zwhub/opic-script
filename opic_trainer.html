@@ -3453,9 +3453,6 @@ K: rarely planned, quick text, ten-minute call, vent about something, complainin
 A: Besides making calls, I use my phone for basically everything, from paying with a quick tap to managing my schedule and messaging. When it comes to actual phone calls, I mostly talk to my family and a few close friends. I usually call my parents in the evening while walking home, and we chat for about twenty or thirty minutes. Sometimes I even do the dishes with my phone wedged between my ear and shoulder. Honestly, I'm on my phone way too much, and that's true for a lot of young people. Many teenagers just can't put their phones down, and it causes problems like bad eyesight, neck pain from looking down all the time, and fewer face-to-face conversations. So I'm trying to cut back myself.
 K: Besides making calls, basically everything, paying with a quick tap, managing my schedule, family and a few close friends, call my parents, while walking home, twenty or thirty minutes, do the dishes, between my ear and shoulder, way too much, young people, can't put their phones down, bad eyesight, neck pain, looking down all the time, fewer face-to-face conversations, cut back myself
 
-negotiables01-Q121-제목 없음: I needed a serious boost in battery life because my old phone couldn't last the workday, and vastly improved camera capability, especially for night mode shots. The slightly bigger screen size was just a nice perk. Honestly, the specs sold me, but the timing was crucial. My carrier was running an incredible trade-in promotion that took a huge chunk off the price. That combination of superior tech and a great financial deal sealed the decision instantly.
-A: 
-
 기술01-Q122-[만능] 사람들이 쓰는 기술·기술 관련 뉴스 (15번): What kind of technology do people typically use in your country? Do people use computers, cell phones, or hand-held devices? What are some common forms of technology that people have?
 A: In Korea, smartphones are by far the most common technology. People use them for everything, from scanning QR codes at kiosks to finding their way with navigation apps. More and more, AI is becoming part of daily life, too, and it's been all over the news lately. One story that caught my attention was about AI taking over entry-level office jobs. Companies are using AI tools to write reports, answer customer emails, and even do basic coding. As a computer engineering grad, that hit close to home. People talk about it all the time. Some are worried about being replaced, while others see it as an opportunity. Most people are dealing with it by upskilling, like taking online courses and learning to use AI at work.
 K: by far the most common technology, scanning QR codes at kiosks, navigation apps, part of daily life, all over the news, caught my attention, AI taking over entry-level office jobs, write reports, answer customer emails, basic coding, computer engineering grad, hit close to home, talk about it all the time, worried about being replaced, an opportunity, upskilling, online courses, use AI at work
@@ -10195,11 +10192,15 @@ const Cards = {
             <div class="field mb-2"><select id="ansTopic">${topics.map(t => `<option ${Cards.lastTopic === t ? 'selected' : ''}>${U.esc(t)}</option>`).join('')}</select></div>
             <div class="space-y-2" id="ansList"></div>
         </div>`;
+        const uses = Cards.usesByScript();
         const drawList = () => {
             const t = el.querySelector('#ansTopic').value; Cards.lastTopic = t;
-            el.querySelector('#ansList').innerHTML = f.scripts.filter(s => Parse.scriptTopic(s) === t).map(s => `
-                <button class="row-item" data-act="answer" data-q="${U.esc(s.id)}"><span class="num">${U.esc(s.id.replace(/^Q0*/, ''))}</span>
-                <span class="flex-1 min-w-0 font-semibold truncate">${U.esc(s.title)}</span><i class="fas fa-chevron-right text-gray-300"></i></button>`).join('');
+            el.querySelector('#ansList').innerHTML = f.scripts.filter(s => Parse.scriptTopic(s) === t).map(s => {
+                const u = uses.get(s.id) || [];
+                const sub = u.length ? `<span class="block text-xs muted truncate">${u.length > 1 ? `<b class="text-blue-600">만능 ${u.length}</b> · ` : ''}${u.map(x => U.esc(x.name) + (Cards.is1415(x) ? '(14·15)' : '')).join(' · ')}</span>` : '';
+                return `<button class="row-item" data-act="answer" data-q="${U.esc(s.id)}"><span class="num">${U.esc(s.id.replace(/^Q0*/, ''))}</span>
+                <span class="flex-1 min-w-0"><span class="block font-semibold truncate">${U.esc(s.title)}</span>${sub}</span><i class="fas fa-chevron-right text-gray-300"></i></button>`;
+            }).join('');
         };
         el.querySelector('#ansTopic').onchange = drawList; drawList();
         UI.bind(el, {
@@ -10210,6 +10211,30 @@ const Cards = {
                 if (it) { UI.toast('추가했습니다'); Cards.render(el, []); }
             }
         });
+    },
+
+    // 답변 하나가 어느 질문(요소)들에 쓰이는지: 만능 스크립트면 여러 개
+    usesByScript() {
+        const m = new Map();
+        Data.topics().forEach(t => t.chain.forEach(n => {
+            const i = Data.el(t, n);
+            i.answer.refs.forEach(q => { if (!m.has(q)) m.set(q, []); m.get(q).push(i); });
+        }));
+        return m;
+    },
+    // 14·15번 문항으로 나오는 요소 (2문항 콤보에 들어 있음)
+    is1415(info) { return info.topic.combos.some(c => c.length === 2 && c.includes(info.name)); },
+    usesBox(linked) {
+        const head = linked.length > 1
+            ? `<span class="chip chip-blue">만능 스크립트</span> 이 답변 하나로 답하는 질문 ${linked.length}개`
+            : '이 답변이 쓰이는 질문';
+        return `<div class="mb-3 uses-box"><div class="text-xs font-semibold mb-1">${head}</div>${linked.map(i => {
+            const q = Data.question(i);
+            return `<div class="flex gap-2 items-start py-2" style="border-top:1px solid var(--line, #eee)">
+                ${q.en ? `<button class="icon-btn flex-shrink-0" style="width:28px;height:28px" ${UI.say(q.en)}><i class="fas fa-volume-high"></i></button>` : ''}
+                <div class="min-w-0"><div class="text-xs"><b>${U.esc(i.topic.name)} · ${U.esc(i.name)}</b>${this.is1415(i) ? ' <span class="chip">14·15번</span>' : ''}${i.symbol ? ' <span class="muted">🔹' + U.esc(i.symbol) + '</span>' : ''}</div>
+                ${q.en ? `<p class="text-sm">${U.esc(q.en)}</p>` : ''}<p class="text-xs muted">${U.esc(q.ko)}</p></div></div>`;
+        }).join('')}</div>`;
     },
 
     runDeck(el, deck) {
@@ -10296,8 +10321,7 @@ const Cards = {
             el.innerHTML = `<div class="wrap space-y-3">
                 <div class="seg">${[['blank', '빈칸'], ['first', '첫 글자'], ['sent', '문장 키워드'], ['keys', '키워드만'], ['map', '연결'], ['full', '전체']].map(([v, t]) => `<button data-act="mode" data-m="${v}" class="${mode === v ? 'on' : ''}">${t}</button>`).join('')}</div>
                 <div class="card">
-                    ${Parse.hasQuestion(s) ? `<div class="flex gap-2 items-start mb-3"><button class="icon-btn flex-shrink-0" style="width:32px;height:32px" ${UI.say(s.question)}><i class="fas fa-volume-high"></i></button><p class="text-sm">${U.esc(s.question)}</p></div>` : ''}
-                    ${linked.length ? `<div class="text-xs muted mb-2">궁전: ${linked.map(i => `${U.esc(i.topic.name)} · ${U.esc(i.name)}${i.symbol ? ' 🔹' + U.esc(i.symbol) : ''}`).join(' / ')}</div>` : ''}
+                    ${linked.length ? Cards.usesBox(linked) : Parse.hasQuestion(s) ? `<div class="flex gap-2 items-start mb-3"><button class="icon-btn flex-shrink-0" style="width:32px;height:32px" ${UI.say(s.question)}><i class="fas fa-volume-high"></i></button><p class="text-sm">${U.esc(s.question)}</p></div>` : ''}
                     ${main}
                 </div>
                 <div class="flex gap-2">
@@ -11346,11 +11370,11 @@ const SelfTest = {
             const missing = seedLines.filter(l => !outLines.includes(l));
             return [same && a === b && missing.length === 0, `동일=${same}, 안정=${a === b}, 원본에만 있는 줄 ${missing.length}개 ${missing.slice(0, 3).join(' | ')}`];
         });
-        await tryCheck('답변 txt 파싱: 152개, Q번호 중복 없음', () => {
+        await tryCheck('답변 txt 파싱: 151개, Q번호 중복 없음', () => {
             const s = Parse.scripts(Data.seed('seed-answers'));
             const ids = new Set(s.map(x => x.id));
             const emptyQ = s.filter(x => !Parse.hasQuestion(x)).length;
-            return [s.length === 152 && ids.size === 152, `${s.length}개, 고유 ${ids.size}, 질문 없음 ${emptyQ}, 마지막 ${s[s.length - 1] && s[s.length - 1].id}`];
+            return [s.length === 151 && ids.size === 151, `${s.length}개, 고유 ${ids.size}, 질문 없음 ${emptyQ}, 마지막 ${s[s.length - 1] && s[s.length - 1].id}`];
         });
         await tryCheck('답변 본문 속 "xxx: yyy" 문장을 헤더로 오인하지 않음', () => {
             const s = Parse.scripts('집01-Q001-제목: Question?\nA: First line.\nThe key negotiables: price and time.\n집02-Q002-제목2: Q2?\nA: Two.');
@@ -11612,6 +11636,20 @@ SelfTest.extra = async (tryCheck) => {
             return new Set(ids).size !== ids.length;
         }).map(c => `${tp.name}:${c.join('/')}`));
         return [sameScript && distinct && !dup.length, `같은 답변 ${sameScript}, 질문 ${new Set(qs).size}개, 콤보 안 중복 ${dup.length} ${dup.slice(0, 3).join(' ')}`];
+    });
+    await tryCheck('블록 카드: 만능 스크립트가 쓰이는 질문 표시 (목록 · 답변 화면, 재활용 Q072 → 3개)', () => {
+        const el = document.createElement('div');
+        Cards.lastTopic = '재활용';
+        Cards.render(el, []);
+        const row = el.querySelector('[data-q="Q072"]');
+        const listOk = !!row && /만능 3/.test(row.textContent) && /수거변화\(14·15\)/.test(row.textContent);
+        const el2 = document.createElement('div');
+        Cards.renderAnswer(el2, 'Q072');
+        const box = el2.querySelector('.uses-box');
+        const qs = box ? [...box.querySelectorAll('p.text-sm')].map(p => p.textContent) : [];
+        const ansOk = !!box && /질문 3개/.test(box.textContent) && new Set(qs).size === 3 && (box.textContent.match(/14·15번/g) || []).length === 2;
+        UI.teardown();
+        return [listOk && ansOk, `목록 ${listOk} (${row ? row.textContent.replace(/\s+/g, ' ').trim().slice(0, 60) : '없음'}), 답변 화면 ${ansOk} (질문 ${qs.length}개)`];
     });
     await tryCheck('요소 편집기 장면 칸: 역할마다 이름·내용이 맞고, 그대로 저장해도 장면 유지 (산업/진로노력 = 2번째 + 14번)', () => {
         const before = Data.combosText();

@@ -146,6 +146,20 @@ SelfTest.extra = async (tryCheck) => {
         }).map(c => `${tp.name}:${c.join('/')}`));
         return [sameScript && distinct && !dup.length, `같은 답변 ${sameScript}, 질문 ${new Set(qs).size}개, 콤보 안 중복 ${dup.length} ${dup.slice(0, 3).join(' ')}`];
     });
+    await tryCheck('블록 카드: 만능 스크립트가 쓰이는 질문 표시 (목록 · 답변 화면, 재활용 Q072 → 3개)', () => {
+        const el = document.createElement('div');
+        Cards.lastTopic = '재활용';
+        Cards.render(el, []);
+        const row = el.querySelector('[data-q="Q072"]');
+        const listOk = !!row && /만능 3/.test(row.textContent) && /수거변화\(14·15\)/.test(row.textContent);
+        const el2 = document.createElement('div');
+        Cards.renderAnswer(el2, 'Q072');
+        const box = el2.querySelector('.uses-box');
+        const qs = box ? [...box.querySelectorAll('p.text-sm')].map(p => p.textContent) : [];
+        const ansOk = !!box && /질문 3개/.test(box.textContent) && new Set(qs).size === 3 && (box.textContent.match(/14·15번/g) || []).length === 2;
+        UI.teardown();
+        return [listOk && ansOk, `목록 ${listOk} (${row ? row.textContent.replace(/\s+/g, ' ').trim().slice(0, 60) : '없음'}), 답변 화면 ${ansOk} (질문 ${qs.length}개)`];
+    });
     await tryCheck('요소 편집기 장면 칸: 역할마다 이름·내용이 맞고, 그대로 저장해도 장면 유지 (산업/진로노력 = 2번째 + 14번)', () => {
         const before = Data.combosText();
         const t = Data.topic('산업'), name = '진로노력';
