@@ -12,18 +12,18 @@ const SelfTest = {
             const m = Parse.combos(Data.seed('seed-combos'));
             const sum = type => { const ts = m.topics.filter(t => (Parse.field(t, '유형') || '서베이') === type); return [ts.length, ts.reduce((a, t) => a + t.chain.length, 0), ts.reduce((a, t) => a + t.combos.length, 0)].join('/'); };
             const s = sum('서베이'), c = sum('공통형');
-            return [s === '8/60/38' && c === '20/150/75' && m.errors.length === 0, `서베이 ${s}, 공통형 ${c}, 오류 ${m.errors.length} ${m.errors.slice(0, 3).join(' | ')}`];
+            return [s === '8/60/38' && c === '20/163/88' && m.errors.length === 0, `서베이 ${s}, 공통형 ${c}, 오류 ${m.errors.length} ${m.errors.slice(0, 3).join(' | ')}`];
         });
         await tryCheck('combos 사슬 = 콤보에서 처음 나온 순서', () => {
             const m = Parse.combos(Data.seed('seed-combos'));
             const bad = m.topics.filter(t => { const seen = []; t.combos.flat().forEach(e => { if (!seen.includes(e)) seen.push(e); }); return seen.join('>') !== t.chain.join('>'); });
             return [!bad.length, bad.map(t => t.name).join(',')];
         });
-        await tryCheck('콤보 궁전: 돌발 20개 주제·75곳, 콤보·이야기 순서 일치', () => {
+        await tryCheck('콤보 궁전: 돌발 20개 주제·88곳, 콤보·이야기 순서 일치', () => {
             const list = ComboPalace.parse(Data.seed('seed-palace'));
             const n = list.reduce((a, p) => a + p.stations.length, 0);
             const bad = list.flatMap(p => ComboPalace.mismatches(p).map(m => `${p.topic}: ${m}`));
-            return [list.length === 20 && n === 75 && !bad.length, `주제 ${list.length}, 장소 ${n}, 불일치 ${bad.length} ${bad.slice(0, 3).join(' | ')}`];
+            return [list.length === 20 && n === 88 && !bad.length, `주제 ${list.length}, 장소 ${n}, 불일치 ${bad.length} ${bad.slice(0, 3).join(' | ')}`];
         });
         await tryCheck('콤보 궁전: 화면 그리기 (목록·장소·맞히기)', async () => {
             const el = document.createElement('div');
@@ -47,11 +47,11 @@ const SelfTest = {
             const missing = seedLines.filter(l => !outLines.includes(l));
             return [same && a === b && missing.length === 0, `동일=${same}, 안정=${a === b}, 원본에만 있는 줄 ${missing.length}개 ${missing.slice(0, 3).join(' | ')}`];
         });
-        await tryCheck('답변 txt 파싱: 163개, Q번호 중복 없음', () => {
+        await tryCheck('답변 txt 파싱: 176개, Q번호 중복 없음', () => {
             const s = Parse.scripts(Data.seed('seed-answers'));
             const ids = new Set(s.map(x => x.id));
             const emptyQ = s.filter(x => !Parse.hasQuestion(x)).length;
-            return [s.length === 163 && ids.size === 163, `${s.length}개, 고유 ${ids.size}, 질문 없음 ${emptyQ}, 마지막 ${s[s.length - 1] && s[s.length - 1].id}`];
+            return [s.length === 176 && ids.size === 176, `${s.length}개, 고유 ${ids.size}, 질문 없음 ${emptyQ}, 마지막 ${s[s.length - 1] && s[s.length - 1].id}`];
         });
         await tryCheck('답변 본문 속 "xxx: yyy" 문장을 헤더로 오인하지 않음', () => {
             const s = Parse.scripts('집01-Q001-제목: Question?\nA: First line.\nThe key negotiables: price and time.\n집02-Q002-제목2: Q2?\nA: Two.');

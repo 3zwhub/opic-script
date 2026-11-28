@@ -216,7 +216,7 @@ const Data = {
     },
     allForks(type) { return this.topics(type).flatMap(t => this.forks(t)); },
 
-    // 1층 공통 규칙으로 본 다음 질문 종류 (콤보 113개 중 84/86이 이 순서를 지킴)
+    // 1층 공통 규칙으로 본 다음 질문 종류 (콤보 126개 중 3문항 93개의 91개가 이 순서를 지킴)
     ruleHint(type, role) {
         if (role === 'p') return '공통 규칙: 비교·변화 다음에는 이슈·우려·뉴스';
         if (role === '1') return '공통 규칙: 묘사 다음에는 루틴(평소 하는 일) 또는 과거·비교·경험';

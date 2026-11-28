@@ -42,7 +42,7 @@ SelfTest.extra = async (tryCheck) => {
     await tryCheck('주제 순서 (서베이 8 · 돌발 20 · 동네 길 번호 · 표현 모음)', () => {
         const s = Data.topics('서베이').map(t => t.name).join(','), c = Data.topics('공통형').map(t => t.name).join(',');
         const S = '집,음악,국내여행,해외여행,집휴가,영화,TV,쇼핑';
-        const C = '가구,재활용,산업,음식점,모임,식품(추정),건강,지형,인터넷,전화기,기술,날씨,교통,패션,은행,호텔,예약,자유시간,휴일,가족친구';
+        const C = '가구,재활용,산업,음식점,모임,식품,건강,지형,인터넷,전화기,기술,날씨,교통,패션,은행,호텔,예약,자유시간,휴일,가족친구';
         const places = Data.topics('공통형').every((t, i) => Data.place(t).startsWith(`동네 길 ${i + 1} `));
         const exprTopics = [...new Set(Data.expressions.map(x => x.topic))].join(',');
         const exprOk = exprTopics === C.split(',').filter(n => exprTopics.split(',').includes(n)).join(',');
@@ -65,7 +65,7 @@ SelfTest.extra = async (tryCheck) => {
             return got.join(',') !== f.next.join(',');
         }).map(f => `${f.t.name}/${f.name}/${f.role}`);
         const shop = Data.roles(Data.topic('쇼핑'), '루틴').map(r => r.role).join('');
-        return [s.length === 41 && c.length === 103 && !bad.length && shop === '12', `서베이 ${s.length}, 돌발 ${c.length}, 장면 문제 ${bad.length}건 ${bad.slice(0, 5).join(' ')} · 쇼핑 루틴 역할 ${shop}`];
+        return [s.length === 41 && c.length === 114 && !bad.length && shop === '12', `서베이 ${s.length}, 돌발 ${c.length}, 장면 문제 ${bad.length}건 ${bad.slice(0, 5).join(' ')} · 쇼핑 루틴 역할 ${shop}`];
     });
     await tryCheck('다음 질문 맞히기: 칩 선택 → 확인 → 정확 채점 → 다음 복습 내일', async () => {
         const box = document.createElement('div'); document.body.appendChild(box);
