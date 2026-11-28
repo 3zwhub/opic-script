@@ -170,7 +170,7 @@ const Data = {
             type: f('유형'), answer, answerRaw: f('답변'),
             locusNo: lm ? Number(lm[1]) : idx + 1, locus: lm ? lm[2] : locusRaw,
             symbol: f('기호'), link: f('연결'), signal: f('신호'), scene: f('장면'), scene1: f('장면1'), scene2: f('장면2'),
-            K: f('K'), memo: f('메모'), orig: f('원문'), level: f('난이도'),
+            K: f('K'), memo: f('메모'), orig: f('원문'), level: f('난이도'), questionEn: f('질문'),
             scripts: answer.refs.map(r => this.byKey.get(r)).filter(Boolean),
             adv1415: /1[45]번 출제/.test(f('메모'))
         };
@@ -224,11 +224,12 @@ const Data = {
         return '공통 규칙: 과거·비교 다음에는 경험(최근·기억·문제)';
     },
 
-    // 질문 문장: 연결된 답변의 영어 질문 → 교재 원문 → 주제·요소 이름 순서로 고릅니다
+    // 질문 문장: 요소의 '질문' 칸 → 연결된 답변의 영어 질문 → 교재 원문 → 주제·요소 이름 순서로 고릅니다
+    // (만능 스크립트는 여러 요소가 답변 하나를 같이 쓰므로, 요소마다 자기 질문을 '질문' 칸에 둡니다)
     question(info) {
         const s = info.scripts.find(x => Parse.hasQuestion(x));
         const ko = info.orig ? info.orig.split('||')[0].trim() : (info.scripts[0] ? info.scripts[0].title : `${info.topic.name} · ${info.name}`);
-        return { en: s ? s.question : '', ko };
+        return { en: info.questionEn || (s ? s.question : ''), ko };
     },
 
     updateEl(t, name, values) {

@@ -134,6 +134,18 @@ SelfTest.extra = async (tryCheck) => {
         Data.replaceCombosText(before);
         return [ok && Data.combosText() === before, ok ? '형식 정상' : block];
     });
+    await tryCheck('만능 스크립트: 같은 답변을 쓰는 요소도 질문은 각자 (재활용 어릴때·수거변화·인식변화 → Q072) · 한 콤보 안 같은 답변 없음', () => {
+        const t = Data.topic('재활용');
+        const infos = ['어릴때', '수거변화', '인식변화'].map(n => Data.el(t, n));
+        const sameScript = infos.every(i => i.scripts.length && i.scripts[0].id === 'Q072');
+        const qs = infos.map(i => Data.question(i).en);
+        const distinct = new Set(qs).size === 3 && qs.every(q => q.length > 20);
+        const dup = Data.topics('공통형').flatMap(tp => tp.combos.filter(c => {
+            const ids = c.flatMap(n => Data.el(tp, n).answer.refs);
+            return new Set(ids).size !== ids.length;
+        }).map(c => `${tp.name}:${c.join('/')}`));
+        return [sameScript && distinct && !dup.length, `같은 답변 ${sameScript}, 질문 ${new Set(qs).size}개, 콤보 안 중복 ${dup.length} ${dup.slice(0, 3).join(' ')}`];
+    });
     await tryCheck('요소 편집기 장면 칸: 역할마다 이름·내용이 맞고, 그대로 저장해도 장면 유지 (산업/진로노력 = 2번째 + 14번)', () => {
         const before = Data.combosText();
         const t = Data.topic('산업'), name = '진로노력';

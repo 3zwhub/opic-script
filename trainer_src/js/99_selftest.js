@@ -47,11 +47,11 @@ const SelfTest = {
             const missing = seedLines.filter(l => !outLines.includes(l));
             return [same && a === b && missing.length === 0, `동일=${same}, 안정=${a === b}, 원본에만 있는 줄 ${missing.length}개 ${missing.slice(0, 3).join(' | ')}`];
         });
-        await tryCheck('답변 txt 파싱: 176개, Q번호 중복 없음', () => {
+        await tryCheck('답변 txt 파싱: 152개, Q번호 중복 없음', () => {
             const s = Parse.scripts(Data.seed('seed-answers'));
             const ids = new Set(s.map(x => x.id));
             const emptyQ = s.filter(x => !Parse.hasQuestion(x)).length;
-            return [s.length === 176 && ids.size === 176, `${s.length}개, 고유 ${ids.size}, 질문 없음 ${emptyQ}, 마지막 ${s[s.length - 1] && s[s.length - 1].id}`];
+            return [s.length === 152 && ids.size === 152, `${s.length}개, 고유 ${ids.size}, 질문 없음 ${emptyQ}, 마지막 ${s[s.length - 1] && s[s.length - 1].id}`];
         });
         await tryCheck('답변 본문 속 "xxx: yyy" 문장을 헤더로 오인하지 않음', () => {
             const s = Parse.scripts('집01-Q001-제목: Question?\nA: First line.\nThe key negotiables: price and time.\n집02-Q002-제목2: Q2?\nA: Two.');

@@ -427,6 +427,7 @@ const TtsStatic = {
     allSentences() {
         const texts = [INTRO_QUESTION, TTS_SAMPLE];
         Data.allFiles().forEach(f => (f.scripts || []).forEach(s => { if (Parse.hasQuestion(s)) texts.push(s.question); texts.push(s.answer); }));
+        Data.topics().forEach(t => t.chain.forEach(n => { const q = Data.el(t, n).questionEn; if (q) texts.push(q); }));
         Data.expressions.forEach(x => texts.push(x.en));
         Stuck.list().forEach(x => texts.push(x.en));
         texts.push(...U.lsGet(this.MISSING_KEY, []));

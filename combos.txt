@@ -600,6 +600,7 @@
   기호: 소파 위 담요
   연결: 가구점 입구 전시 소파에 소파 위 담요가 아무렇게나 걸쳐져 있다. 누가 방금 누웠다 간 것 같다. (담요 = 매일 쓰는 모습 → 가구 사용 루틴)
   신호: how you use your furniture
+  질문: Tell me about how you use your furniture on a typical day. What kinds of things do you do with your furniture?
   장면: 담요를 확 걷어내자 그 밑에서 어린 시절 이층침대가 담요를 덮고 코를 골며 자고 있다 → 과거현재
   원문: 평소에 가구들을 어떻게 사용하는지 설명
   난이도: Int
@@ -615,11 +616,12 @@
   난이도: Adv
 - 문제
   유형: 경험
-  답변: Q069
+  답변: Q067
   위치: 4. 수선집 앞 평상
   기호: 부러진 의자 다리
   연결: 수선집 앞 평상 위에 부러진 의자 다리가 놓여 있고, 수리 대기 쪽지가 붙어 있다. (부러진 다리 = 가구 고장 → 가구 문제 경험)
   신호: a problem with furniture
+  질문: Sometimes, problems arise when it comes to furniture. Things might break, the fabric might get stained or ripped. Tell me about a time when you had a problem with a piece of furniture. Tell me everything that happened and how you fixed the problem.
   원문: 특정 가구에 생긴 문제 및 해결 방법 묘사
   난이도: Adv
 
@@ -638,6 +640,7 @@
   기호: 색색의 분리수거함
   연결: 분리수거장 입구에 색색의 분리수거함이 일렬로 서 있어 색깔별로 먼저 눈에 들어온다. (분리수거함 = 재활용 방식 → 재활용 현황)
   신호: how recycling is practiced
+  질문: I'd like to know about how recycling is practiced in your country. What do people specifically do? Tell me how things are recycled.
   장면: 분리수거함 뚜껑이 일제히 열리며 찌그러진 페트병이 분수처럼 솟구친다 → 재활용품
   원문: 우리나라의 재활용 현황 묘사
   난이도: Int
@@ -654,28 +657,33 @@
   난이도: Adv/Int
 - 기억
   유형: 경험
+  답변: Q177
   위치: 3. 경비실 창구
   기호: 우유팩 저금통
   연결: 경비실 창구 위에 우유팩 저금통이 놓여 있다. 모은 우유팩으로 휴지를 바꿔 주던 곳이다. (우유팩 저금통 = 재활용하며 생긴 일 → 기억에 남는 경험)
   신호: a memorable recycling experience
+  질문: Tell me about a memorable experience you had related to recycling. What happened, and why was it so memorable?
   원문: 재활용과 관련된 기억에 남는 에피소드 설명
   난이도: Adv
 - 어릴때
   유형: 비교
-  답변: 일부 Q072
+  답변: Q072
   위치: 4. 골목 전봇대
   기호: 옛날 고물상 리어카
   연결: 골목 전봇대 옆에 옛날 고물상 리어카가 세워져 있다. 어릴 때 고물을 싣고 다니던 리어카다. (고물상 리어카 = 옛날 재활용 → 어릴 때와 비교)
   신호: recycling when you were young
+  질문: How did you recycle when you were a child? Tell me what you remember about recycling back then.
   장면: 고물상 리어카가 언덕을 폭주하다 뒤집히며 찢어진 쓰레기봉투에서 악취가 폭발한다 → 문제
   원문: 어렸을 때 했던 재활용 방법 묘사
   난이도: Adv/Int
 - 문제
   유형: 경험
+  답변: Q177
   위치: 5. 음식물 쓰레기통 옆
   기호: 찢어진 쓰레기봉투
   연결: 음식물 쓰레기통 옆에 찢어진 쓰레기봉투가 터져 있어 냄새가 난다. (찢어진 봉투 = 분리배출 실패 → 재활용 문제 경험)
   신호: a problem with recycling
+  질문: Have you ever had a problem while recycling? What exactly happened, and how did you deal with it?
   원문: 재활용 관련 문제가 발생했던 경험 설명
   난이도: Adv
 - 수거변화
@@ -685,38 +693,42 @@
   기호: 분리수거 트럭
   연결: 단지 정문 도로에 분리수거 트럭이 서 있고, 짐칸이 반쯤 차 있다. (수거 트럭 = 수거 방식 → 수거 방법의 변화)
   신호: collection of recycling materials
+  질문: The handling of recycling materials has changed over the years. Tell me how the collection of recycling materials used to be in the past. And how has it evolved to the present?
   장면: 수거 트럭 짐칸에서 둘둘 만 신문이 쏟아져 확성기처럼 헤드라인을 외친다 → 뉴스
   원문: 재활용 수거 방법 과거와 현재 변화 서술
   난이도: Adv
   메모: 14번 출제
 - 뉴스
   유형: 이슈
-  답변: Q073
+  답변: Q070
   위치: 7. 편의점 신문 가판대
   기호: 둘둘 만 신문
   연결: 편의점 앞 가판대에 둘둘 만 신문이 꽂혀 있다. 1면에 재활용 기사가 보인다. (신문 = 재활용 뉴스 → 관련 뉴스)
   신호: news story related to recycling
+  질문: Stories about recycling are often in the media. Tell me about one news story that you heard related to recycling or perhaps the environment. Describe what the story was about and what the reaction to the story was.
   원문: 재활용 혹은 환경에 대해 본 뉴스 내용 서술
   난이도: Adv
   메모: 15번 출제
 - 인식변화
   유형: 비교
-  답변: 일부 Q072
+  답변: Q072
   위치: 8. 주민센터 게시판
   기호: 환경 캠페인 어깨띠
   연결: 주민센터 게시판 앞에 환경 캠페인 어깨띠가 걸려 있다. 매일 누군가 매고 나간다. (캠페인 어깨띠 = 사람들 생각 → 인식 변화)
   신호: attitudes toward recycling changed
+  질문: How have people's attitudes toward recycling changed over the years?
   장면: 캠페인 어깨띠를 맨 사람이 환경 속보 TV 화면 속으로 다이빙해 앵커 마이크를 빼앗는다 → 최근뉴스
   원문: 재활용에 대한 과거 현재 인식 변화 서술
   난이도: Adv
   메모: 14번 출제
 - 최근뉴스
   유형: 이슈
-  답변: Q073
+  답변: Q070
   위치: 9. 버스정류장 광고판
   기호: 환경 속보 TV 화면
   연결: 버스정류장 광고판이 환경 속보 TV 화면으로 바뀌어 있다. (속보 화면 = 최근 환경 뉴스 → 최근 환경 뉴스)
   신호: recent news about the environment
+  질문: Stories about recycling are often in the media. Tell me about one news story that you heard related to recycling or perhaps the environment. Describe what the story was about and what the reaction to the story was.
   원문: 재활용 혹은 환경에 대한 최근 뉴스 보도 설명
   난이도: Adv
   메모: 15번 출제
@@ -738,6 +750,7 @@
   기호: 거대한 공장 굴뚝
   연결: 동네 길 끝 공장 담장 너머로 거대한 공장 굴뚝이 솟아 있다. (굴뚝 = 대표 산업 → 유명한 국내 산업)
   신호: one industry that is well-known
+  질문: Tell me about one industry in your country that is well-known. You can talk about any industry such as the entertainment, technology, automotive industry or other industries. Pick one industry and tell me all about it.
   장면: 거대한 공장 굴뚝이 연기 대신 번쩍이는 회사 로고 간판을 하늘로 뿜어 올리고, 굴뚝 밑으로는 금화가 넘치는 수출 저금통이 데굴데굴 굴러 나온다 → 기업 / 이점
   원문: 우리나라에 잘 알려진 산업 분야 묘사
   난이도: Int
@@ -748,6 +761,7 @@
   기호: 번쩍이는 회사 로고 간판
   연결: 공장 정문 위에 번쩍이는 회사 로고 간판이 걸려 있다. (로고 간판 = 유명한 회사 → 회사의 시작과 성장)
   신호: one promising or famous company
+  질문: Can you tell me about one promising or famous company in this particular industry? Tell me how the company started, and all the things that have happened that made it become so well-known.
   장면: 번쩍이는 회사 로고 간판이 망치처럼 내려와 찌그러진 트로피를 쾅쾅 두드려 반듯하게 편다 → 성공과정
   원문: 방금 언급한 산업에서 잘 알려진 저명한 기업 묘사
   난이도: Int
@@ -758,23 +772,28 @@
   기호: 찌그러졌다 펴진 트로피
   연결: 정문 경비실 창가에 찌그러졌다가 펴진 트로피가 놓여 있다. 어려움을 이겨 낸 표시다. (펴진 트로피 = 고난 극복 → 성공 과정)
   신호: challenges this company faced
+  질문: When this company introduced its most important products, were they successful right away? Describe to me the challenges this company faced and how the company was able to succeed. Tell me in as much detail as you can.
   원문: 방금 언급한 기업의 성공 과정과 난관 극복 과정 설명
   난이도: Adv
 - 인기기업
   유형: 묘사
+  답변: Q075
   위치: 4. 지하철역 출구
   기호: 대기업 사원증 목걸이
   연결: 지하철역 출구에서 사람들이 대기업 사원증 목걸이를 걸고 쏟아져 나온다. (사원증 = 들어가고 싶은 회사 → 인기 기업)
   신호: companies young people want to join
+  질문: What kinds of companies do young people in your country want to work for? Why are those companies so popular?
   장면: 대기업 사원증 목걸이가 거대한 말굽 자석에 확 빨려 붙고, 자석이 토익 책 더미까지 와르르 끌어당긴다 → 매력업계 / 진로노력
   원문: 요즘 젊은이들이 들어가고 싶어 하는 기업들 묘사
   난이도: Int
 - 매력업계
   유형: 묘사
+  답변: Q074
   위치: 5. 역 앞 광장 조형물
   기호: 거대한 말굽 자석
   연결: 역 앞 광장 조형물이 거대한 말굽 자석이라 사람들이 그쪽으로 끌려간다. (자석 = 끌리는 업계 → 매력적인 업계)
   신호: industry people find attractive
+  질문: Tell me about a company or an industry that people in your country find attractive. Why do people find it appealing?
   장면: 거대한 말굽 자석이 밑줄 가득한 내 자격증 문제집을 낚아채 페이지를 파르르 넘긴다 → 내진로노력
   원문: 사람들이 매력을 느끼는 기업 혹은 산업 묘사 || 사람들이 매력을 느끼는 기업 혹은 업계 묘사
   난이도: Adv
@@ -785,15 +804,17 @@
   기호: 밑줄 가득한 자격증 문제집
   연결: 카페 창가 자리에 밑줄 가득한 내 자격증 문제집이 펼쳐져 있다. (자격증 문제집 = 내가 한 노력 → 내 진로 노력)
   신호: efforts you made for your career
+  질문: What kinds of efforts have you made for your career in the past? Tell me about some individual efforts that you have made for your career.
   원문: 본인 진로를 위해 한 노력들 묘사
   난이도: Adv
 - 진로노력
   유형: 묘사
-  답변: 일부 Q078
+  답변: Q078
   위치: 7. 학원 건물 계단
   기호: 학원가의 토익 책 더미
   연결: 학원 건물 계단마다 토익 책이 더미로 쌓여 있다. (토익 책 더미 = 사람들의 노력 → 진로를 위한 노력)
   신호: efforts people make for careers
+  질문: What do people in your country do to prepare for their careers?
   장면: 토익 책 더미가 와르르 무너지며 책장이 날아가 전시장 입구 인파 몰린 박람회 부스 쪽으로 사람들을 몰고 간다 → 관심업계
   장면2: 토익 책 더미가 쌓여 탑이 되더니 꼭대기에 거대한 말굽 자석이 꽂혀 번개를 끌어당긴다 → 매력업계
   원문: 사람들이 자신의 진로를 위해 하는 노력들 묘사
@@ -805,46 +826,53 @@
   기호: 금화 쏟아지는 수출 저금통
   연결: 공장 옆 은행 ATM 위에 금화가 넘쳐흐르는 수출 저금통이 올라앉아 있다. (금화 = 산업이 나라에 벌어다 주는 돈·일자리 → 산업의 이점)
   신호: benefits the industry brings to your country
+  질문: You mentioned a well-known industry in your country. What kinds of benefits does that industry bring to your country? Tell me about it in detail.
   장면: 저금통이 넘쳐 금화가 튀어 오르다 공장 정문 위 번쩍이는 회사 로고 간판에 쨍그랑 부딪힌다 → 기업
   원문: 그 산업이 우리나라에 주는 이점
   메모: 출처: old.xlsx 산업 SET2
 - 관심업계비교
   유형: 비교
+  답변: Q164
   위치: 8. 신문 보급소 앞
   기호: 3년 전 업계 신문
   연결: 신문 보급소 앞에 3년 전 업계 신문이 누렇게 묶여 있다. (3년 전 신문 = 그때의 업계 → 업계 비교)
   신호: your industry three years ago
+  질문: Tell me about an industry you are interested in. How has it changed compared to three years ago?
   장면: 3년 전 업계 신문을 펼치자 반품 딱지 붙은 신상 게임기가 툭 떨어져 화면이 와장창 깨진다 → 실망상품
   원문: 본인이 관심 갖고 있는 업계 설명. 3년 전과 비교
   난이도: Adv
   메모: 14번 출제
 - 실망상품
   유형: 경험
-  답변: 일부 Q079
+  답변: Q076
   위치: 9. 전자상가 반품 코너
   기호: 반품 딱지 붙은 신상 게임기
   연결: 전자상가 반품 코너에 반품 딱지 붙은 신상 게임기가 쌓여 있다. (반품 게임기 = 기대에 못 미친 제품 → 실망한 상품)
   신호: did not meet the expectations
+  질문: Tell me about a time that a product did NOT meet the expectations of the public. Maybe the gaming industry produced a new video game platform that did not perform well or a new smartphone or a software program that had problems when it was first released. Tell me all about what happened in detail and describe the reactions of the public and the industry to that issue.
   원문: 그 관심 업종에서 기대에 못 미친 상품/서비스 묘사
   난이도: Adv
   메모: 15번 출제
 - 진로노력비교
   유형: 비교
+  답변: Q078
   위치: 10. 복사집 게시판
   기호: 누렇게 바랜 5년 전 이력서
   연결: 복사집 게시판에 누렇게 바랜 5년 전 이력서가 핀으로 꽂혀 있다. (오래된 이력서 = 예전 취업 준비 → 진로 노력 비교)
   신호: career efforts five years ago
+  질문: How have the things people do to prepare for their careers changed compared to five years ago?
   장면: 누렇게 바랜 이력서가 종이비행기로 접혀 인파 몰린 박람회 부스로 날아가 꽂힌다 → 관심업계
   원문: 사람들이 자신의 진로를 위해 하는 노력. 5년 전과 비교
   난이도: Adv
   메모: 14번 출제
 - 관심업계
   유형: 이슈
-  답변: 일부 Q074
+  답변: Q074
   위치: 11. 전시장 입구
   기호: 인파 몰린 박람회 부스
   연결: 길 끝 전시장 입구에 인파 몰린 박람회 부스가 줄을 서 있다. (박람회 부스 = 사람들이 몰리는 업계 → 관심 업계)
   신호: industries people are interested in
+  질문: What kinds of industries are people in your country interested in these days? Why?
   원문: 우리나라 사람들이 관심을 갖는 업계 설명
   난이도: Adv
   메모: 15번 출제
@@ -862,11 +890,12 @@
 
 - 동네음식점
   유형: 묘사
-  답변: 일부 Q082
+  답변: Q080
   위치: 1. 골목 첫 가게 처마
   기호: 단골집 나무 간판
   연결: 골목 첫 가게 처마에 단골집 나무 간판이 걸려 있다. 매일 지나가는 집이다. (나무 간판 = 단골집 → 동네 음식점)
   신호: favorite restaurant near your home
+  질문: Tell me about your favorite restaurant near your home. What is it like, and why do you like it?
   장면: 단골집 간판이 빙글 돌더니 뒷면에서 향신료 카레 냄비가 김을 뿜으며 튀어나온다 → 외국음식점
   원문: 본인 집 근처에 가장 좋아하는 음식점 묘사
   난이도: Int
@@ -882,11 +911,12 @@
   난이도: Int
 - 외국최근
   유형: 경험
-  답변: 일부 Q087
+  답변: Q184
   위치: 3. 식당 계산대
   기호: 외국 식당 영수증
   연결: 외국 식당 계산대 위에 영수증이 길게 늘어져 있다. 지난번에 내가 받은 것이다. (외국 식당 영수증 = 최근 방문 → 최근 외국 식당 경험)
   신호: recently went to an international restaurant
+  질문: Tell me about the last time you went to a restaurant that serves foreign food. What did you eat, and how was it?
   원문: 최근에 외국 음식점에 간 경험 묘사
   난이도: Adv
 - 음식점
@@ -896,6 +926,7 @@
   기호: 은색 수저통
   연결: 한식당 테이블마다 은색 수저통이 놓여 있다. (수저통 = 우리나라 식당 → 일반적인 식당 묘사)
   신호: a typical restaurant in your country
+  질문: Tell me about the restaurants in your country. What is a typical restaurant like?
   장면: 수저통에서 숟가락들이 튀어나와 진동벨을 북처럼 두드려 울린다 → 이용순서
   원문: 우리나라 보편적인 음식점 묘사
   난이도: Int
@@ -906,38 +937,45 @@
   기호: 깜빡이는 진동벨
   연결: 푸드코트 카운터에서 깜빡이는 진동벨을 받아 든다. (진동벨 = 주문부터 받기까지 → 식당 이용 순서)
   신호: what do you do first, second
+  질문: Tell me what you usually do when you eat at a restaurant. What do you do first, second, etc?
   장면: 진동벨이 덜덜 떨며 울리자 식당 어린이 의자가 쿵쿵 걸어와 내 옆에 앉는다 → 어릴때
   원문: 음식점에 가면 어떻게 하는지 순서대로 묘사
   난이도: Int
 - 어릴때
   유형: 경험
+  답변: Q183
   위치: 6. 경양식집 창가
   기호: 식당 어린이 의자
   연결: 오래된 경양식집 창가에 식당 어린이 의자가 그대로 놓여 있다. (어린이 의자 = 어릴 때 간 식당 → 어린 시절 식당)
   신호: a restaurant from your childhood
+  질문: Tell me about a restaurant you went to when you were a child. What was it like, and what do you remember about it?
   원문: 본인이 어렸을 때 갔던 음식점 묘사
   난이도: Adv
 - 배달음식점
   유형: 묘사
-  답변: Q083
+  답변: Q080
   위치: 7. 중국집 오토바이 거치대
   기호: 배달 오토바이 헬멧
   연결: 중국집 앞 오토바이 거치대에 배달 오토바이 헬멧이 걸려 있다. (헬멧 = 배달 → 좋아하는 배달 음식점)
   신호: favorite take-out or delivery restaurant
+  질문: Talk about your favorite take-out or delivery food restaurant. What is the place like? What kind of food do they commonly offer?
   장면: 헬멧이 공중제비를 돌며 랩 씌운 짜장면 그릇을 우수수 쏟아 낸다 → 배달최근
   원문: 좋아하는 테이크아웃/배달 음식점 묘사
   난이도: Int
 - 배달최근
   유형: 경험
+  답변: Q184
   위치: 8. 아파트 현관 앞
   기호: 랩 씌운 짜장면 그릇
   연결: 아파트 현관 앞에 랩 씌운 짜장면 그릇이 놓여 있다. 방금 시킨 것이다. (짜장면 그릇 = 최근 배달 → 최근 시킨 배달 음식)
   신호: recently ordered take-out food
+  질문: Tell me about the last time you ordered food from a take-out or delivery restaurant. What did you order, and how was it?
   장면: 짜장면 그릇의 랩이 풍선처럼 부풀어 생일파티 피자 상자 탑을 천장까지 밀어 올린다 → 배달행사
   원문: 테이크아웃/배달 음식점에서 최근에 음식을 사본 경험 묘사
   난이도: Adv
 - 배달행사
   유형: 경험
+  답변: Q185
   위치: 9. 공원 정자
   기호: 생일파티 피자 상자 탑
   연결: 공원 정자 위에 생일파티 피자 상자가 탑처럼 쌓여 있다. (피자 상자 탑 = 행사 음식 → 특별한 날 배달)
@@ -946,21 +984,23 @@
   난이도: Adv
 - 평일식사
   유형: 묘사
-  답변: Q165
+  답변: Q084
   위치: 16. 오피스 빌딩 1층 로비
   기호: 사원증 걸린 배달 도시락 봉투
   연결: 오피스 빌딩 로비 택배함 위에 사원증 목걸이가 걸린 배달 도시락 봉투가 수북이 쌓여 있다. (사원증 + 배달 봉투 = 바쁜 직장인들의 평일 식사)
   신호: what busy workers eat on weekdays
+  질문: People in many countries are very busy these days. Tell me about how busy office workers in your country usually eat during the week. Do they eat at restaurants or order delivery?
   장면: 도시락 봉투 탑이 와르르 무너지며 봉투들이 체크리스트 붙은 장바구니 안으로 쏙쏙 떨어진다 → 평일저녁
   원문: 바쁜 직장인들의 평일 식사 (배달 vs. 음식점)
   메모: 출처: old.xlsx 음식점 SET3
 - 평일저녁
   유형: 루틴
-  답변: Q166
+  답변: Q081
   위치: 17. 반찬가게 앞 평상
   기호: 해 먹기·사 먹기 체크리스트 장바구니
   연결: 반찬가게 앞 평상에 '월수금 해 먹기·화목 사 먹기' 체크리스트가 붙은 장바구니가 놓여 있다. (요일별 체크리스트 = 평일 저녁을 어떻게 먹는지 → 평일 저녁 루틴)
   신호: your weeknight dinner, eating out or cooking
+  질문: Tell me about what you usually do for dinner on weekdays. Do you usually eat out or cook at home? Describe your typical routine.
   장면: 장바구니 손잡이가 툭 끊어지자 바닥에 깔린 신장개업 마트 전단지가 바람에 날아올라 얼굴에 철썩 붙는다 → 식료품점계기
   원문: 본인의 평일 저녁 식사 (사 먹는다 vs. 해 먹는다)
   메모: 출처: old.xlsx 음식점 SET3
@@ -980,67 +1020,76 @@
   기호: 샐러드 메뉴판
   연결: 샐러드 가게 앞 입간판이 샐러드 메뉴판이다. 칼로리 숫자가 크게 적혀 있다. (샐러드 메뉴판 = 건강 메뉴 → 건강식 추세)
   신호: menus for health-conscious customers
+  질문: Many restaurants are changing their menus to suit customers who are more health-conscious. Talk about the changes you notice about restaurants in your country related to this trend.
   장면: 샐러드 메뉴판에서 양상추가 덩굴처럼 자라나 프랜차이즈 로고 스티커를 뒤덮고, 덩굴 끝이 벤치 위 휴대폰 지도 앱의 필터 버튼을 톡 누른다 → 체인지역비교 / 고르는방법
   원문: 음식점들의 건강식 메뉴로의 변화 추세 설명
   난이도: Adv
   메모: 14번 출제
 - 체인지역비교
   유형: 비교
+  답변: Q080
   위치: 11. 프랜차이즈 가게 유리문
   기호: 프랜차이즈 로고 스티커
   연결: 프랜차이즈 가게 유리문에 로고 스티커가 붙어 있고, 그 옆 동네 가게 문에는 아무것도 없다. (로고 스티커 = 체인점 → 체인과 동네 식당 비교)
   신호: chain restaurants versus local ones
+  질문: Tell me about your experiences at chain restaurants compared to local restaurants. How are they different?
   원문: 체인 음식점과 지역 음식점에 가본 본인 경험 차이
   난이도: Adv
   메모: 15번 출제
 - 외식변화
   유형: 비교
-  답변: 일부 Q084
+  답변: Q183
   위치: 12. 노포 진열장
   기호: 옛날 경양식 돈가스 접시
   연결: 오래된 식당 진열장에 옛날 경양식 돈가스 접시가 모형으로 남아 있다. (돈가스 접시 = 옛날 외식 → 외식의 변화)
   신호: how eating out has changed
+  질문: How have restaurants and the culture of eating out changed over the years in your country?
   장면: 돈가스 접시가 원반처럼 날아가 별점 리뷰 팻말의 별을 하나씩 깨뜨린다 → 언급요소
   원문: 음식점과 외식 문화의 변화 설명
   난이도: Adv
   메모: 14번 출제
 - 언급요소
   유형: 이슈
+  답변: Q081
   위치: 13. 맛집 줄 끝
   기호: 별점 리뷰 팻말
   연결: 맛집 줄 끝에 별점 리뷰 팻말이 세워져 있다. (별점 팻말 = 사람들 평가 → 식당에 대해 말하는 것)
   신호: what people say about restaurants
+  질문: When people talk about restaurants, what kinds of things do they usually mention? What do they care about?
   원문: 사람들과 음식점에 대해 언급하는 요소 설명
   난이도: Adv
   메모: 15번 출제
 - 배달건강식
   유형: 이슈
-  답변: 일부 Q084
+  답변: Q084
   위치: 14. 헬스장 입구 선반
   기호: 현미 도시락 배달통
   연결: 헬스장 입구 선반에 현미 도시락 배달통이 줄지어 놓여 있다. (도시락 배달통 = 건강한 배달 → 건강 배달 메뉴)
   신호: healthy take-out and delivery options
+  질문: Many take-out and delivery restaurants now offer healthy options. Tell me about this trend in your country.
   장면: 도시락 배달통 뚜껑이 열리며 배달 앱 아이콘들이 팝콘처럼 튀어 휴대폰 화면에 달라붙는다 → 배달트렌드
   원문: 테이크아웃/배달 음식점들의 건강식 제공 추세 설명
   난이도: Adv
   메모: 14번 출제
 - 배달트렌드
   유형: 이슈
-  답변: Q085
+  답변: Q183
   위치: 15. 버스정류장 벤치
   기호: 배달 앱 아이콘 가득한 휴대폰
   연결: 버스정류장 벤치에 배달 앱 아이콘 가득한 휴대폰이 놓여 있다. (앱 가득한 휴대폰 = 배달 앱 → 배달 트렌드)
   신호: latest trends in delivery food
+  질문: What are the latest trends people are talking about related to take-out or delivery food options? Perhaps, it has to do with ordering online or an app. Or it has to do with some kinds of new offerings. Discuss the changes that you have observed recently regarding take-out or delivery food options.
   원문: 테이크아웃/배달 음식의 트렌드 변화 설명
   난이도: Adv
   메모: 15번 출제
 - 고르는방법
   유형: 루틴
-  답변: Q168
+  답변: Q081
   위치: 19. 골목 끝 버스정류장 벤치
   기호: 필터 켠 지도 앱 화면
   연결: 버스정류장 벤치에 놓인 휴대폰에 '도보 10분·주차 가능' 필터를 켠 지도 앱이 떠 있다. (필터 = 내가 식당 고르는 기준 → 음식점 고르는 방법)
   신호: how you choose a restaurant
+  질문: When you decide where to eat, how do you usually choose a restaurant? What do you look for, and what steps do you take?
   원문: 음식점을 고르는 본인의 방법
   메모: 출처: old.xlsx 음식점 SET5
 
@@ -1058,6 +1107,7 @@
   기호: 동네 축제 현수막
   연결: 동네 사거리 가로등 사이에 동네 축제 현수막이 걸려 있다. (축제 현수막 = 동네 모임 → 지역 모임 묘사)
   신호: gatherings that happen where you live
+  질문: Tell me about some of the gatherings or celebrations that happen at where you live.
   장면: 현수막이 바람에 펄럭이며 행사 무대 마이크를 휘감아 하늘로 끌어올린다 → 있었던일
   원문: 본인이 사는 지역에서 진행되는 모임들 묘사
   난이도: Int
@@ -1068,6 +1118,7 @@
   기호: 행사 무대 마이크
   연결: 주민센터 앞 임시 무대에 행사 무대 마이크가 서 있다. (무대 마이크 = 행사 진행 → 처음부터 끝까지 있었던 일)
   신호: what happened from beginning to end
+  질문: Tell me about a gathering or a celebration that was held in the area in which you live. Describe where the gathering was held, who was there, what the purpose of the gathering was, and what happened from beginning to end.
   장면: 마이크가 끼익 굉음을 내자 하늘에서 소나기가 쏟아져 관객들의 우산이 일제히 뒤집힌다 → 기억
   원문: 본인이 참석했던 모임에서 있었던 일들 자세히 묘사
   난이도: Adv
@@ -1078,73 +1129,84 @@
   기호: 뒤집힌 우산
   연결: 무대 앞 의자 줄에 뒤집힌 우산이 걸려 있다. 갑자기 비가 온 날이다. (뒤집힌 우산 = 뜻밖의 일 → 기억에 남는 모임)
   신호: something unexpected happened
+  질문: Sometimes when people get together for celebrations or gatherings, unexpected things can happen. Tell me all about something unexpected that happened at a celebration or a gathering in the area where you live. Tell me what happened from beginning to end.
   원문: 본인이 참석했던 모임에서 기억나는 경험 묘사
   난이도: Adv
 - 파티장소
   유형: 묘사
-  답변: 일부 Q086
+  답변: Q086
   위치: 4. 상가 2층 창문
   기호: 파티룸 미러볼
   연결: 상가 2층 파티룸 창문 너머로 미러볼이 돌며 빛을 쏜다. (미러볼 = 파티하는 곳 → 파티 장소)
   신호: places people go for parties
+  질문: Where do people in your area usually go to have parties? Describe those places.
   장면: 미러볼이 돌며 쏜 빛줄기가 크리스마스 고깔모자로 변해 사람들 머리에 쏟아진다 → 휴일파티
   원문: 본인 지역 사람들이 주로 가는 파티 장소 묘사
   난이도: Int
 - 휴일파티
   유형: 경험
-  답변: 일부 Q088
+  답변: Q087
   위치: 5. 상가 계단
   기호: 크리스마스 고깔모자
   연결: 상가 계단에 크리스마스 고깔모자가 하나씩 떨어져 있다. (고깔모자 = 휴일 파티 → 최근 휴일 파티)
   신호: a recent holiday party
+  질문: Tell me about a holiday party you went to recently. What did you do there?
   장면: 고깔모자 꼭지로 풍선 펌프가 공기를 뿜어 넣자 모자가 열기구처럼 부풀어 떠오른다 → 파티준비
   원문: 최근 본인이 갔던 휴일 파티에서 했던 일 묘사
   난이도: Adv
 - 파티준비
   유형: 경험
+  답변: Q088
   위치: 6. 문구점 진열대
   기호: 풍선 펌프
   연결: 문구점 진열대 맨 앞에 풍선 펌프가 놓여 있다. 파티 준비물을 사던 곳이다. (풍선 펌프 = 준비 → 파티 준비 도운 경험)
   신호: helped prepare for a party
+  질문: Tell me about a time when you helped prepare for a party. What did you do, and how did it go?
   원문: 본인이 파티 준비를 도와 준 경험 묘사
   난이도: Adv
 - 과거현재
   유형: 비교
+  답변: Q086
   위치: 7. 사진관 쇼윈도
   기호: 흑백 돌잔치 사진
   연결: 사진관 쇼윈도에 흑백 돌잔치 사진이 걸려 있다. (돌잔치 사진 = 어릴 때 잔치 → 예전과 지금 비교)
   신호: celebrations when you were a child
+  질문: Tell me about the celebrations or gatherings you had when you were a child. How are they different from the ones people have today?
   장면: 돌잔치 사진 속 아기가 액자 밖으로 기어 나와 회의용 의사봉을 쾅쾅 두드린다 → 행사이슈
   원문: 어렸을 때 모임/기념일과 요즘 행사들 비교
   난이도: Adv
   메모: 14번 출제
 - 행사이슈
   유형: 이슈
+  답변: Q088
   위치: 8. 마을회관 문
   기호: 회의용 의사봉
   연결: 마을회관 문 안쪽에 회의용 의사봉이 탁자 위에 놓여 있다. (의사봉 = 회의 → 행사 관련 이슈)
   신호: issues people discussed about an event
+  질문: Tell me about an issue that people discussed when they were planning a particular event. What was the issue, and how was it resolved?
   원문: 특정 행사 준비 관련해서 사람들이 논의했던 이슈 설명
   난이도: Adv
   메모: 15번 출제
 - 마을도시비교
   유형: 비교
-  답변: Q089
+  답변: Q086
   위치: 9. 마을회관 지붕
   기호: 마을회관 확성기
   연결: 마을회관 지붕 위에 마을회관 확성기가 달려 있다. (확성기 = 시골 마을 → 마을과 도시 비교)
   신호: small towns and big cities
+  질문: Gatherings and celebrations in small towns are often different from those in big cities. Tell me about some of the similarities and differences between the celebrations people have in small towns and in big cities in your country.
   장면: 확성기가 고함을 지르자 늘어선 차 앞유리마다 주차 위반 딱지가 눈보라처럼 달라붙는다 → 우려
   원문: 작은 마을과 대도시 간 모임 비교
   난이도: Adv
   메모: 14번 출제
 - 우려
   유형: 이슈
-  답변: Q090
+  답변: Q087
   위치: 10. 골목 주차 차량
   기호: 주차 위반 딱지
   연결: 골목에 세운 차마다 주차 위반 딱지가 붙어 있다. (주차 딱지 = 교통·주차 문제 → 모임 관련 우려)
   신호: concerns about traffic, parking, noise
+  질문: What kinds of concerns do you hear people express when they have gatherings and celebrations in your area? Do people complain about traffic, parking, noise, garbage or other problems? What do people in your area say about such celebrations?
   원문: 모임 관련 사람들이 갖고 있는 우려 설명
   난이도: Adv
   메모: 15번 출제
@@ -1158,57 +1220,66 @@
 
 - 건강식품
   유형: 묘사
-  답변: Q091
+  답변: Q192
   위치: 1. 채소 가게 좌판
   기호: 싱싱한 브로콜리 다발
   연결: 채소 가게 좌판 맨 앞에 싱싱한 브로콜리 다발이 쌓여 있다. (브로콜리 = 건강한 음식 → 건강 식품 묘사)
   신호: what kinds of foods are healthy
+  질문: Many people try to eat healthy these days. What kinds of foods are healthy and why are they healthy for us?
   장면: 브로콜리 다발이 유기농 마트 카트로 뛰어들고, 카트가 엄마의 녹즙기를 들이받아 초록 즙이 튄다 → 구매조리 / 계기
   원문: 건강 식품 종류와 건강에 좋은 이유 설명
   난이도: Int
 - 구매조리
   유형: 루틴
-  답변: 일부 Q097
+  답변: Q191
   위치: 2. 유기농 마트 입구
   기호: 유기농 마트 카트
   연결: 유기농 마트 입구에 카트가 줄지어 있고, 첫 카트에 채소가 담겨 있다. (마트 카트 = 사고 요리하는 과정 → 장보기와 조리)
   신호: a local health food store
+  질문: How do you usually buy and cook healthy food? Tell me about the process.
   장면: 카트에서 꺼낸 채소가 엄마의 녹즙기로 빨려 들어가 굉음을 내며 갈린다 → 계기
   원문: 건강 식품 구매 및 조리 방법 설명
   난이도: Int
 - 계기
   유형: 경험
-  답변: Q092
+  답변: Q093
   위치: 3. 반찬 가게 앞
   기호: 엄마의 녹즙기
   연결: 반찬 가게 앞에서 엄마의 녹즙기가 윙윙 돌며 초록 즙을 짜고 있다. (엄마의 녹즙기 = 건강하게 먹게 된 계기 → 계기)
   신호: how you found out about eating healthy
+  질문: Tell me how you found out about eating healthy. Did your family eat healthy when you were growing up? Did your friend become healthier by eating healthy food? Describe in detail how you started to eat healthy.
   장면: 녹즙기가 초록 주스를 분수처럼 뿜어 샐러드 도시락통을 넘치도록 채운다 → 최근
   원문: 건강 식품을 먹게 된 계기 설명
   난이도: Adv
 - 최근
   유형: 경험
+  답변: Q191
   위치: 4. 공원 벤치
   기호: 샐러드 도시락통
   연결: 공원 벤치 위에 샐러드 도시락통이 반쯤 먹다 남아 있다. (샐러드 도시락 = 최근 건강식 → 최근 건강하게 먹은 일)
   신호: last time you ate healthy food
+  질문: Tell me about the last time you ate healthy food. What did you eat, where, and with whom?
   원문: 건강 식품을 최근에 먹어 본 경험 묘사
   난이도: Adv
 - 대표음식
   유형: 묘사
+  답변: Q192
   위치: 5. 백반집 창가
   기호: 펄펄 끓는 김치찌개 뚝배기
   연결: 백반집 창가 자리에서 펄펄 끓는 김치찌개 뚝배기가 김을 낸다. (김치찌개 = 전통 음식 → 대표 음식)
   신호: a traditional food in your country
+  질문: Tell me about a traditional food in your country. What is it made of, and when do people eat it?
   장면: 뚝배기가 끓어 넘쳐 편의점 삼각김밥을 용암처럼 덮친다 → 일상음식
   원문: 우리나라 대표 음식 묘사
   난이도: Int
 - 일상음식
   유형: 묘사
+  답변: Q191
   위치: 6. 편의점 진열대
   기호: 편의점 삼각김밥
   연결: 편의점 진열대 맨 앞에 삼각김밥이 줄지어 있다. 매일 사 먹는 자리다. (삼각김밥 = 매일 먹는 음식 → 일상 음식)
   신호: food you usually eat every day
+  질문: Tell me about the food you usually eat on a typical day. What do you eat for breakfast, lunch, and dinner?
   장면: 삼각김밥 포장을 뜯자 깨진 접시 조각이 와르르 쏟아진다 → 기억
   원문: 본인이 먹는 일상 음식 묘사
   난이도: Int
@@ -1219,26 +1290,29 @@
   기호: 식탁 위 깨진 접시
   연결: 식당 야외 테이블 위에 깨진 접시가 그대로 놓여 있다. (깨진 접시 = 식사 중 생긴 일 → 기억에 남는 식사)
   신호: memorable experience while eating
+  질문: Tell me about a memorable experience you had while eating something. It could have been something good or bad. What happened? Why was it so memorable or special? Tell me everything in as much detail as possible.
   원문: 음식 관련 기억에 남는 경험 묘사
   난이도: Adv
 - 구매변화
   유형: 비교
-  답변: Q094
+  답변: Q191
   위치: 8. 택배 보관함
   기호: 신선식품 택배 상자
   연결: 아파트 택배 보관함에 신선식품 택배 상자가 꽉 차 있다. (신선식품 택배 = 온라인 장보기 → 장보기 변화)
   신호: food shopping changed over 20 years
+  질문: How has food shopping changed over the last 20 years? What are some of the trends or changes you have noticed when comparing shopping today with that of the past?
   장면: 택배 상자를 열자 세균 그림이 박힌 신문 1면이 튀어나와 상자를 덮어버린다 → 오염뉴스
   원문: 20년간 사람들의 식품 구매 방식 변화
   난이도: Adv
   메모: 14번 출제
 - 오염뉴스
   유형: 이슈
-  답변: Q095
+  답변: Q093
   위치: 9. 가판대 신문
   기호: 세균 그림 신문 1면
   연결: 가판대에 세균 그림이 박힌 신문 1면이 펼쳐져 있다. (세균 신문 = 식품 사고 → 식품 오염 뉴스)
   신호: food scare stories in the news
+  질문: There have been many stories in the news of foods that have been contaminated or that contained dangerous bacteria. Tell me about the food scare stories you heard about or read about.
   원문: 식품 오염 사건 관련 뉴스 보도 설명
   난이도: Adv
   메모: 15번 출제
@@ -1260,6 +1334,7 @@
   기호: 브로콜리 한 송이
   연결: 과일 가게 진열대 가운데에 브로콜리 한 송이가 왕관처럼 올려져 있다. (브로콜리 = 건강한 음식 → 건강 음식)
   신호: what kinds of foods are healthy
+  질문: Many people try to eat healthy these days. What kinds of foods are healthy and why are they healthy for us?
   장면: 브로콜리가 조깅 운동화를 신고 러닝머신 위를 전력 질주한다 → 건강루틴
   원문: 건강한 사람들이 먹는 음식 묘사
   난이도: Int
@@ -1270,55 +1345,61 @@
   기호: 조깅 운동화
   연결: 공원 산책로 입구 벤치 밑에 조깅 운동화가 놓여 있다. (조깅 운동화 = 매일 하는 운동 → 건강 유지 루틴)
   신호: things you do to stay healthy
+  질문: Tell me about all the things you do in order to stay healthy.
   장면: 운동화가 높이 뛰어올라 옛날 바늘 체중계에 쿵 착지하자 바늘이 미친 듯 빙빙 돈다 → 과거현재
   원문: 본인이 건강을 위해 평상시 하는 일들 묘사
   난이도: Int
 - 과거현재
   유형: 비교
-  답변: 일부 Q099
+  답변: Q099
   위치: 3. 약국 앞
   기호: 옛날 바늘 체중계
   연결: 약국 앞에 옛날 바늘 체중계가 놓여 있어 지나가는 사람마다 올라가 본다. (바늘 체중계 = 옛날 건강관 → 건강 인식 변화)
   신호: views on health and exercise then and now
+  질문: How have people's views on health and the way they exercise changed compared to the past?
   원문: 건강에 대한 인식과 운동법 과거 현재 비교
   난이도: Adv
 - 식료품점
   유형: 묘사
-  답변: Q097
+  답변: Q096
   위치: 4. 건강식품점 문
   기호: 유기농 장바구니
   연결: 건강식품점 문고리에 유기농 장바구니가 걸려 있다. (유기농 장바구니 = 건강식품점 → 동네 건강식품점)
   신호: health food store in your neighborhood
+  질문: Tell me about a local health food store in your neighborhood. What does this place look like?
   장면: 장바구니가 뒤집히며 쏟아진 채소들이 칸칸이 나뉜 식판에 저절로 뛰어든다 → 식습관
   원문: 본인의 동네에 건강 식품 파는 식료품점 묘사
   난이도: Int
 - 식습관
   유형: 묘사
-  답변: 일부 Q091
+  답변: Q091
   위치: 5. 구내식당 배식대
   기호: 칸칸이 나뉜 식판
   연결: 구내식당 배식대에 칸칸이 나뉜 식판이 쌓여 있다. (나뉜 식판 = 균형 잡힌 식사 → 건강한 사람의 식습관)
   신호: eating habits of healthy people
+  질문: What kinds of eating habits do healthy people have?
   장면: 식판이 기울며 반찬이 옛날 바늘 체중계 위로 쏟아져 바늘이 휘청거린다 → 과거현재
   원문: 건강한 사람들의 식습관 묘사
   난이도: Int
 - 건강한사람
   유형: 묘사
-  답변: 일부 Q092
+  답변: Q091
   위치: 6. 마라톤 결승 아치
   기호: 마라톤 완주 메달
   연결: 공원 마라톤 결승 아치에 완주 메달이 걸려 있다. (완주 메달 = 건강한 사람 → 아는 건강한 사람)
   신호: a healthy person you know
+  질문: Tell me about a healthy person you know. What habits does that person have?
   장면: 메달이 목에서 풀려 새로 산 요가 매트 위로 떨어지자 매트가 스스로 돌돌 말려 굴러간다 → 새시도
   원문: 본인이 아는 건강한 사람 습관 묘사
   난이도: Int
 - 새시도
   유형: 경험
-  답변: Q098
+  답변: Q096
   위치: 7. 요가원 계단
   기호: 새로 산 요가 매트
   연결: 요가원 계단에 새로 산 요가 매트가 비닐째 놓여 있다. (새 요가 매트 = 새로 시작한 것 → 건강을 위한 새 시도)
   신호: tried something new for your health
+  질문: People do a lot of things to try to be healthy. They might join a healthy cooking class or join a new exercise program. Tell me about something you have done to try to improve your health. Tell me why you chose that particular activity and how it all worked out.
   장면: 요가 매트가 쫙 펼쳐지며 비타민 알약 통이 굴러 나와 알약을 폭죽처럼 뿜어 댄다 → 건강행동
   원문: 본인이 건강을 위해 새로운 것을 시도해 본 경험 묘사
   난이도: Adv
@@ -1339,6 +1420,7 @@
   기호: 칭칭 감은 압박붕대
   연결: 약국 앞 의자에 발목에 감다 만 압박붕대와 파스가 걸쳐져 있다. (붕대·파스 = 몸에 생긴 문제와 치료 → 건강 문제와 해결 방법)
   신호: a health problem and how you dealt with it
+  질문: Tell me about a health problem that you had. What happened, and what did you do to deal with it? How did it turn out?
   원문: 건강상 생길 수 있는 문제, 해결 방법
   메모: 출처: old.xlsx 건강 SET2
 - 세대인식
@@ -1348,48 +1430,53 @@
   기호: 울퉁불퉁 근육 마네킹
   연결: 헬스장 유리창 안에 울퉁불퉁 근육 마네킹이 서 있다. (근육 마네킹 = 요즘 세대 몸 관리 → 세대별 인식)
   신호: your parents' generation
+  질문: Different generations have different views on what is healthy. Some generations think people have to be skinny in order to be healthy, while others believe people must be muscular. What did your parents' generation think people have to be like in order to be healthy? How does that compare to what your generation believes?
   장면: 근육 마네킹이 뉴스 스튜디오로 성큼 걸어 들어가 앵커 마이크를 빼앗아 포효한다 → 뉴스
   원문: 건강에 대한 세대 간 인식 과거 현재 비교
   난이도: Adv
   메모: 14번 출제
 - 뉴스
   유형: 이슈
-  답변: Q101
+  답변: Q169
   위치: 10. 방송국 앞 광장
   기호: 뉴스 앵커 마이크
   연결: 방송국 앞 광장에 뉴스 앵커 마이크가 세워져 있다. (앵커 마이크 = 건강 뉴스 → 최근 건강 뉴스)
   신호: a recent news story about health
+  질문: Tell me about a recent news story related to health issues. Describe what happened in detail. What was the reaction of your community?
   원문: 건강 관련 최근 본 뉴스 내용 설명
   난이도: Adv
   메모: 15번 출제
 - 유지방법비교
   유형: 비교
-  답변: 일부 Q099
+  답변: Q099
   위치: 11. 학교 운동장 스피커
   기호: 국민체조 카세트테이프
   연결: 학교 운동장 스피커 옆에 국민체조 카세트테이프가 꽂혀 있다. (국민체조 = 옛날 건강 관리 → 건강 유지 방법 비교)
   신호: how people kept fit in the past
+  질문: How have the ways people stay healthy changed over the years?
   장면: 카세트에서 체조 음악이 흘러나오자 금연 표지판이 벽에서 뛰쳐나와 체조를 따라 하고, 음악에 맞춰 헬스장 유리문 안의 녹슨 바벨까지 들썩인다 → 사건 / 헬스클럽비교
   원문: 사람들의 건강 유지 방법 과거 현재 비교
   난이도: Adv
   메모: 14번 출제
 - 사건
   유형: 이슈
-  답변: Q100
+  답변: Q169
   위치: 12. 버스정류장 기둥
   기호: 금연 표지판
   연결: 버스정류장 기둥에 금연 표지판이 새로 붙어 있다. (금연 표지판 = 건강 관련 사건 → 최근 건강 사건)
   신호: a recent event involving health
+  질문: Describe a recent event in your area that involved health issues. Perhaps, something happened in the food or medical industries. Perhaps, something related to sports happened or something like smoking was banned. Describe what happened in detail including the reaction of your community.
   원문: 건강 관련 최근 발생한 사건 설명
   난이도: Adv
   메모: 15번 출제
 - 헬스클럽비교
   유형: 비교
-  답변: Q170
+  답변: Q096
   위치: 14. 동네 헬스장 유리문
   기호: 녹슨 바벨과 새 러닝머신
   연결: 동네 헬스장 유리문 너머로 녹슨 바벨과 번쩍이는 새 러닝머신이 나란히 서 있다. (옛 기구와 새 기구 = 헬스장의 예전과 지금 → 헬스클럽 비교)
   신호: your gym in the past and now
+  질문: Tell me about the gym you go to. How has it changed over the years? What was it like in the past, and what is it like now?
   원문: 본인이 가는 헬스클럽의 과거-현재 비교
   메모: 출처: old.xlsx 건강 SET4
 
@@ -1408,6 +1495,7 @@
   기호: 입체 산맥 지도
   연결: 등산로 입구 안내판이 입체 산맥 지도라 산과 강이 솟아 보인다. (산맥 지도 = 지형 → 우리나라 지형 묘사)
   신호: describe your country's geography
+  질문: Describe your country's geography for me. Are there mountains, lakes, or rivers? What is your country like?
   장면: 산맥 지도에서 봉우리가 솟구쳐 등산 스틱을 하늘로 튕기고, 강물이 넘쳐 소풍 돗자리를 흠뻑 적신다 → 야외활동 / 좋아한장소
   원문: 우리나라의 지형적 특징 묘사
   난이도: Int
@@ -1418,6 +1506,7 @@
   기호: 등산 스틱
   연결: 등산용품점 앞 꽂이에 등산 스틱이 빼곡히 꽂혀 있다. (등산 스틱 = 야외 활동 → 인기 야외 활동)
   신호: outdoor activities popular in your country
+  질문: Tell me about the outdoor activities that are popular in your country. Do people go hiking, bike or swim? What do people typically do outdoors?
   장면: 등산 스틱으로 땅을 콱 찍자 흙 속에서 어린 시절 조개 양동이가 솟아 나온다 → 어릴때
   원문: 우리나라 사람들의 보편적인 야외 활동 묘사
   난이도: Int
@@ -1428,6 +1517,7 @@
   기호: 어린 시절 조개 양동이
   연결: 하천 둑길 계단에 어린 시절 조개 양동이가 놓여 있다. (조개 양동이 = 어릴 적 바닷가 → 어릴 때 지형 기억)
   신호: an early memory of your country's geography
+  질문: Tell me about an early memory of your country's geography. Perhaps, you visited a special place or went to an important natural landmark. Describe what you saw when you visited that special place.
   원문: 어렸을 때 기억나는 지형 관련 추억 묘사
   난이도: Adv
 - 좋아한장소
@@ -1437,6 +1527,7 @@
   기호: 소풍 돗자리
   연결: 강변 잔디밭에 소풍 돗자리가 펼쳐져 있다. (돗자리 = 좋아하던 장소 → 어릴 때 좋아한 곳)
   신호: favorite place when you were young
+  질문: What was your favorite place in your country when you were a child? Describe it.
   장면: 돗자리가 마법 양탄자처럼 날아올라 한쪽 끝은 산 정상 기념 깃발에, 다른 끝은 10년치 탁상 달력에 걸려 팽팽해진다 → 가본장소 / 10년변화 (지형에서 왔으면 가본장소, 이웃국가에서 왔으면 10년변화)
   원문: 어렸을 때 가장 좋아했던 우리나라 장소 묘사
   난이도: Adv
@@ -1451,49 +1542,56 @@
   난이도: Adv
 - 이웃국가
   유형: 묘사
+  답변: Q102
   위치: 6. 기념품 가게 진열장
   기호: 이웃나라 전통 인형
   연결: 기념품 가게 진열장에 이웃나라 전통 인형이 서 있다. (전통 인형 = 이웃 나라 문화 → 이웃 국가 사람과 전통)
   신호: people and traditions of a neighboring country
+  질문: Tell me about a country that is near your country. What are the people like, and what are some of their traditions?
   장면: 전통 인형이 소풍 돗자리 위에 털썩 앉아 배드민턴 라켓을 미친 듯 휘두른다 → 좋아한장소 / 여가활동
   원문: 이웃 국가의 국민 성향과 전통 묘사
   난이도: Int
 - 여가활동
   유형: 묘사
-  답변: Q152
+  답변: Q103
   위치: 7. 공원 배드민턴장
   기호: 공원 배드민턴 라켓
   연결: 공원 배드민턴장 그물에 배드민턴 라켓이 걸려 있다. (라켓 = 여가 활동 → 인기 여가 활동)
   신호: popular free time activities
+  질문: What do people in your country like to do in their free time? What are some popular free time activities?
   장면: 라켓으로 친 셔틀콕이 하늘 높이 솟아 산 정상 기념 깃발 꼭대기에 꽂힌다 → 가본장소
   원문: 우리나라 사람들이 시간이 날 때 하는 활동 묘사
   난이도: Int
 - 10년변화
   유형: 비교
+  답변: Q195
   위치: 8. 관리사무소 창구
   기호: 10년치 탁상 달력
   연결: 관리사무소 창구에 10년치 탁상 달력이 쌓여 있다. (10년치 달력 = 세월 → 10년간 변화)
   신호: changed over the past ten years
+  질문: Tell me about one change that your country has gone through over the past ten years. What was it like before, and what is it like now?
   원문: 우리나라가 지난 10년간 겪은 변화 중 하나 설명
   난이도: Adv
 - 국가관계
   유형: 이슈
-  답변: Q106
+  답변: Q195
   위치: 9. 구청 앞 국기 게양대
   기호: 악수하는 두 나라 국기
   연결: 구청 앞 국기 게양대에 두 나라 국기가 나란히 걸려 악수하듯 펄럭인다. (두 국기 = 나라 사이 → 국가 관계)
   신호: relationship with other countries
+  질문: Tell me in detail about changes you have observed concerning the relationship between your country and other countries. The change might be related to economics, sports, arts, culture or politics. Describe the changes in detail.
   장면: 두 국기가 손을 맞잡고 흔들다가 낡은 조약 두루마리를 함께 쫙 펼친다 → 역사사건
   원문: 우리나라와 다른 국가와의 관계와 관계 변화 설명
   난이도: Adv
   메모: 14번 출제
 - 역사사건
   유형: 이슈
-  답변: Q107
+  답변: Q102
   위치: 10. 박물관 입구
   기호: 낡은 조약 두루마리
   연결: 박물관 입구 진열장에 낡은 조약 두루마리가 펼쳐져 있다. (조약 두루마리 = 역사적 사건 → 역사 사건)
   신호: a specific historic event
+  질문: I'd like for you to think about a specific historic event that has affected the relationship between your country and one of its neighboring nations. It could be a treaty signed between two countries, a cultural event or the visit of another country's minister or president. Tell me in detail about everything that happened.
   원문: 우리나라와 이웃 국가와의 역사적 사건과 파장 설명
   난이도: Adv
   메모: 15번 출제
@@ -1512,11 +1610,12 @@
 
 - 사람들용도
   유형: 묘사
-  답변: 일부 Q108
+  답변: Q109
   위치: 1. 상가 지하 입구
   기호: 붐비는 PC방
   연결: 상가 지하 입구에서 붐비는 PC방 불빛과 키보드 소리가 새어 나온다. (PC방 = 사람들이 인터넷으로 하는 일 → 사람들의 용도)
   신호: what people usually do online
+  질문: What do people in your country usually do on the internet?
   장면: PC방 키보드 소리가 폭풍처럼 몰아쳐 스티커 붙은 내 노트북 화면을 억지로 열어젖히고, 그 바람에 전파상 진열대의 전화 모뎀이 삐-지직 울리기 시작한다 → 내용도 / 초창기
   원문: 사람들이 주로 인터넷으로 하는 일들 묘사
   난이도: Int
@@ -1527,6 +1626,7 @@
   기호: 스티커 붙은 내 노트북
   연결: 카페 창가 테이블에 스티커 붙은 내 노트북이 열려 있다. (내 노트북 = 내 인터넷 습관 → 나의 용도)
   신호: your usual habits online
+  질문: What are your usual habits when you are online? Do you usually share videos, do your shopping, read the news, etc? What do you usually do online?
   장면1: 노트북을 열자 전화 모뎀이 삐-지직 비명을 지르며 튀어나오고, 화면에서 황금 북마크 별이 둥실 떠오른다 → 초창기 / 웹사이트
   장면2: 노트북을 열자 전화 모뎀이 접속음을 지르며 자판 위로 기어 나온다 → 초창기
   원문: 본인이 주로 인터넷으로 하는 일들 묘사
@@ -1538,6 +1638,7 @@
   기호: 삐삐거리는 전화 모뎀
   연결: 전파상 진열대에 삐삐거리는 전화 모뎀이 놓여 있다. (전화 모뎀 = 처음 쓴 인터넷 → 첫 인터넷 경험)
   신호: first experience surfing the internet
+  질문: When did you first become interested in surfing the internet? Tell me about your first experience or experiences of surfing the internet in great detail. What were your first impressions of it? What do you remember about it?
   장면: 모뎀 전선이 뱀처럼 뻗어 나가 포스트잇 붙은 보고서를 칭칭 감아 끌어오고, 악기점의 피아노 치는 고양이 인형과 사진관의 좋아요 하트 액자까지 줄줄이 낚아 올린다 → 리서치 / 기억동영상 / 기억게시물
   원문: 본인의 초창기 인터넷 서핑 경험 묘사
   난이도: Adv
@@ -1548,12 +1649,14 @@
   기호: 황금 북마크 별
   연결: 서점 간판 끝에 황금 북마크 별이 달려 있다. (북마크 별 = 즐겨찾기 → 좋아하는 웹사이트)
   신호: your favorite website
+  질문: Tell me about your favorite website or type of website you visit. Why do you like it? Give me as many details as you can.
   장면1: 황금 북마크 별이 반으로 쪼개지며 안에서 친구가 처음 보내 준 링크 쪽지가 돌돌 말려 나온다 → 사이트계기
   장면2: 황금 북마크 별이 떨어져 전화 모뎀에 박히자 모뎀이 다시 삐-지직 접속음을 울린다 → 초창기
   원문: 본인이 가장 좋아하는 웹사이트를 묘사하고 좋아하는 이유 설명
   난이도: Int
 - 리서치
   유형: 경험
+  답변: Q196
   위치: 5. 도서관 열람실
   기호: 포스트잇 붙은 보고서
   연결: 도서관 열람실 책상에 포스트잇 붙은 보고서가 쌓여 있다. (보고서 = 조사 과제 → 인터넷 리서치 경험)
@@ -1562,11 +1665,12 @@
   난이도: Adv
 - 동영상
   유형: 묘사
-  답변: 일부 Q109
+  답변: Q109
   위치: 6. 영화관 옆 전광판
   기호: 빨간 재생 버튼
   연결: 영화관 옆 전광판 한가운데에 빨간 재생 버튼이 떠 있다. (재생 버튼 = 동영상 → 보는 동영상)
   신호: videos you watch online
+  질문: What kinds of videos do you usually watch online?
   장면: 재생 버튼을 누르자 충전 케이블 꽂힌 휴대폰이 튀어나오고, 피아노 치는 고양이 인형이 화면 밖으로 뛰쳐나온다 → 일상 / 기억동영상
   원문: 본인이 인터넷에서 주로 보는 동영상 묘사
   난이도: Int
@@ -1577,42 +1681,49 @@
   기호: 충전 케이블 꽂힌 휴대폰
   연결: 버스정류장 충전기에 충전 케이블 꽂힌 휴대폰이 매달려 있다. (충전 중인 휴대폰 = 매일 쓰는 인터넷 → 일상 인터넷 사용)
   신호: what you do online every day
+  질문: What are your usual habits when you are online? Do you usually share videos, do your shopping, read the news, etc? What do you usually do online?
   장면: 충전 케이블이 휴대폰에서 쑥 빠져 피아노 치는 고양이 인형의 꼬리에 칭칭 감긴다 → 기억동영상
   원문: 본인이 일상적으로 인터넷상에서 하는 일들 묘사
   난이도: Int
 - 기억동영상
   유형: 경험
+  답변: Q197
   위치: 8. 악기점 쇼윈도
   기호: 피아노 치는 고양이 인형
   연결: 악기점 쇼윈도에 피아노 치는 고양이 인형이 건반을 두드린다. (피아노 고양이 = 화제 영상 → 기억에 남는 동영상)
   신호: a memorable video online
+  질문: Tell me about a memorable video you watched online. What was it about, and why was it so memorable?
   장면: 고양이 인형이 피아노를 치며 어제 날짜의 일력을 한 장씩 뜯어 날린다 → 어제
   원문: 인터넷상에서 기억에 남는 동영상 묘사
   난이도: Adv
 - 어제
   유형: 경험
+  답변: Q108
   위치: 9. 문구점 일력
   기호: 어제 날짜의 일력 한 장
   연결: 문구점 계산대 옆 일력에 어제 날짜 한 장이 찢기지 않고 남아 있다. (어제 일력 = 어제 한 일 → 어제 인터넷으로 한 일)
   신호: what you did online yesterday
+  질문: Tell me about what you did on the internet yesterday. Tell me everything you did from start to finish.
   원문: 본인이 어제 인터넷으로 했던 일들 묘사
   난이도: Adv
 - 기억게시물
   유형: 경험
-  답변: Q171
+  답변: Q197
   위치: 12. 사진관 쇼윈도
   기호: 좋아요 하트 액자
   연결: 사진관 쇼윈도에 '좋아요 10만'이 찍힌 게시물 캡처가 하트 액자에 걸려 있다. (액자에 건 게시물 = 기억에 남는 게시물)
   신호: a memorable post you saw online
+  질문: Tell me about a memorable post that you saw on the internet. What was it about, and why was it so memorable to you?
   원문: 인터넷에서 본 기억에 남는 게시물
   메모: 출처: old.xlsx 인터넷 SET1
 - 사이트계기
   유형: 경험
-  답변: Q172
+  답변: Q110
   위치: 13. 문구점 앞 우체통
   기호: 친구가 처음 보낸 링크 쪽지
   연결: 문구점 앞 우체통 투입구에 '이거 봐 봐'라고 적힌 링크 쪽지가 반쯤 꽂혀 있다. (친구가 처음 보내 준 링크 = 그 사이트를 처음 쓰게 된 계기)
   신호: how you first started using that website
+  질문: How did you first start using your favorite website? When was it, and how did you find out about it?
   장면: 링크 쪽지를 잡아당기자 우체통 입구에서 '건너뛰기 불가' 광고 창이 셔터처럼 쾅 내려온다 → 사이트문제
   원문: 그 인터넷 사이트를 처음 이용하게 된 계기
   메모: 출처: old.xlsx 인터넷 SET3
@@ -1623,26 +1734,29 @@
   기호: 건너뛰기 불가 광고 창
   연결: 수리점 진열창 화면마다 '건너뛰기 불가' 광고가 떠서 영상이 넘어가지 않는다. (끝나지 않는 광고 = 사이트를 쓰며 겪은 불편)
   신호: a problem you had while using that website
+  질문: Have you ever had any problems or difficulties while using your favorite website? What happened, and how did you deal with it?
   원문: 그 사이트를 이용하며 겪은 불편/문제점
   메모: 출처: old.xlsx 인터넷 SET3
 - 우려
   유형: 이슈
-  답변: Q111
+  답변: Q173
   위치: 10. 은행 ATM 위 카메라
   기호: 자물쇠 채운 웹캠
   연결: 은행 ATM 위 카메라에 자물쇠가 채워져 있다. (자물쇠 웹캠 = 보안 걱정 → 개인정보 우려)
   신호: concerns about security and privacy
+  질문: What kinds of concerns do people have about internet use regarding security, privacy or safety? How have these concerns changed over time? Please discuss this in more detail.
   장면: 할머니가 큰 글씨 폰을 쥔 채 손주와 자물쇠 채운 웹캠을 서로 잡아당기며 줄다리기한다 → 연령차이
   원문: 인터넷 관련 사람들의 우려 설명
   난이도: Adv
   메모: 14번 출제
 - 연령차이
   유형: 비교
-  답변: Q112
+  답변: Q110
   위치: 11. 경로당 문 앞
   기호: 할머니의 큰 글씨 폰
   연결: 경로당 문 앞 의자에 할머니의 큰 글씨 폰이 놓여 있다. (큰 글씨 폰 = 노년층 → 연령별 차이)
   신호: different age groups
+  질문: How does internet usage vary among people of different age groups from old to young? Why do they use the internet? What do they do online? Please discuss this in more detail.
   원문: 연령별 인터넷 이용상의 차이점 설명
   난이도: Adv
   메모: 15번 출제
@@ -1663,16 +1777,18 @@
   기호: 반짝이는 카메라 렌즈
   연결: 휴대폰 가게 쇼윈도 진열대에 반짝이는 카메라 렌즈만 크게 확대된 광고가 붙어 있다. (카메라 렌즈 = 좋아하는 기능 → 휴대폰 기능)
   신호: like most about your phone
+  질문: What do you like most about your phone? Do you like the camera? Do you like a certain application? Do you like a game that is on your phone? Tell me why you like that feature.
   장면: 반짝이는 카메라 렌즈가 번쩍이자 앱 아이콘 가득한 홈 화면이 렌즈 속에서 쏟아져 나오고, 낡은 폴더폰이 튀어나와 입을 딱딱 벌린다 → 용도 / 첫전화기비교
   원문: 본인 전화기의 가장 좋아하는 기능 묘사
   난이도: Int
 - 용도
   유형: 루틴
-  답변: Q123
+  답변: Q119
   위치: 2. 가게 안 시연대
   기호: 앱 아이콘 가득한 홈 화면
   연결: 가게 안 시연대 휴대폰에 앱 아이콘 가득한 홈 화면이 켜져 있다. (앱 가득한 홈 화면 = 매일 쓰는 용도 → 휴대폰 용도)
   신호: technology you use every day
+  질문: Besides making calls, what do you usually do with your phone?
   장면: 홈 화면의 앱 아이콘들이 우르르 기어 나와 낡은 폴더폰을 머리 위로 들고 행진한다 → 첫전화기비교
   원문: 전화 통화 외에 전화기로 주로 하는 일 묘사
   난이도: Int
@@ -1683,6 +1799,7 @@
   기호: 낡은 폴더폰
   연결: 중고폰 진열장 맨 아래 칸에 낡은 폴더폰이 놓여 있다. (폴더폰 = 첫 휴대폰 → 첫 전화기와 비교)
   신호: the first phone you used
+  질문: Tell me about the first phone you used. How was it? How was it different from the phone you are using now?
   장면: 낡은 폴더폰을 펼치자 화면 빛이 너무 세서 공원 분수대의 고개 숙인 청소년 동상이 눈을 찡그리며 더 깊이 고개를 숙인다 → 과다사용
   장면2: 낡은 폴더폰을 펼치자 안에서 부풀어 오른 배터리가 풍선처럼 터질 듯 부풀어 오른다 → 문제
   원문: 본인이 썼던 첫 전화기와 지금 전화기 비교
@@ -1694,6 +1811,7 @@
   기호: 부풀어 오른 배터리
   연결: 수리 접수대 위에 부풀어 오른 배터리가 놓여 있다. (부푼 배터리 = 고장 → 휴대폰 문제 경험)
   신호: battery problems or other services
+  질문: Some features and services on phones are easy to use. But you may have to get help from friends, family or the service providers for certain features, battery problems or other phone services. Tell me about a time when you had a problem using your phone. What was the problem and how did you deal with the situation?
   원문: 본인의 전화기 사용 중 겪었던 문제 설명
   난이도: Adv
 - 통화주제
@@ -1713,44 +1831,50 @@
   기호: 꼬인 이어폰 줄
   연결: 낡은 공중전화 부스 수화기 줄에 꼬인 이어폰 줄이 감겨 있다. (꼬인 이어폰 줄 = 늘 하는 통화 → 통화 습관)
   신호: routine of talking on the phone
+  질문: I'd like to know about your routine of talking on the phone. Who do you talk with, when do you usually talk on the phone and how long do you talk for? Do you do other things at the same time when you are on the phone?
   장면: 꼬인 이어폰 줄이 오래된 음성 메시지 테이프를 칭칭 감아 가격표 붙은 새 폰 상자 속으로 끌고 들어간다 → 기억 / 기종선택
   원문: 본인의 전화 통화 습관 묘사 (상대, 시점, 통화 길이, 함께 하는 일)
   난이도: Int
 - 기억
   유형: 경험
+  답변: Q115
   위치: 7. 우체국 창구
   기호: 오래된 음성 메시지 테이프
   연결: 우체국 창구에 오래된 음성 메시지 테이프가 맡겨져 있다. (음성 메시지 = 잊지 못할 통화 → 기억에 남는 통화)
   신호: a memorable phone call
+  질문: Tell me about a memorable phone call you had. Who was it with, and why was it memorable?
   원문: 본인 기억에 남는 전화 통화 설명
   난이도: Adv
 - 기종선택
   유형: 경험
-  답변: Q120
+  답변: Q113
   위치: 8. 가전 매장 계산대
   기호: 가격표 붙은 새 폰 상자
   연결: 가전 매장 계산대 위에 가격표 붙은 새 폰 상자가 놓여 있다. (새 폰 상자 = 고르는 과정 → 기종 선택)
   신호: how did you choose your phone
+  질문: How did you choose the phone that you currently use? How did you hear about it? Did you do research? Tell me everything you can remember about your experience of choosing your phone from beginning to end.
   원문: 본인의 지금 전화기 기종 선택 이유 설명
   난이도: Adv
 - 이용변화
   유형: 비교
-  답변: Q116
+  답변: Q114
   위치: 9. 공원 타임캡슐 표지석
   기호: 타임캡슐 속 구형 스마트폰
   연결: 공원 타임캡슐 표지석 위에 구형 스마트폰이 올려져 있다. (구형 스마트폰 = 5년 전 → 이용 변화)
   신호: cell phones five years ago
+  질문: Describe how people used cell phones five years ago. What could they do with their phone functions and applications? What are some of the biggest changes as to how people use their phones? Describe the phone you used to use in the past in detail.
   장면: 타임캡슐이 열리자 구형 스마트폰이 튀어나와 고개 숙인 청소년 동상의 목을 더 꺾어 누른다 → 과다사용
   원문: 사람들의 휴대전화 이용 방식 5년 전과 지금 비교
   난이도: Adv
   메모: 14번 출제
 - 과다사용
   유형: 이슈
-  답변: Q117
+  답변: Q119
   위치: 10. 공원 분수대
   기호: 고개 숙인 청소년 동상
   연결: 공원 분수대 가운데에 고개 숙인 청소년 동상이 서 있다. (고개 숙인 동상 = 휴대폰 중독 → 과다 사용 문제)
   신호: face-to-face communication skills
+  질문: In some societies, there is a concern that young people are not developing face-to-face communication skills because they spend too much time on their phones. What do people in your country think about the way in which young people use their phones?
   원문: 젊은이들의 휴대전화 과다 사용 부작용 설명
   난이도: Adv
   메모: 15번 출제
@@ -1768,6 +1892,7 @@
   기호: 거리 가득 메운 전광판
   연결: 번화가 사거리 건물마다 전광판이 거리를 가득 메운다. (전광판 = 사람들이 쓰는 기술 → 흔한 기술)
   신호: technology people typically use
+  질문: What kind of technology do people typically use in your country? Do people use computers, cell phones, or hand-held devices? What are some common forms of technology that people have?
   장면: 거리의 전광판이 번쩍이며 손때 묻은 내 노트북을 뱉어 내고, 노트북이 열리자 브라운관 모니터가 튀어나와 쿵 떨어진다 → 내기술 / 과거현재
   원문: 우리나라 사람들이 보편적으로 사용하는 기술 묘사
   난이도: Int
@@ -1778,26 +1903,29 @@
   기호: 손때 묻은 내 노트북
   연결: 카페 콘센트 자리에 손때 묻은 내 노트북이 충전 중이다. (내 노트북 = 매일 쓰는 기술 → 내가 쓰는 기술)
   신호: technology you use every day
+  질문: Tell me about a piece of technology that you use every day? What kind of things do you use it for?
   장면: 손때 묻은 노트북이 입처럼 접히며 브라운관 모니터를 덥석 삼키려다 무거워서 휘청인다 → 과거현재
   원문: 본인이 매일 가장 자주 사용하는 기술 묘사
   난이도: Int
 - 과거현재
   유형: 비교
-  답변: Q124
+  답변: Q174
   위치: 3. 전파상 쇼윈도
   기호: 브라운관 컴퓨터 모니터
   연결: 전파상 쇼윈도에 브라운관 컴퓨터 모니터가 놓여 있다. (브라운관 모니터 = 옛날 기술 → 기술의 첫 기억)
   신호: an early memory about technology
+  질문: Technology has definitely changed over time. Tell me about an early memory that you have about a piece of technology. It could be a computer or a mobile phone from many years ago. Describe for me what this thing was like back then. How has that technology changed over time?
   장면: 브라운관 모니터의 전원 코드가 연기 나는 멀티탭에 꽂히자 불꽃이 사방으로 튄다 → 문제
   원문: 특정 기술의 과거 현재 비교
   난이도: Adv
 - 문제
   유형: 경험
-  답변: Q125
+  답변: Q123
   위치: 4. 전파상 수리대
   기호: 연기 나는 멀티탭
   연결: 전파상 수리대 위 멀티탭에서 연기가 피어오른다. (연기 나는 멀티탭 = 고장 → 기술 의존 문제)
   신호: our dependence on technology
+  질문: Problems often come up because of our dependence on technology. Think about a time when you experienced a problem because some piece of technology was not working properly. Maybe your computer crashed or maybe your cell phone had no service. Tell me about a time when you had some kind of problem getting your technology to work.
   원문: 어떤 기술에 문제가 있어서 본인이 겪은 불편 묘사
   난이도: Adv
 - 최신기술
@@ -1807,17 +1935,19 @@
   기호: 반은 카세트, 반은 AI 스피커
   연결: 가전 매장 쇼윈도에 반쪽은 낡은 카세트 녹음기, 반쪽은 AI 스피커인 기계가 놓여 있다. (반반 = 요즘 인기 기술이 예전과 어떻게 달라졌나 → 최신 기술)
   신호: popular technology in your country and how it has developed
+  질문: I'd like to know about popular technology in your country. How has it developed over the years? How was it different from the technology we have now, and how does it affect people's lives?
   장면: AI 스피커 쪽이 '삐빅' 하며 오늘의 뉴스를 크게 읽자 그 소리에 날린 호외 신문이 얼굴에 철썩 붙는다 → 관련기사
   원문: 요즘 인기 있는 (최신) 기술, 몇 년간 어떻게 발전했고 예전과 어떻게 다른지, 사람들 삶에 준 영향
   난이도: Adv
   메모: 14번 출제. 출처: 사용자 제보 + 오픽만수르 기술 14·15번 글(2024-03-12)
 - 관련기사
   유형: 이슈
-  답변: Q175
+  답변: Q122
   위치: 6. 지하철역 신문 가판대
   기호: AI 호외 신문
   연결: 지하철역 가판대에 'AI가 일자리 바꾼다' 호외 신문이 수북이 쌓여 있다. (호외 = 최근 본 기술 뉴스 → 기술 관련 기사)
   신호: recent news related to technology
+  질문: Tell me about recent news you read or watched related to technology. What was the news about? Do people talk about it often? How do people deal with it?
   원문: 최근 읽거나 본 기술 관련 뉴스(기사), 사람들이 자주 이야기하는지, 어떻게 대응하는지
   난이도: Adv
   메모: 15번 출제. 출처: 사용자 제보 + 오픽만수르 기술 14·15번 글(2024-03-12)
@@ -1938,6 +2068,7 @@
   기호: 내가 아끼는 청재킷
   연결: 세탁소 앞 옷걸이에 내가 아끼는 청재킷이 걸려 있다. (내 청재킷 = 오늘 입은 옷 → 내 스타일)
   신호: what are you wearing today
+  질문: What kinds of clothes do you like to wear personally? What are you wearing today? What kind of fashion style do you like? Give me all the details about your fashion style.
   장면: 청재킷 주머니에서 통 넓은 나팔바지가 마술 손수건처럼 끝없이 뽑혀 나온다 → 과거현재
   원문: 본인이 좋아하는 옷과 패션 스타일 묘사
   난이도: Int
@@ -1953,7 +2084,7 @@
   난이도: Adv
 - 쇼핑경험
   유형: 경험
-  답변: Q138
+  답변: Q201
   위치: 4. 신발 가게 입구
   기호: 영수증 붙은 새 운동화
   연결: 신발 가게 입구에 영수증 붙은 새 운동화가 놓여 있다. (새 운동화 = 최근 산 옷 → 마지막 옷 쇼핑)
@@ -1962,21 +2093,23 @@
   난이도: Adv
 - 쇼핑습관
   유형: 루틴
-  답변: 일부 Q053
+  답변: Q135
   위치: 5. 단골 옷가게 문고리
   기호: 단골 가게 쇼핑백
   연결: 단골 옷가게 문고리에 쇼핑백이 걸려 있다. (단골 쇼핑백 = 자주 가는 곳 → 쇼핑 습관)
   신호: what is special about that place
+  질문: Where and how do you usually shop? Tell me about your shopping habits.
   장면: 단골 가게 쇼핑백이 빵 터지며 영수증 붙은 새 운동화가 천장까지 튀어 오른다 → 쇼핑경험
   원문: 본인의 쇼핑 습관/장소 묘사
   난이도: Int
 - 쇼핑루틴
   유형: 루틴
-  답변: Q136
+  답변: Q135
   위치: 6. 옷가게 안쪽 탈의실
   기호: 탈의실 커튼
   연결: 옷가게 안쪽 탈의실 커튼이 반쯤 걷혀 있다. (탈의실 커튼 = 입어 보기 → 새 옷 사는 순서)
   신호: when you buy new clothes
+  질문: What do you do when you go to buy new clothes? Tell me everything about what you do when you buy new clothes. Where do you go? Who do you go with?
   장면: 탈의실 커튼을 젖히자 거울 속 내가 통 넓은 나팔바지를 입고 손을 흔든다 → 과거현재
   원문: 본인이 평소 옷을 사러 갈 때 하는 일들 묘사
   난이도: Int
@@ -2003,6 +2136,7 @@
   기호: 대기 번호표 한 장
   연결: 은행 입구 번호표 기계에서 대기 번호표 한 장이 삐져나와 있다. (번호표 = 은행에서 하는 일 → 은행 업무 루틴)
   신호: when you go to the bank
+  질문: Tell me about the kinds of things you usually do when you go to the bank.
   장면: 번호표 번호가 호명되자 돼지 저금통이 창구로 뛰어올라 동전을 와르르 토해 낸다 → 과거현재
   원문: 본인이 은행에 가서 하는 업무 묘사
   난이도: Int
@@ -2018,11 +2152,12 @@
   난이도: Adv
 - 문제
   유형: 경험
-  답변: Q142
+  답변: Q140
   위치: 4. 건물 밖 ATM
   기호: 카드 삼킨 ATM
   연결: 건물 밖 ATM 화면에 '카드를 회수했습니다'가 떠 있다. (카드 삼킨 ATM = 은행 문제 → 은행 문제 경험)
   신호: a problem involving your bank
+  질문: Sometimes, problems arise when dealing with the bank. Tell me in detail about a problem you had that involved your bank. Maybe the bank was closed when you needed it to be open. Maybe the bank made some kind of mistake. Tell me the story of a time when you had to solve a problem involving your bank.
   원문: 은행 업무 관련 본인이 겪은 문제와 해결 방법 설명
   난이도: Adv
 
@@ -2048,6 +2183,7 @@
   기호: 황금 객실 카드키
   연결: 호텔 로비 프런트에 황금 객실 카드키가 놓여 있다. (카드키 = 체크인 → 호텔에서 하는 일)
   신호: what you typically do at a hotel
+  질문: Tell me what you typically do when you go to a hotel. What do you do first, second, et cetera? When do you usually stay at hotels?
   장면: 황금 카드키를 꽂자 객실 문이 벌컥 열리며 바닷가 리조트 엽서가 폭풍처럼 쏟아진다 → 기억
   원문: 호텔에 도착해서 하는 일들과 언제 투숙하는지 설명
   난이도: Int
@@ -2063,11 +2199,12 @@
   난이도: Adv
 - 최근
   유형: 경험
-  답변: Q146
+  답변: Q144
   위치: 4. 호텔 앞 택시 승강장
   기호: 구겨진 체크아웃 영수증
   연결: 호텔 앞 택시 승강장 벤치에 구겨진 체크아웃 영수증이 떨어져 있다. (체크아웃 영수증 = 최근 숙박 → 마지막 호텔 투숙)
   신호: last time you stayed in a hotel
+  질문: When was the last time you stayed in a hotel? Tell me the whole story of where you were, why you were there and what you did there. Take me through the whole hotel stay from start to finish.
   원문: 최근에 호텔에 묵었던 경험 묘사
   난이도: Adv
 
@@ -2093,6 +2230,7 @@
   기호: 동그라미 친 탁상 달력
   연결: 약국 계산대 옆에 동그라미 친 탁상 달력이 놓여 있다. (동그라미 달력 = 날짜 잡기 → 예약 방법)
   신호: what you do when you make appointments
+  질문: What kinds of things do you do when you make appointments? Tell me what you exactly do when you make these appointments.
   장면: 달력의 동그라미 칸마다 곰돌이 반창고가 튀어나와 달력을 칭칭 감아버린다 → 어릴때
   원문: 본인이 평소에 예약을 하는 방법 구체적으로 묘사
   난이도: Int
@@ -2108,11 +2246,12 @@
   난이도: Adv
 - 기억
   유형: 경험
-  답변: Q150
+  답변: Q148
   위치: 4. 미용실 대기 의자
   기호: 튀어오르는 깜짝 상자
   연결: 미용실 대기 의자 밑에서 깜짝 상자가 튀어 올라 있다. (깜짝 상자 = 뜻밖의 일 → 기억에 남는 예약)
   신호: funny or surprising things happen
+  질문: Sometimes, funny or surprising things happen during an appointment. Tell me about an appointment that you remember for some reason. Tell me everything that happened and why this appointment was so memorable.
   원문: 예약 관련 기억에 남는 본인 경험 설명
   난이도: Adv
 
@@ -2160,16 +2299,18 @@
   기호: 보드게임 주사위
   연결: 보드게임 카페 입구 계단에 주사위가 굴러 있다. (주사위 = 여가 활동 → 인기 여가 활동)
   신호: popular free time activities
+  질문: What do people in your country like to do in their free time? What are some popular free time activities?
   장면: 주사위를 던지자 모래시계가 굴러 나와 거꾸로 뒤집히며 모래를 쏟는다 → 과거현재
   원문: 우리나라 사람들이 자유시간에 하는 일들 묘사
   난이도: Int
 - 기술발전관계
   유형: 이슈
-  답변: Q176
+  답변: Q152
   위치: 5. 공원 앞 대형 전광판
   기호: 집콕 OTT 전광판
   연결: 공원 앞 대형 전광판에 '주말엔 OTT·배달로 집콕' 광고가 번쩍인다. (전광판 = 기술이 바꾼 자유시간 이슈)
   신호: how technology has changed the way people spend free time
+  질문: Technology has changed the way people spend their free time. How has technology affected the way people in your country spend their free time? Is it a good change or a bad one?
   원문: 기술 발전이 사람들의 자유시간 보내는 방식에 준 영향
   난이도: Adv
   메모: 15번 출제. 출처: 사용자 제보 (웹 미확인)
@@ -2187,6 +2328,7 @@
   기호: 귀성길 고속도로 표지판
   연결: 동네 큰길 이정표가 귀성길 고속도로 표지판으로 바뀌어 있다. (고속도로 표지판 = 고향 가는 길 → 휴일 보내는 곳)
   신호: where people celebrate holidays
+  질문: Tell me about some popular holidays in your country. Where do people typically celebrate their holidays? What kinds of things do they use to celebrate?
   장면: 고속도로 표지판이 쿵 쓰러지며 송편 반죽을 납작하게 누르고, 반죽 속에서 세뱃돈 봉투가 튀어나온다 → 하는일 / 어릴때
   원문: 우리나라 사람들이 휴일을 보내는 장소/활동 묘사
   난이도: Int
@@ -2197,6 +2339,7 @@
   기호: 말랑한 송편 반죽
   연결: 떡집 진열대에 말랑한 송편 반죽이 쌓여 있다. (송편 반죽 = 명절에 하는 일 → 휴일에 하는 일)
   신호: choose one of the holidays
+  질문: Choose one of the holidays you just told me about. Tell me all of the things people typically do to celebrate this holiday. What activities are involved?
   장면: 송편 반죽을 빚을 때마다 속에서 세뱃돈 봉투가 줄줄이 딸려 나온다 → 어릴때
   원문: 위에 언급한 휴일에 사람들이 하는 일들 상세히 묘사
   난이도: Int
@@ -2212,11 +2355,12 @@
   난이도: Adv
 - 최근
   유형: 경험
-  답변: 일부 Q034
+  답변: Q156
   위치: 4. 전자제품 가게 소파
   기호: 소파 위 TV 리모컨
   연결: 전자제품 가게 전시 소파 위에 TV 리모컨이 놓여 있다. (리모컨 = 집에서 보낸 휴일 → 최근 휴일)
   신호: last vacation spent at home
+  질문: Tell me about the most recent holiday you had. What did you do from beginning to end?
   원문: 가장 최근 휴일에 했던 일들 자세히 묘사
   난이도: Adv
 - 종류
@@ -2226,17 +2370,19 @@
   기호: 빨간 날 가득한 달력
   연결: 은행 벽 달력에 빨간 날이 가득 표시되어 있다. (빨간 날 달력 = 공휴일 → 휴일 종류)
   신호: kinds of holidays in your country
+  질문: Tell me about some popular holidays in your country. Where do people typically celebrate their holidays? What kinds of things do they use to celebrate?
   장면: 빨간 날 달력이 찢어지며 쓰레기봉투 속으로 빨려 들어가 봉투가 터질 듯 부푼다 → 걱정
   원문: 우리나라 휴일 종류와 휴일에 사람들이 하는 일들 묘사
   난이도: Adv
   메모: 14번 출제
 - 걱정
   유형: 이슈
-  답변: Q158
+  답변: Q156
   위치: 6. 골목 쓰레기 배출장
   기호: 터질 듯한 쓰레기봉투
   연결: 골목 쓰레기 배출장에 터질 듯한 쓰레기봉투가 쌓여 있다. (터질 듯한 봉투 = 명절 뒤 문제 → 휴일 걱정)
   신호: issues or concerns regarding holidays
+  질문: What are some issues or concerns people have regarding holidays? What do people do to address those issues or concerns.
   원문: 휴일 관련 사람들의 우려/걱정 설명
   난이도: Adv
   메모: 15번 출제
@@ -2256,6 +2402,7 @@
   기호: 단짝 친구 얼굴 액자
   연결: 친구 집 가는 골목 입구 담벼락에 단짝 친구 얼굴 액자가 걸려 있다. (친구 액자 = 자주 보는 친구 → 친구 묘사)
   신호: a friend you see often
+  질문: Can you describe a friend or a family member you see often? Who is he or she? What is he or she like?
   장면: 액자 속 단짝이 튀어나와 볼링공을 굴리자 폴라로이드 사진이 찰칵찰칵 튀어나온다 → 하는일 / 최근
   원문: 자주 보는 가족/친구 묘사
   난이도: Int
@@ -2266,12 +2413,13 @@
   기호: 묵직한 볼링공
   연결: 볼링장 간판 위에 묵직한 볼링공이 올려져 있다. (볼링공 = 함께 하는 일 → 친구와 하는 활동)
   신호: what you like to do together
+  질문: When you get together with friends or family, what kinds of things do you like to do together and why?
   장면: 볼링공이 핀 대신 폴라로이드 사진 더미를 와르르 쓰러뜨린다 → 최근
   원문: 가족/친구를 만나면 주로 하는 일들 묘사
   난이도: Int
 - 최근
   유형: 경험
-  답변: 일부 Q162
+  답변: Q200
   위치: 3. 사진 인화기 앞
   기호: 방금 뽑은 폴라로이드 사진
   연결: 즉석 사진 인화기 앞에 방금 뽑은 폴라로이드 사진이 떨어져 있다. (폴라로이드 = 최근 만남 → 최근에 만난 일)
@@ -2299,11 +2447,12 @@
   난이도: Int
 - 방문하는일
   유형: 루틴
-  답변: 일부 Q162
+  답변: Q160
   위치: 6. 친구 집 현관 매트
   기호: 손님용 털 슬리퍼
   연결: 친구 집 현관 매트 위에 손님용 털 슬리퍼가 놓여 있다. (털 슬리퍼 = 방문해서 하는 일 → 방문 때 하는 일)
   신호: what you do when you visit
+  질문: What do you usually do when you visit a friend's or a family member's home?
   장면: 털 슬리퍼가 혼자 뛰어가 할머니댁 사탕 단지를 걷어차자 사탕이 비처럼 쏟아진다 → 방문어릴때
   원문: 가족/친구의 집에 방문해서 하는 일들 묘사
   난이도: Int
@@ -2324,17 +2473,19 @@
   기호: 두 인형 올린 양팔 저울
   연결: 정육점 계산대 저울 양쪽에 인형이 하나씩 올려져 있다. (두 인형 저울 = 두 사람 비교 → 두 사람 비교)
   신호: compare two people you know
+  질문: Compare two people in your family or two of your friends. How are they similar, and how are they different?
   장면: 저울 양쪽 인형이 쉬지 않고 떠들자 말풍선 쿠션이 풍선처럼 부풀어 펑 터진다 → 대화주제
   원문: 가족/친구 2명 비교 (유사점/차이점)
   난이도: Int
   메모: 14번 출제
 - 대화주제
   유형: 이슈
-  답변: 일부 Q033
+  답변: Q160
   위치: 9. 카페 쿠션 의자
   기호: 커다란 말풍선 쿠션
   연결: 카페 쿠션 의자 위에 커다란 말풍선 쿠션이 놓여 있다. (말풍선 쿠션 = 이야기 → 대화 주제)
   신호: topics you talk about
+  질문: What do you usually talk about with your family or friends?
   원문: 가족/친구들과의 대화 주제 설명
   난이도: Int
   메모: 15번 출제
