@@ -1415,6 +1415,46 @@
 연결: exchange > get a refund | 대조
 연결: problems I have had while shopping > dress shoes | 구체화
 
+== Q167
+1: new grocery store | old-school way
+2: A couple of months ago | flyer stuck in my front door
+3: Grand Opening, 50% Off | caught my eye
+4: not a big fan of flyers | five-minute walk away | check it out
+5: really nice place
+6: super fresh | aisles were wide | prices were reasonable
+7: go-to store | one little flyer
+연결: old-school way > flyer stuck in my front door | 구체화
+연결: flyer stuck in my front door > Grand Opening, 50% Off | 구체화
+연결: Grand Opening, 50% Off > caught my eye | 결과
+연결: not a big fan of flyers > five-minute walk away | 대조
+연결: five-minute walk away > check it out | 결과
+연결: really nice place > super fresh | 구체화
+연결: really nice place > aisles were wide | 구체화
+연결: really nice place > prices were reasonable | 구체화
+연결: new grocery store > go-to store | 같은
+연결: flyer stuck in my front door > one little flyer | 같은
+
+== Q185
+1: surprise birthday party | best friend | saved the day
+2: keep things simple | three large pizzas | chicken wings | bakery app
+3: tricky part | the timing
+4: before my friend got there | exactly six o'clock
+5: on time
+6: stacked the pizza boxes | party hats | hid in the dark
+7: jumped out
+8: chaotic, but super fun
+연결: surprise birthday party > best friend | 구체화
+연결: surprise birthday party > saved the day | 구체화
+연결: keep things simple > three large pizzas | 결과
+연결: three large pizzas > chicken wings | 구체화
+연결: tricky part > the timing | 같은
+연결: the timing > before my friend got there | 이유
+연결: before my friend got there > exactly six o'clock | 결과
+연결: exactly six o'clock > on time | 결과
+연결: stacked the pizza boxes > party hats | 위치
+연결: hid in the dark > jumped out | 결과
+연결: jumped out > chaotic, but super fun | 결과
+
 == Q196
 1: Back in college | group project | AI was being used in healthcare | basically our library
 2: Google Scholar | research papers | read the summaries
@@ -1435,6 +1475,398 @@
 연결: packed with sources > got an A | 결과
 연결: got an A > without the internet | 이유
 
+== Q067
+1: piece of furniture I use the most | L-shaped sofa
+2: decompression zone
+3: sprawl out on it | watch a show | eat dinner there
+4: given me some trouble
+5: guests over | full glass of red wine | light-colored cushion
+6: blotted it with paper towels | stain remover | wouldn't come out
+7: professional cleaning service
+8: washable cover | just in case
+연결: L-shaped sofa > decompression zone | 같은
+연결: decompression zone > sprawl out on it | 구체화
+연결: piece of furniture I use the most > given me some trouble | 결과
+연결: full glass of red wine > light-colored cushion | 위치
+연결: stain remover > wouldn't come out | 대조
+연결: wouldn't come out > professional cleaning service | 결과
+연결: professional cleaning service > washable cover | 결과
+
+== Q070
+1: isn't optional | strict, mandatory system
+2: plastic, cans, glass, paper, and food waste
+3: apartment complexes | certain days | like Wednesday | color-coded bins
+4: get fined
+5: in the news a lot
+6: sudden reversal on single-use plastics
+7: plastic straws and paper cups | postponed it at the last minute
+8: stocked up on paper straws | furious | slammed the decision
+9: still debating | right call
+연결: strict, mandatory system > plastic, cans, glass, paper, and food waste | 구체화
+연결: certain days > like Wednesday | 구체화
+연결: strict, mandatory system > get fined | 결과
+연결: in the news a lot > sudden reversal on single-use plastics | 구체화
+연결: plastic straws and paper cups > postponed it at the last minute | 대조
+연결: stocked up on paper straws > furious | 이유
+연결: furious > slammed the decision | 같은
+
+== Q072
+1: since I was a kid
+2: mostly voluntary
+3: paper collection day | tie up old newspapers with string
+4: Empty bottles | local junk dealer | pushed a cart
+5: no real pickup system | didn't care that much
+6: whole different story
+7: Recycling trucks | gate of our apartment complex | sorted properly
+8: attitudes have changed
+9: Please cooperate | Fines for violations
+10: much more seriously | care about the environment
+연결: mostly voluntary > paper collection day | 구체화
+연결: Empty bottles > local junk dealer | 위치
+연결: mostly voluntary > no real pickup system | 구체화
+연결: no real pickup system > Recycling trucks | 대조
+연결: Please cooperate > Fines for violations | 대조
+연결: attitudes have changed > much more seriously | 구체화
+연결: much more seriously > care about the environment | 이유
+
+== Q177
+1: most memorable recycling experience | started with a problem
+2: first moved into my apartment | didn't know the rules | plastic wrap | leftover food
+3: in front of my door | Cannot be collected
+4: piece by piece | absolutely disgusting
+5: printed out the guidelines | kind of obsessed
+6: community center | roll of toilet paper | thirty milk cartons
+7: two months to save them up | ridiculously proud
+8: second nature
+연결: most memorable recycling experience > started with a problem | 구체화
+연결: didn't know the rules > Cannot be collected | 결과
+연결: Cannot be collected > piece by piece | 결과
+연결: piece by piece > absolutely disgusting | 구체화
+연결: printed out the guidelines > kind of obsessed | 결과
+연결: roll of toilet paper > thirty milk cartons | 같은
+연결: two months to save them up > ridiculously proud | 결과
+
+== Q074
+1: most well-known industries | consumer electronics | semiconductors
+2: incredibly competitive | exported all over the world
+3: changed our daily lives
+4: dishwasher | freed up our evenings | press a button
+5: giant magnet
+6: highest salaries | AI booming | feels like the future
+7: so many people are interested
+8: tech fairs | smart appliance and chip booths | always packed
+9: computer engineering grad | get the appeal | stay in the spotlight
+연결: consumer electronics > exported all over the world | 구체화
+연결: changed our daily lives > dishwasher | 구체화
+연결: dishwasher > freed up our evenings | 결과
+연결: giant magnet > highest salaries | 이유
+연결: giant magnet > feels like the future | 이유
+연결: so many people are interested > always packed | 결과
+연결: computer engineering grad > get the appeal | 이유
+
+== Q075
+1: stands out the most | Samsung
+2: founded in 1938 | believe it or not | small trading company | dried fish and groceries
+3: electronics market | late 1960s | black-and-white TVs | pretty basic
+4: global brand
+5: young people want to join the most
+6: Big conglomerates | Naver and Kakao | top of the list
+7: salaries, benefits, and job security
+8: ID badges | status symbol | incredibly fierce
+연결: Samsung > small trading company | 구체화
+연결: small trading company > dried fish and groceries | 구체화
+연결: electronics market > black-and-white TVs | 구체화
+연결: pretty basic > global brand | 대조
+연결: young people want to join the most > Big conglomerates | 구체화
+연결: top of the list > salaries, benefits, and job security | 이유
+연결: status symbol > incredibly fierce | 결과
+
+== Q078
+1: effort into their careers
+2: building up specs | TOEIC scores and certificates | count down the days
+3: compared to five years ago
+4: strong paper résumé
+5: what you can actually do | online portfolios | side projects | short online courses
+6: exactly what I tried to do
+7: studied computer engineering | didn't stop there
+8: cloud certification | six-month internship | hands-on experience
+9: helped me the most | real work gets done
+연결: effort into their careers > building up specs | 구체화
+연결: building up specs > TOEIC scores and certificates | 구체화
+연결: strong paper résumé > what you can actually do | 대조
+연결: what you can actually do > online portfolios | 구체화
+연결: exactly what I tried to do > cloud certification | 구체화
+연결: six-month internship > hands-on experience | 결과
+연결: helped me the most > real work gets done | 이유
+
+== Q076
+1: wasn't successful right away
+2: cheap knockoffs
+3: poured huge amounts of money | research and development | focused on quality
+4: turning point | memory chips
+5: number one in the world | completely changed its image
+6: fall short of expectations
+7: first robot vacuums
+8: so excited | getting stuck in corners | spinning in circles | missing half the dust
+9: shoving them in the closet
+10: learned from it | actually smart
+11: part of the success story
+연결: cheap knockoffs > poured huge amounts of money | 결과
+연결: turning point > memory chips | 같은
+연결: number one in the world > completely changed its image | 결과
+연결: fall short of expectations > first robot vacuums | 구체화
+연결: so excited > getting stuck in corners | 대조
+연결: getting stuck in corners > shoving them in the closet | 결과
+연결: learned from it > actually smart | 결과
+
+== Q164
+1: consumer electronics industry | huge benefits
+2: natural resources | exporting smartphones, TVs, and chips | keeps our economy going
+3: a ton of jobs | done wonders for our national image
+4: changing fast
+5: Compared to three years ago | look like picture frames | roll up
+6: biggest change | gotten smarter
+7: kind of a gimmick | connect to an app | learn your habits
+8: Prices have come down | whole country
+연결: huge benefits > exporting smartphones, TVs, and chips | 구체화
+연결: natural resources > exporting smartphones, TVs, and chips | 이유
+연결: huge benefits > a ton of jobs | 구체화
+연결: changing fast > look like picture frames | 구체화
+연결: kind of a gimmick > gotten smarter | 대조
+연결: gotten smarter > learn your habits | 구체화
+연결: Prices have come down > whole country | 결과
+
+== Q080
+1: tons of restaurants | most typical | barbecue place | grill meat right at your table
+2: small pork barbecue restaurant | five-minute walk from my home
+3: cozy | staff are friendly | pork belly is amazing
+4: don't have time to sit down | grab take-out | Burger King drive-thru | Whopper combo
+5: chain | great for consistency | exactly the same anywhere
+6: Local places are different
+7: little kimbap shop | elderly lady | every roll is a bit different
+8: win on convenience | win on charm
+연결: most typical > barbecue place | 같은
+연결: barbecue place > grill meat right at your table | 구체화
+연결: small pork barbecue restaurant > five-minute walk from my home | 위치
+연결: don't have time to sit down > grab take-out | 결과
+연결: grab take-out > Burger King drive-thru | 위치
+연결: great for consistency > exactly the same anywhere | 구체화
+연결: Local places are different > every roll is a bit different | 구체화
+연결: win on convenience > win on charm | 대조
+
+== Q081
+1: eating out starts
+2: map app | turn on filters | within a ten-minute walk | parking available
+3: star ratings and recent reviews | what everyone talks about
+4: rated 4.8 | thirty-minute wait | must be good
+5: get seated | press the call bell | more water or sauce
+6: pay at the counter
+7: keep it simple
+8: Mondays, Wednesdays, and Fridays | cook at home | Tuesdays and Thursdays | eat out | late meetings
+연결: map app > turn on filters | 구체화
+연결: turn on filters > within a ten-minute walk | 구체화
+연결: star ratings and recent reviews > what everyone talks about | 같은
+연결: thirty-minute wait > must be good | 결과
+연결: get seated > press the call bell | 구체화
+연결: Mondays, Wednesdays, and Fridays > Tuesdays and Thursdays | 대조
+연결: eat out > late meetings | 이유
+
+== Q184
+1: memorable meals recently
+2: Last week | Japanese restaurant near the station
+3: sushi and shrimp tempura | crispy and juicy | second plate
+4: a little pricey | totally worth it
+5: just last night | too tired to cook | ordered delivery through an app
+6: half spicy and half regular | ultimate comfort food
+7: ten minutes earlier | hot and super crispy
+8: watching Netflix
+9: fun night out | lazy night in | enjoyed both
+연결: Last week > Japanese restaurant near the station | 구체화
+연결: crispy and juicy > second plate | 결과
+연결: a little pricey > totally worth it | 대조
+연결: too tired to cook > ordered delivery through an app | 결과
+연결: half spicy and half regular > ultimate comfort food | 같은
+연결: fun night out > lazy night in | 대조
+
+== Q084
+1: busier than ever
+2: about an hour for lunch | crowds with ID badges | pouring out of office buildings | nearby restaurants
+3: things get hectic | lunch boxes to their desks
+4: health-conscious | restaurants have noticed
+5: big numbers on their menus | 350 calories | 30 grams of protein | poke bowls | low sugar, high protein
+6: Delivery apps are the same
+7: chicken breast and brown rice lunch boxes | separate healthy category
+8: eat well | pay a little extra
+연결: busier than ever > pouring out of office buildings | 결과
+연결: things get hectic > lunch boxes to their desks | 결과
+연결: health-conscious > restaurants have noticed | 결과
+연결: restaurants have noticed > big numbers on their menus | 구체화
+연결: big numbers on their menus > 350 calories | 구체화
+연결: Delivery apps are the same > chicken breast and brown rice lunch boxes | 구체화
+연결: eat well > pay a little extra | 대조
+
+== Q183
+1: When I was a kid | special event
+2: small barbecue place | once a month | to celebrate something
+3: wobbly old high chair | cut the meat into tiny pieces
+4: Western-style pork cutlet | fancy food for special days
+5: part of everyday life
+6: kiosks instead of servers | based on reviews
+7: Delivery has changed even more
+8: delivery apps
+9: address and payment are saved | how many minutes are left
+10: incredibly convenient | miss how special eating out used to feel
+연결: special event > once a month | 구체화
+연결: once a month > to celebrate something | 이유
+연결: wobbly old high chair > cut the meat into tiny pieces | 구체화
+연결: special event > part of everyday life | 대조
+연결: part of everyday life > kiosks instead of servers | 구체화
+연결: Delivery has changed even more > delivery apps | 구체화
+연결: delivery apps > how many minutes are left | 구체화
+연결: incredibly convenient > miss how special eating out used to feel | 대조
+
+== Q086
+1: most gatherings happen | bars and restaurants
+2: meet up for drinks | staff dinners | clinks glasses | Cheers
+3: birthdays or year-end parties | rent party rooms | mirror balls and karaoke machines
+4: when I was a kid
+5: held at home
+6: crowded into someone's living room | first birthday parties | cooked for days
+7: hotels or party rooms | fancy invitations and catered food
+8: Small towns and big cities
+9: village loudspeaker | everyone knows each other | group chats
+연결: most gatherings happen > bars and restaurants | 위치
+연결: staff dinners > clinks glasses | 구체화
+연결: rent party rooms > mirror balls and karaoke machines | 구체화
+연결: held at home > hotels or party rooms | 대조
+연결: held at home > crowded into someone's living room | 구체화
+연결: village loudspeaker > group chats | 대조
+연결: Small towns and big cities > everyone knows each other | 구체화
+
+== Q087
+1: holiday party | last Christmas
+2: nice Japanese restaurant | huge platter of fish | super fresh
+3: friend's place | Christmas tree | string lights | exchanged gifts | played board games until late
+4: It was a blast | biggest concern | drinking too much
+5: pretty wasted | kicked an empty bottle | smashed
+6: Noise, fights, and drunk driving | worry about the most
+7: drink moderately | gets home safely
+연결: holiday party > nice Japanese restaurant | 구체화
+연결: huge platter of fish > super fresh | 구체화
+연결: friend's place > Christmas tree | 위치
+연결: It was a blast > biggest concern | 대조
+연결: biggest concern > drinking too much | 같은
+연결: pretty wasted > kicked an empty bottle | 결과
+연결: worry about the most > drink moderately | 결과
+
+== Q088
+1: never forget | office year-end party
+2: helped prepare it | in charge of decorations
+3: small party room | a hundred balloons | until my arms were sore
+4: wasn't easy
+5: argued about the budget
+6: fancy venue | waste of money | compromised | cheaper room and better food
+7: drank way too much
+8: terrible hangover | hangover medicine and stomach pills
+9: a lot more careful
+연결: helped prepare it > in charge of decorations | 구체화
+연결: in charge of decorations > a hundred balloons | 구체화
+연결: wasn't easy > argued about the budget | 이유
+연결: fancy venue > waste of money | 대조
+연결: argued about the budget > compromised | 결과
+연결: drank way too much > terrible hangover | 결과
+연결: terrible hangover > a lot more careful | 결과
+
+== Q192
+1: healthy food | a lot to offer
+2: broccoli | mackerel | vitamins, fiber, and healthy fats
+3: most iconic Korean food | kimchi | kimchi
+4: fermented | great for digestion
+5: kimchi stew | kimchi jjigae
+6: spicy, bubbling stew | pork, tofu, and green onions | boiling hot | ttukbaegi | bowl of rice
+7: all year round | cold days | its own recipe
+8: healthy and comforting | ultimate Korean soul food
+연결: a lot to offer > broccoli | 구체화
+연결: broccoli > vitamins, fiber, and healthy fats | 이유
+연결: most iconic Korean food > kimchi | 같은
+연결: fermented > great for digestion | 결과
+연결: kimchi stew > kimchi jjigae | 같은
+연결: spicy, bubbling stew > ttukbaegi | 위치
+연결: healthy and comforting > ultimate Korean soul food | 이유
+
+== Q191
+1: typical day | pretty simple
+2: triangle kimbap | convenience store | eat out with coworkers | cook something simple
+3: keep it healthy
+4: fresh vegetables and fish | check the expiration dates
+5: grocery shopping online
+6: Compared to twenty years ago | changed completely
+7: go to the market | order groceries at night | delivered by dawn
+8: yesterday at lunch
+9: salad box | grilled chicken, quinoa, and avocado | surprisingly filling
+연결: pretty simple > triangle kimbap | 구체화
+연결: keep it healthy > fresh vegetables and fish | 구체화
+연결: keep it healthy > check the expiration dates | 구체화
+연결: changed completely > go to the market | 구체화
+연결: go to the market > order groceries at night | 대조
+연결: order groceries at night > delivered by dawn | 결과
+연결: salad box > surprisingly filling | 구체화
+
+== Q093
+1: started eating healthy | because of my mom
+2: packed lunch boxes | vegetables and meat | glass of milk every morning
+3: bad food experiences
+4: starving | wolfed down my dinner | terrible indigestion
+5: stomach was a mess | had a fever | rush to the pharmacy
+6: much more careful
+7: food safety news
+8: food poisoning outbreak | sliced onions | fast-food burgers | stopped selling them
+9: where my food comes from
+연결: started eating healthy > because of my mom | 이유
+연결: because of my mom > packed lunch boxes | 구체화
+연결: wolfed down my dinner > terrible indigestion | 결과
+연결: terrible indigestion > rush to the pharmacy | 결과
+연결: rush to the pharmacy > much more careful | 결과
+연결: food poisoning outbreak > sliced onions | 구체화
+연결: food poisoning outbreak > stopped selling them | 결과
+
+== Q091
+1: simple, natural food
+2: baked sweet potatoes | boiled eggs, vegetables, and fish | processed snacks
+3: good eating habits
+4: balanced meals | a little bit of everything | school lunch tray | separate sections | don't overeat | heavy on salt
+5: healthiest person I know | my mom
+6: in her sixties | goes hiking every weekend | collected medals
+7: cooks almost everything at home | never skips breakfast
+8: in bed by ten
+9: way more energy | my role model
+연결: simple, natural food > baked sweet potatoes | 구체화
+연결: simple, natural food > processed snacks | 대조
+연결: balanced meals > school lunch tray | 같은
+연결: healthiest person I know > my mom | 같은
+연결: goes hiking every weekend > collected medals | 결과
+연결: cooks almost everything at home > never skips breakfast | 구체화
+연결: way more energy > my role model | 이유
+
+== Q096
+1: few habits
+2: go jogging in the park | three times a week | work out at the gym
+3: big local supermarket | across from the park
+4: cheap and fresh | vegetables to seafood
+5: tried something new | riverside walking meditation class
+6: intense workouts | stress was wearing me down | calmer approach | sleep better
+7: gym has changed a lot
+8: rusty barbells | paper sign-in sheet
+9: scan a QR code | treadmills have touchscreens
+연결: few habits > go jogging in the park | 구체화
+연결: few habits > work out at the gym | 구체화
+연결: big local supermarket > across from the park | 위치
+연결: big local supermarket > cheap and fresh | 구체화
+연결: stress was wearing me down > riverside walking meditation class | 이유
+연결: calmer approach > sleep better | 결과
+연결: paper sign-in sheet > scan a QR code | 대조
+연결: rusty barbells > treadmills have touchscreens | 대조
+
 == Q098
 1: best thing I've done | cutting down my screen time
 2: morning till night | messing with my sleep | my posture
@@ -1453,6 +1885,141 @@
 연결: huge difference > fall asleep faster | 구체화
 연결: taking vitamins > Small changes really do add up | 구체화
 
+== Q099
+1: changed a lot between generations
+2: my parents' day | simply meant not being sick
+3: only went to the doctor | morning TV shows
+4: group calisthenics | cassette tape
+5: completely different story
+6: regular checkups | tons of health information on YouTube
+7: steps and heart rate | smartwatches | log their workouts in apps | instead of a notebook
+8: work out at home | following videos
+9: much more health-conscious | before problems start | big step forward
+연결: my parents' day > simply meant not being sick | 구체화
+연결: simply meant not being sick > only went to the doctor | 구체화
+연결: only went to the doctor > regular checkups | 대조
+연결: morning TV shows > tons of health information on YouTube | 대조
+연결: group calisthenics > work out at home | 대조
+연결: log their workouts in apps > instead of a notebook | 대조
+연결: much more health-conscious > before problems start | 구체화
+
+== Q169
+1: can happen to anyone | had my share
+2: Last spring | staring at my phone | uneven spot | twisted my ankle
+3: just a sprain
+4: compression bandage | pain-relief patches | stayed off my feet
+5: all over the news
+6: record heat wave | close to 40 degrees | flooded with heatstroke patients
+7: trainee doctors | walked out in protest | couldn't even take new patients
+8: honestly scary
+9: take care of yourself | need a hospital
+연결: staring at my phone > twisted my ankle | 이유
+연결: uneven spot > twisted my ankle | 이유
+연결: just a sprain > compression bandage | 결과
+연결: record heat wave > flooded with heatstroke patients | 결과
+연결: walked out in protest > couldn't even take new patients | 결과
+연결: honestly scary > take care of yourself | 결과
+
+== Q102
+1: a peninsula | sea on three sides | seventy percent of the country is mountains
+2: Big rivers like the Han | major cities | beautiful beaches | around Busan
+3: across the sea from Busan | Japan | closest neighbors
+4: polite and considerate | keep their traditions alive | shrines with red gates | traditional dolls
+5: complicated history
+6: 1953 Korean War Armistice
+7: stopped the fighting | only a ceasefire | not a peace treaty
+8: technically at war | relationships with all our neighbors
+연결: a peninsula > sea on three sides | 결과
+연결: beautiful beaches > around Busan | 위치
+연결: Japan > closest neighbors | 같은
+연결: keep their traditions alive > shrines with red gates | 구체화
+연결: complicated history > 1953 Korean War Armistice | 구체화
+연결: only a ceasefire > not a peace treaty | 같은
+연결: not a peace treaty > technically at war | 결과
+
+== Q103
+1: free time outdoors
+2: seventy percent of the country is mountains | hiking is huge
+3: packed with people | colorful hiking gear | hiking poles
+4: Camping | skiing and snowboarding
+5: riverside parks | biking, jogging, and picnics | heads to the beach
+6: not everything happens outdoors
+7: beer and fried chicken
+8: most common ways to unwind
+9: staying active outside | food and drinks
+연결: seventy percent of the country is mountains > hiking is huge | 결과
+연결: hiking is huge > packed with people | 결과
+연결: riverside parks > biking, jogging, and picnics | 구체화
+연결: not everything happens outdoors > beer and fried chicken | 구체화
+연결: staying active outside > food and drinks | 대조
+
+== Q195
+1: past ten years
+2: how digital everything has become
+3: carried cash | pay for almost everything with my phone | kiosks instead of servers
+4: relationships with other countries | especially with Japan
+5: really tense
+6: trade dispute | boycotted Japanese products | almost empty
+7: complete opposite
+8: often sold out | working together | economy and security
+9: changed dramatically
+연결: how digital everything has become > pay for almost everything with my phone | 구체화
+연결: carried cash > pay for almost everything with my phone | 대조
+연결: really tense > trade dispute | 구체화
+연결: boycotted Japanese products > almost empty | 결과
+연결: almost empty > often sold out | 대조
+연결: complete opposite > working together | 구체화
+
+== Q109
+1: almost everything | restaurants and store hours | shopping, messaging | watching videos
+2: website I use the most | YouTube
+3: subscribed to tons of channels | new upload | notification
+4: mukbang | huge amounts of food
+5: weirdly satisfying
+6: short-form videos | on the subway
+7: news clips, music videos, and even online lectures
+8: something for every mood | spot-on
+9: entertainment and information
+연결: almost everything > restaurants and store hours | 구체화
+연결: website I use the most > YouTube | 같은
+연결: subscribed to tons of channels > notification | 결과
+연결: mukbang > huge amounts of food | 구체화
+연결: mukbang > weirdly satisfying | 구체화
+연결: something for every mood > spot-on | 구체화
+
+== Q108
+1: online all day
+2: the second I wake up
+3: news headlines | the weather | reply to messages
+4: scroll through social media | online constantly | emails and research
+5: all my banking on my phone | transferring money and paying bills | plugged into a charger
+6: Yesterday was a perfect example
+7: usual morning routine | ordered some vitamins online | lunch break | paid my phone bill | way longer than I planned
+8: part of almost everything
+연결: the second I wake up > news headlines | 구체화
+연결: online constantly > emails and research | 구체화
+연결: all my banking on my phone > transferring money and paying bills | 구체화
+연결: all my banking on my phone > plugged into a charger | 결과
+연결: Yesterday was a perfect example > usual morning routine | 구체화
+연결: ordered some vitamins online > lunch break | 구체화
+
+== Q110
+1: for the first time
+2: dial-up connection | loud screeching noise | one line at a time | bulky monitor
+3: not to pick up the phone | cut the connection
+4: started using YouTube | in high school | sent me a link | hilarious video
+5: hooked right away
+6: completely different | depends on age
+7: Young people | making videos | posting on social media
+8: Older people | news and messaging | fall for scams | help them out
+연결: dial-up connection > loud screeching noise | 결과
+연결: not to pick up the phone > cut the connection | 이유
+연결: sent me a link > started using YouTube | 이유
+연결: hilarious video > hooked right away | 결과
+연결: Young people > Older people | 대조
+연결: Young people > making videos | 구체화
+연결: fall for scams > help them out | 결과
+
 == Q197
 1: never forget | dog that looks like it's cooking
 2: tiny chef's hat | flipping a pancake
@@ -1468,6 +2035,274 @@
 연결: heartwarming story > lost his wallet on the subway | 구체화
 연결: stranger tracked him down > I hope your day gets better | 구체화
 연결: rough day > pull these up | 결과
+
+== Q173
+1: biggest problem | YouTube ads
+2: way out of hand
+3: two unskippable ads | three-minute video | middle of a song
+4: ad blocker | kept blocking it | gave in | signed up for Premium
+5: much bigger concerns | security and privacy
+6: Phishing texts
+7: Please confirm your delivery address | click the link | personal information can be stolen
+8: suspicious links | two-factor authentication
+연결: way out of hand > two unskippable ads | 구체화
+연결: ad blocker > kept blocking it | 결과
+연결: kept blocking it > gave in | 결과
+연결: YouTube ads > much bigger concerns | 대조
+연결: Phishing texts > Please confirm your delivery address | 구체화
+연결: click the link > personal information can be stolen | 결과
+연결: personal information can be stolen > suspicious links | 결과
+
+== Q113
+1: favorite thing about my phone | the camera
+2: even at night | the zoom is incredible
+3: wireless earbuds | main reason I chose this phone
+4: old phone started dying | stick with Samsung | which model to get
+5: comparison videos on YouTube | user reviews
+6: latest Galaxy flagship | best reviews
+7: a bit pricey | every single day | food pics | totally worth it
+연결: favorite thing about my phone > the camera | 같은
+연결: the camera > even at night | 구체화
+연결: the camera > main reason I chose this phone | 같은
+연결: old phone started dying > which model to get | 결과
+연결: comparison videos on YouTube > latest Galaxy flagship | 결과
+연결: a bit pricey > totally worth it | 대조
+
+== Q119
+1: Besides making calls | basically everything | paying with a quick tap | managing my schedule
+2: family and a few close friends
+3: call my parents | while walking home | twenty or thirty minutes
+4: do the dishes | between my ear and shoulder
+5: way too much | young people
+6: can't put their phones down | bad eyesight | neck pain | looking down all the time | fewer face-to-face conversations
+7: cut back myself
+연결: basically everything > paying with a quick tap | 구체화
+연결: call my parents > while walking home | 구체화
+연결: do the dishes > between my ear and shoulder | 구체화
+연결: can't put their phones down > bad eyesight | 결과
+연결: neck pain > looking down all the time | 이유
+연결: way too much > cut back myself | 결과
+
+== Q114
+1: basic flip phone
+2: calls and send texts | bulky and heavy | felt like a brick
+3: come a long way | almost everything on my smartphone
+4: compared to five years ago
+5: searched online or read the news | mobile internet was pretty slow
+6: 5G and free Wi-Fi | stream videos | play games, do their banking | work on their phones
+7: thinner and lighter | way more than before
+8: how fast it all happened
+연결: basic flip phone > calls and send texts | 구체화
+연결: bulky and heavy > felt like a brick | 같은
+연결: come a long way > almost everything on my smartphone | 구체화
+연결: mobile internet was pretty slow > searched online or read the news | 이유
+연결: 5G and free Wi-Fi > stream videos | 결과
+연결: thinner and lighter > way more than before | 대조
+
+== Q115
+1: most common problem | the battery
+2: worst possible times
+3: first job offer
+4: so low | turned the phone off | save power | HR manager called
+5: a voicemail | call back
+6: heart was pounding | I got the job | almost screamed
+7: called my parents | mom actually cried
+8: voicemail saved on my phone
+9: portable charger | just in case
+연결: most common problem > the battery | 같은
+연결: so low > turned the phone off | 결과
+연결: turned the phone off > a voicemail | 결과
+연결: a voicemail > call back | 구체화
+연결: I got the job > almost screamed | 결과
+연결: called my parents > mom actually cried | 결과
+연결: the battery > portable charger | 결과
+
+== Q122
+1: by far the most common technology
+2: scanning QR codes at kiosks | navigation apps
+3: part of daily life | all over the news
+4: caught my attention | AI taking over entry-level office jobs
+5: write reports | answer customer emails | basic coding
+6: computer engineering grad | hit close to home
+7: talk about it all the time
+8: worried about being replaced | an opportunity
+9: upskilling | online courses | use AI at work
+연결: by far the most common technology > scanning QR codes at kiosks | 구체화
+연결: part of daily life > all over the news | 결과
+연결: AI taking over entry-level office jobs > write reports | 구체화
+연결: hit close to home > computer engineering grad | 이유
+연결: worried about being replaced > an opportunity | 대조
+연결: upskilling > online courses | 구체화
+
+== Q123
+1: technology I use the most | my smartphone
+2: command center
+3: work schedule | make payments, message friends | get around the city
+4: rely on it so much | gotten me into trouble
+5: meet a colleague downtown
+6: about thirty percent | GPS drained it
+7: booking a taxi | just drove off
+8: couldn't pay
+9: completely helpless
+10: fully charged power bank
+11: how dependent I am
+연결: my smartphone > command center | 같은
+연결: command center > work schedule | 구체화
+연결: rely on it so much > gotten me into trouble | 결과
+연결: GPS drained it > booking a taxi | 결과
+연결: booking a taxi > just drove off | 결과
+연결: completely helpless > fully charged power bank | 결과
+
+== Q174
+1: changed so much in my lifetime
+2: first cell phone | calls and send texts | family trips | thick paper road atlas
+3: does everything | navigation apps
+4: hottest technology | AI assistants
+5: pretty clunky
+6: speak slowly | misunderstand you half the time
+7: natural conversation | summarize long documents | help with coding
+8: phones, cars, and home appliances
+9: way more efficient | rely on it a little too much
+연결: first cell phone > does everything | 대조
+연결: thick paper road atlas > navigation apps | 대조
+연결: hottest technology > AI assistants | 같은
+연결: pretty clunky > speak slowly | 구체화
+연결: pretty clunky > natural conversation | 대조
+연결: way more efficient > rely on it a little too much | 대조
+
+== Q135
+1: pretty casual
+2: comfortable clothes | suit the weather | bright T-shirts in summer | dark coats in winter | dress up for special occasions
+3: shopping online
+4: so convenient | right at my door
+5: in person | have a routine
+6: comfortable shoes | walking around a lot
+7: browse first | try things on
+8: flip over the price tag | compare it with online prices
+9: cheaper online
+10: practical shopper
+연결: pretty casual > comfortable clothes | 같은
+연결: suit the weather > bright T-shirts in summer | 구체화
+연결: shopping online > so convenient | 이유
+연결: have a routine > comfortable shoes | 구체화
+연결: comfortable shoes > walking around a lot | 이유
+연결: flip over the price tag > compare it with online prices | 구체화
+연결: cheaper online > practical shopper | 결과
+
+== Q140
+1: most of my banking on my phone | checking my balance | transferring money
+2: can't do on the app | large amount of cash | dealing with paperwork
+3: real hassle
+4: lunch break | pay a bill
+5: took a number | ten people ahead of me | same idea
+6: about twenty minutes | still wasn't my turn | head back to work
+7: so frustrating
+8: avoid lunch hours | handle it on the app
+연결: most of my banking on my phone > checking my balance | 구체화
+연결: can't do on the app > large amount of cash | 구체화
+연결: real hassle > ten people ahead of me | 구체화
+연결: ten people ahead of me > same idea | 이유
+연결: still wasn't my turn > head back to work | 결과
+연결: so frustrating > avoid lunch hours | 결과
+
+== Q144
+1: vacation or work
+2: front desk | name and credit card | key card
+3: check the bed and the bathroom | open the curtains | see the view | unpack my suitcase
+4: last time I stayed at a hotel | summer vacation | beachside resort
+5: usual routine | ocean view | absolutely stunning
+6: swam in the pool | got a massage | watched the sunrise
+7: most relaxing trip
+연결: front desk > key card | 결과
+연결: open the curtains > see the view | 결과
+연결: last time I stayed at a hotel > beachside resort | 구체화
+연결: usual routine > open the curtains | 구체화
+연결: ocean view > absolutely stunning | 구체화
+연결: swam in the pool > most relaxing trip | 결과
+
+== Q148
+1: online or over the phone
+2: look up the place | hair salon or a dental clinic | what times are available
+3: book a slot | text confirming it
+4: never forget | at the dentist
+5: regular cleaning | hygienist was new
+6: tools were still in my mouth | recent engagement | photo of her ring
+7: couldn't say a word | mouth wide open
+8: hilarious
+9: confirmation text | can't help but smile
+연결: look up the place > what times are available | 구체화
+연결: book a slot > text confirming it | 결과
+연결: hygienist was new > recent engagement | 구체화
+연결: tools were still in my mouth > couldn't say a word | 이유
+연결: couldn't say a word > mouth wide open | 결과
+연결: confirmation text > can't help but smile | 결과
+
+== Q152
+1: free time in lots of ways
+2: hang out with friends at bars | drinking games | One more round
+3: movies or cafés
+4: technology has really changed things
+5: stay home on weekends
+6: streaming services like Netflix | delivery apps | without ever leaving your couch
+7: On the bright side | saves money
+8: On the flip side | more time alone | staring at screens
+9: double-edged sword
+10: keep a balance | one night in and one day out
+연결: hang out with friends at bars > drinking games | 구체화
+연결: technology has really changed things > stay home on weekends | 구체화
+연결: stay home on weekends > streaming services like Netflix | 이유
+연결: On the bright side > On the flip side | 대조
+연결: more time alone > staring at screens | 구체화
+연결: double-edged sword > keep a balance | 결과
+
+== Q156
+1: biggest holiday in Korea | head back to their hometowns | highways are always jammed
+2: grandparents' homes | songpyeon rice cakes | memorial service for their ancestors
+3: exactly what I did
+4: five hours | grandmother's house | ate way too much | watched movies on the couch | big bowl of popcorn
+5: some concerns
+6: traffic is exhausting | holiday costs keep going up | drink too much | annoying questions about jobs and marriage
+7: worth it | whole family together
+연결: head back to their hometowns > highways are always jammed | 결과
+연결: grandparents' homes > songpyeon rice cakes | 위치
+연결: exactly what I did > five hours | 구체화
+연결: watched movies on the couch > big bowl of popcorn | 구체화
+연결: some concerns > traffic is exhausting | 구체화
+연결: some concerns > annoying questions about jobs and marriage | 구체화
+연결: some concerns > worth it | 대조
+
+== Q160
+1: get together | catch up over coffee or a meal
+2: updating each other
+3: visit someone's home | even more relaxed
+4: guest slippers | cook something together | order food | hang out on the couch
+5: what we talk about | serious and light topics
+6: changing jobs | saving or investing
+7: fun things | watching on Netflix | where we want to travel next
+8: quality time together
+연결: get together > catch up over coffee or a meal | 구체화
+연결: catch up over coffee or a meal > updating each other | 구체화
+연결: visit someone's home > even more relaxed | 구체화
+연결: even more relaxed > guest slippers | 구체화
+연결: serious and light topics > changing jobs | 구체화
+연결: serious and light topics > fun things | 구체화
+연결: fun things > watching on Netflix | 구체화
+
+== Q200
+1: Last weekend | whole Saturday | two best friends from college
+2: a couple of months | full day out
+3: grabbed tacos | food truck | all over social media
+4: ordered seconds
+5: vintage market downtown | old wooden desk clock | for my parents
+6: local coffee roastery | sat for hours | catching up
+7: freshly roasted beans
+8: such a simple day | totally recharged me
+연결: a couple of months > full day out | 결과
+연결: grabbed tacos > food truck | 위치
+연결: food truck > all over social media | 구체화
+연결: vintage market downtown > old wooden desk clock | 위치
+연결: local coffee roastery > sat for hours | 위치
+연결: such a simple day > totally recharged me | 대조
 
 == Q066
 1: practical furniture | collected over the years
@@ -1530,6 +2365,51 @@
 연결: bright and casual > self-order kiosks | 구체화
 연결: greasy and high in calories > once a week | 결과
 
+== Q104
+1: a peninsula | beaches everywhere | my favorite place as a kid | famous beach on the south coast
+2: almost every summer
+3: packed | peak season | colorful parasols | as far as I could see
+4: building sandcastles | little red bucket | collecting seashells
+5: huge conch shell | held it to my ear | hear the ocean
+6: grilled seafood | along the beach
+7: happiest childhood memories | smell the ocean | all comes back to me
+연결: a peninsula > beaches everywhere | 결과
+연결: my favorite place as a kid > famous beach on the south coast | 같은
+연결: peak season > colorful parasols | 구체화
+연결: building sandcastles > little red bucket | 구체화
+연결: huge conch shell > held it to my ear | 구체화
+연결: smell the ocean > all comes back to me | 결과
+
+== Q105
+1: most memorable trips | family trip to the east coast | two summers ago
+2: little cabin right by the beach | sound of the waves
+3: clear blue water | mountains that come right down to the sea | views were incredible
+4: walked along the shore | went swimming | fresh snow crabs | local market
+5: steamed them | barbecue grill | watching the sunset
+6: wasn't a fancy trip | together in nature | never forget
+연결: family trip to the east coast > little cabin right by the beach | 구체화
+연결: little cabin right by the beach > sound of the waves | 결과
+연결: clear blue water > views were incredible | 이유
+연결: fresh snow crabs > local market | 위치
+연결: steamed them > watching the sunset | 구체화
+연결: wasn't a fancy trip > together in nature | 대조
+
+== Q118
+1: rarely planned
+2: quick text | ten-minute call | vent about something
+3: complaining about our day | crazy boss | terrible traffic
+4: love lives | gossip about mutual friends
+5: recommendations
+6: swapping links | ridiculous TikTok
+7: same Netflix series
+8: pretty random | blow off steam
+연결: quick text > ten-minute call | 결과
+연결: complaining about our day > crazy boss | 구체화
+연결: complaining about our day > terrible traffic | 구체화
+연결: recommendations > swapping links | 구체화
+연결: swapping links > ridiculous TikTok | 구체화
+연결: pretty random > blow off steam | 대조
+
 == Q126
 1: four distinct seasons | completely different
 2: Spring and fall are the best
@@ -1562,6 +2442,22 @@
 연결: sidewalks are slippery > splashing slush | 구체화
 연결: not a day for going out > stay home all day | 결과
 연결: warm blanket > hot cup of coffee | 구체화
+
+== Q128
+1: hit by typhoons | almost every summer | really powerful one | made landfall
+2: emergency alerts | stay indoors
+3: wind was so strong | windows in my apartment were rattling | trees snapping
+4: river near my place had overflowed | underground parking lots were flooded
+5: completely underwater
+6: subway was shut down | couldn't get to work | work from home for two days
+7: honestly terrifying | extreme weather
+연결: really powerful one > made landfall | 구체화
+연결: emergency alerts > stay indoors | 구체화
+연결: wind was so strong > windows in my apartment were rattling | 결과
+연결: river near my place had overflowed > underground parking lots were flooded | 결과
+연결: subway was shut down > couldn't get to work | 결과
+연결: couldn't get to work > work from home for two days | 결과
+연결: honestly terrifying > extreme weather | 이유
 
 == Q129
 1: changed a lot since I was a kid
@@ -1608,6 +2504,38 @@
 연결: fares add up quickly > absolutely have to | 결과
 연결: convenient on weekends > outside the city | 이유
 연결: on weekdays > my go-to | 구체화
+
+== Q132
+1: changed dramatically
+2: really slow
+3: visited my grandparents | rattled the whole way | almost five hours
+4: KTX bullet train | zooms past | about half the time
+5: Driving was different
+6: big paper map | got lost all the time | arguing over which way to turn
+7: GPS | exactly where to go | traffic in real time
+8: much cheaper | budget airlines
+9: faster and easier
+연결: really slow > almost five hours | 구체화
+연결: really slow > KTX bullet train | 대조
+연결: KTX bullet train > about half the time | 결과
+연결: big paper map > got lost all the time | 결과
+연결: big paper map > GPS | 대조
+연결: much cheaper > budget airlines | 이유
+
+== Q133
+1: worst transportation problem | holiday trip
+2: morning of Chuseok | huge mistake | bumper-to-bumper
+3: without moving for twenty minutes | sea of red brake lights
+4: usually takes about an hour | three and a half hours
+5: back seat | so carsick | light-headed | motion sickness bag
+6: exhausted
+7: leaves at dawn | night before | avoid the holiday traffic
+연결: morning of Chuseok > huge mistake | 구체화
+연결: huge mistake > bumper-to-bumper | 이유
+연결: usually takes about an hour > three and a half hours | 대조
+연결: so carsick > light-headed | 결과
+연결: so carsick > motion sickness bag | 결과
+연결: leaves at dawn > avoid the holiday traffic | 이유
 
 == Q134
 1: really into fashion | dress pretty well
@@ -1670,6 +2598,22 @@
 연결: big digital board > exchange rates | 구체화
 연결: getting quieter > banking on their phones | 이유
 
+== Q141
+1: changed a lot
+2: red piggy bank | take the coins to the bank
+3: paper bankbook | print each deposit | stamp it | super official
+4: visit a branch | lines were long
+5: almost never go to a bank
+6: everything on my phone | transferring money to paying bills | a few seconds
+7: don't even carry a bankbook
+8: way more convenient | kind of miss | filling up that piggy bank
+연결: red piggy bank > take the coins to the bank | 결과
+연결: paper bankbook > print each deposit | 구체화
+연결: visit a branch > lines were long | 결과
+연결: visit a branch > almost never go to a bank | 대조
+연결: everything on my phone > a few seconds | 구체화
+연결: way more convenient > kind of miss | 대조
+
 == Q143
 1: all kinds of hotels | depending on your budget
 2: luxury five-star hotels | international chains
@@ -1714,6 +2658,136 @@
 연결: same building near my office > on different floors | 구체화
 연결: book almost everything through apps > juggling them | 결과
 
+== Q149
+1: from childhood | first haircut | real hair salon
+2: small barber shop | whole new world
+3: smelled like chemicals | hair dryers were buzzing | felt tiny | huge chair | giant mirror
+4: bright purple hair | coolest person ever
+5: big scissors | really nervous
+6: cut my ear by mistake
+7: spun me around | new haircut | grown-up and proud
+연결: first haircut > real hair salon | 위치
+연결: small barber shop > whole new world | 대조
+연결: whole new world > smelled like chemicals | 구체화
+연결: big scissors > really nervous | 결과
+연결: really nervous > cut my ear by mistake | 이유
+연결: new haircut > grown-up and proud | 결과
+
+== Q151
+1: free time | love getting outdoors
+2: Riverside parks | Han River in Seoul
+3: rent bikes | go jogging, have picnics | fried chicken right to the riverbank
+4: seventy percent of the country is mountains | hiking trails | packed on weekends | camping | big trend
+5: camping gear | outdoor stores
+6: head to the beaches | ski resorts
+7: indoor spots | shopping malls, movie theaters, and trendy cafés
+8: no matter the season
+연결: Riverside parks > Han River in Seoul | 위치
+연결: Riverside parks > rent bikes | 구체화
+연결: seventy percent of the country is mountains > hiking trails | 이유
+연결: camping > big trend | 구체화
+연결: love getting outdoors > indoor spots | 대조
+연결: indoor spots > shopping malls, movie theaters, and trendy cafés | 구체화
+
+== Q153
+1: a lot more free time | as a student | busy with work
+2: relentless
+3: early morning | cram school | late at night | heavy backpack
+4: calendar was packed | extra classes | before midterms | barely slept
+5: a few minutes between studying
+6: things are different
+7: mostly my own
+8: choose how to spend it | working out | meeting friends | just relaxing
+9: freedom to choose | biggest change
+연결: a lot more free time > busy with work | 대조
+연결: relentless > cram school | 구체화
+연결: cram school > late at night | 구체화
+연결: calendar was packed > extra classes | 구체화
+연결: a few minutes between studying > mostly my own | 대조
+연결: choose how to spend it > working out | 구체화
+연결: freedom to choose > biggest change | 같은
+
+== Q154
+1: last Saturday | close friend
+2: met downtown | killed some time shopping
+3: jacket I'd been eyeing for weeks
+4: grabbed coffee | new action movie
+5: special effects were mind-blowing | big screen
+6: Italian place nearby
+7: starving | seafood pasta
+8: a couple of beers | favorite scenes
+9: simple day | exactly what I needed
+연결: met downtown > killed some time shopping | 구체화
+연결: new action movie > special effects were mind-blowing | 구체화
+연결: starving > seafood pasta | 결과
+연결: a couple of beers > favorite scenes | 구체화
+연결: simple day > exactly what I needed | 대조
+
+== Q155
+1: two biggest holidays | Seollal | the Lunar New Year | Chuseok | Korean Thanksgiving
+2: marked in red on the calendar | three days off
+3: massive exodus from the cities | heads back to their hometowns
+4: Highway rest stops | completely packed
+5: parents' or grandparents' house | full of relatives
+6: more and more young people | travel abroad | airports get just as crowded
+7: taking a break | spending time with loved ones
+연결: Seollal > the Lunar New Year | 같은
+연결: Chuseok > Korean Thanksgiving | 같은
+연결: massive exodus from the cities > heads back to their hometowns | 이유
+연결: Highway rest stops > completely packed | 구체화
+연결: parents' or grandparents' house > full of relatives | 구체화
+연결: heads back to their hometowns > travel abroad | 대조
+연결: travel abroad > airports get just as crowded | 결과
+
+== Q157
+1: never forget | theme park | Children's Day | about eight
+2: couldn't sleep the night before
+3: packed
+4: giant roller coaster
+5: super long | terrified at first | screamed my head off | loved every second
+6: burgers and fries | biggest ice cream cone
+7: melted all over my hands | happiest kid in the world
+연결: theme park > Children's Day | 구체화
+연결: giant roller coaster > super long | 구체화
+연결: terrified at first > loved every second | 대조
+연결: biggest ice cream cone > melted all over my hands | 결과
+연결: couldn't sleep the night before > happiest kid in the world | 같은
+
+== Q159
+1: see most often | my parents | similar in a lot of ways | total opposites
+2: family-oriented
+3: having everyone over | spoiling their grandkids
+4: really active for their age
+5: go hiking together | golf swing on the balcony
+6: big differences
+7: huge animal lover | her little dog | runs the house | isn't really into pets
+8: enjoys a drink with dinner | never drinks
+9: taste in food
+10: loves meat | prefers seafood
+11: balance each other out
+연결: my parents > similar in a lot of ways | 구체화
+연결: similar in a lot of ways > total opposites | 대조
+연결: family-oriented > spoiling their grandkids | 구체화
+연결: really active for their age > go hiking together | 구체화
+연결: huge animal lover > isn't really into pets | 대조
+연결: enjoys a drink with dinner > never drinks | 대조
+연결: loves meat > prefers seafood | 대조
+
+== Q161
+1: always remember | beach trip | college friends | celebrate our graduation
+2: south coast | rented a cabin | great ocean view
+3: swam, played volleyball | ridiculous number of photos
+4: huge seafood feast | fish, shrimp, squid, and crab
+5: barbecue outside the cabin | stayed up all night | plans for the future
+6: close one chapter of our lives
+7: photo from that trip | on my desk | makes me smile
+연결: beach trip > celebrate our graduation | 이유
+연결: rented a cabin > great ocean view | 구체화
+연결: huge seafood feast > fish, shrimp, squid, and crab | 구체화
+연결: stayed up all night > plans for the future | 구체화
+연결: celebrate our graduation > close one chapter of our lives | 같은
+연결: photo from that trip > on my desk | 위치
+
 == Q162
 1: visited my best friend | Mike | moved to Austin
 2: Friday night | rang his doorbell | no time had passed
@@ -1731,1603 +2805,19 @@
 연결: on his balcony > city skyline | 구체화
 연결: wasn't a fancy trip > our friendship | 대조
 
-== Q202
-1: first phone
-2: basic flip phone | only make calls and send
-3: bulky and heavy | felt like a brick
-4: typing texts on the number | pressing each key three times
-6: smartphone | thin and light | use it to pay
-7: phone isn't just a phone | moved into apps
-8: sometimes miss how simple | old phone
-연결: basic flip phone > smartphone | 대조
-연결: phone isn't just a phone > moved into apps | 이유
-
-== Q203
-1: people use their phones | changed | phones
-2: people mostly used their phones | search for things or read
-3: Mobile data | slower | subway
-4: friends asking me to stop | playing videos
-6: 5G and free Wi-Fi everywhere | people stream shows and play | lots of people
-7: become our main screen | internet got fast and cheap
-8: miss reading a real book
-연결: people mostly used their phones > 5G and free Wi-Fi everywhere | 대조
-연결: phones > internet got fast and cheap | 이유
-
-== Q204
-1: technology | changed
-2: bulky TV in the living | room
-3: watch shows exactly | aired
-4: fighting with my sister over | remote every evening
-6: thin | smart | stream any show whenever
-7: watch on our own schedule | streaming services took over
-8: families rarely watch TV together
-연결: bulky TV in the living > thin | 대조
-연결: watch on our own schedule > streaming services took over | 이유
-
-== Q205
-1: hottest technology these days | definitely AI assistants
-2: AI speakers | clunky
-3: speak slowly | they'd still misunderstand you half
-4: asking our speaker | weather and getting a random
-6: hold a natural conversation | summarize long documents in seconds | built into our phones
-7: actually helps at work | finally understands what we mean
-8: people rely | little too
-연결: AI speakers > hold a natural conversation | 대조
-연결: actually helps at work > finally understands what we mean | 이유
-
-== Q206
-1: first experience with the internet | elementary school | internet
-2: dial-up connection on a bulky | desktop computer
-3: modem made a loud screeching | noise | pages load
-4: mom yelling at me not | pick up the phone
-6: always | finish typing
-7: speed | moved to smartphones and fast | wireless networks
-8: every new website felt | little adventure
-연결: dial-up connection on a bulky > internet | 대조
-연결: speed > moved to smartphones and fast | 이유
-
-== Q207
-1: free | completely different
-2: straight from school to cram | school
-3: weekends | calendar
-4: reading comics on my flip | phone under the desk during
-6: work and on weekends | mostly my own | work out
-7: freedom to choose | own schedule
-8: sometimes miss having my friends | around me all day
-연결: straight from school to cram > work and on weekends | 대조
-연결: freedom to choose > own schedule | 이유
-
-== Q208
-1: recycling | collected
-2: no real pickup system
-3: Empty bottles | local junk dealer
-4: tying up stacks of newspapers | string and dragging
-6: Recycling trucks come | gate of our apartment complex | sorted into color-coded bins
-7: collection became an organized system | government made sorting mandatory
-8: old junk dealer's cart | charming
-연결: no real pickup system > Recycling trucks come | 대조
-연결: collection became an organized system > government made sorting mandatory | 이유
-
-== Q209
-1: People's attitude toward recycling | changed a lot over | people
-2: people didn't care | many just threw everything into
-3: Notices at apartment buildings politely | said
-4: neighbor tossing glass bottles into | regular trash without a second
-6: violations | kids know how to peel | labels off plastic bottles
-7: seriously people take | afraid of fines
-8: people still get confused | complicated rules
-연결: seriously people take > people | 이유
-
-== Q210
-1: people prepare for their careers | changed a lot compared
-2: people focused on building up | specs | scores
-3: strong paper résumé | enough to get an interview
-4: older cousin carrying a planner | counted down the days
-6: Companies want to see | actually | people build online portfolios
-7: focus on real skills | companies care more about results
-8: stressful | always something more to learn
-연결: people focused on building up > Companies want to see | 대조
-연결: focus on real skills > companies care more about results | 이유
-
-== Q211
-1: interested in the consumer electronics | industry
-2: smart features | gimmick | smart
-3: thinner | looked like black boxes | thin
-4: dad trying to use | voice remote and giving up
-6: roll up | appliances connect to an app | use AI to learn
-7: become | better
-8: almost too many features | keep up
-연결: smart features > thin | 대조
-연결: smart > better | 이유
-
-== Q212
-1: people stay healthy | changed a lot over
-2: exercise usually meant group calisthenics | school or work
-3: People only | doctor
-4: dad doing morning stretches | yard with a radio playing
-6: People track their steps | heart rate with smartwatches | regular checkups
-7: people take care of themselves | problems start | health information online
-8: people get a little too | obsessed with the numbers
-연결: exercise usually meant group calisthenics > People track their steps | 대조
-연결: people take care of themselves > health information online | 이유
-
-== Q213
-1: Korea | changed a lot over
-2: carried cash and a plastic | card everywhere | everywhere
-3: restaurants | servers taking orders | servers
-4: digging through my wallet | coins at a bus stop
-6: pay for almost | phone | many restaurants use kiosks instead
-7: digital daily life | become | smartphones and fast internet
-8: older people sometimes struggle | keep up
-연결: carried cash and a plastic > pay for almost | 대조
-연결: digital daily life > smartphones and fast internet | 이유
-
-== Q214
-1: Banks | changed | bank
-2: mom took | bank whenever my red piggy | piggy bank
-3: paper bankbook | teller printed each deposit into | visit a branch
-4: getting | bankbook stamped felt super official
-5: almost never
-6: transfer money and pay bills | banking app
-7: only takes a few seconds | don't even carry a bankbook
-8: excitement of filling up
-연결: mom took > almost never | 대조
-연결: transfer money and pay bills > only takes a few seconds | 결과
-
-== Q215
-1: appointment I still remember | childhood | salon
-2: dad always took | small barber shop
-3: call a week ahead | sat in a huge chair | front of a giant mirror
-4: felt like a whole new | world
-5: book my haircuts | app in a few taps
-6: pick my stylist and see | photos of her work
-7: reminder the day | never forget
-8: grown-up I felt walking out
-연결: dad always took > book my haircuts | 대조
-연결: pick my stylist and see > reminder the day | 결과
-
-== Q216
-1: Transportation | changed dramatically
-2: family visited my grandparents | old train
-3: trip took almost five hours | dad drove instead | mom held a big paper
-4: trips felt like they lasted
-5: take the KTX bullet train
-6: scan the ticket | phone at the gate
-7: same trip takes about half
-8: eating boiled eggs | snack cart on the old
-연결: family visited my grandparents > take the KTX bullet train | 대조
-연결: scan the ticket > same trip takes about half | 결과
-
-== Q217
-1: Eating out | changed
-2: family went out to eat | maybe once a month
-3: always went to the same | small barbecue place | Western-style pork cutlet
-4: eating out felt | real event
-5: eat out several times | week
-6: Many restaurants | kiosks or tablets instead
-7: try food from all over | world without leaving my city
-8: special eating out used | feel
-연결: family went out to eat > eat out several times | 대조
-연결: Many restaurants > try food from all over | 결과
-
-== Q218
-1: Delivery food | changed completely over the years | delivery
-2: delivery meant calling a Chinese | restaurant or a pizza place
-3: kept a pile of paper | menus on the fridge | explain your address over
-4: ordering jajangmyeon felt | treat
-5: order almost | delivery app
-6: address and payment | saved
-7: food from almost any restaurant | town
-8: days
-연결: delivery meant calling a Chinese > order almost | 대조
-연결: address and payment > food from almost any restaurant | 결과
-
-== Q219
-1: restaurant I remember | childhood
-2: family went there to celebrate | good grades or birthdays
-3: Every table | round grill in the middle | sat in a wobbly old
-4: sizzling sound meant something good | happened
-5: love barbecue places | days I'm the one grilling | barbecue places
-6: smoke vents over every table
-7: clothes don't even smell afterward
-8: high chair | wobbly high chair | dad's tiny pieces of meat
-연결: family went there to celebrate > love barbecue places | 대조
-연결: barbecue places > clothes don't even smell afterward | 결과
-
-== Q220
-1: people buy groceries | changed completely over the past
-2: mom went to the traditional | market almost every day | market
-3: bargained with the vendors | helped carry heavy plastic bags | home
-4: noisy | vendors
-5: grocery shopping online
-6: order | midnight
-7: Prices | easy to compare
-8: free snacks from the market
-연결: mom went to the traditional > grocery shopping online | 대조
-연결: order > Prices | 결과
-
-== Q221
-1: Recycling | different
-2: school | paper collection day once
-3: tied up old newspapers | string and dragged | empty bottles
-4: felt more like a school | event
-5: sort everything at home into | plastic
-6: rinse every container and take | down to the collection area
-7: habit | only takes a few minutes
-8: competing with my classmates | bring the biggest stack
-연결: school > sort everything at home into | 대조
-연결: rinse every container and take > habit | 결과
-
-== Q222
-1: Gatherings | changed
-2: family events | held at someone's home
-3: Relatives crowded into the living | room for things like first | moms cooked for days
-4: house | loud and messy
-5: events at restaurants | hotels
-6: People send mobile invitations | order catered food
-7: easier for the hosts | nobody
-8: filling the whole apartment
-연결: family events > events at restaurants | 대조
-연결: People send mobile invitations > easier for the hosts | 결과
-
-== Q223
-1: Ideas about health and exercise | changed
-2: being healthy simply meant not | being sick
-3: parents only | doctor | exercise meant doing calisthenics
-4: working out | only
-5: checkup every year | gym three times a week
-6: track my sleep and steps | smartwatch
-7: feel like I'm in control | own health
-8: simple | nobody counted calories
-연결: being healthy simply meant not > checkup every year | 대조
-연결: track my sleep and steps > feel like I'm in control | 결과
-
-== Q224
-1: changed | first joined
-2: place | rusty barbells and old machines
-3: signed in on a paper | sheet at the front desk | only screen
-4: felt more like a basement
-5: scan a QR code | phone
-6: treadmills | touchscreens
-7: bright and clean
-8: old owner | used to cheer
-연결: place > scan a QR code | 대조
-
-== Q225
-1: people use the internet | depends on their age
-2: Young people | Older people
-3: use the internet every day | especially for messaging
-5: online all day
-6: parents
-7: Young people pick up new | apps in minutes
-8: try to help my parents | whenever they get stuck | know how confusing
-9: internet helps everyone | long as we look out
-연결: Young people > Young people pick up new | 대조
-연결: try to help my parents > know how confusing | 이유
-
-== Q226
-1: plenty of chain restaurants | local places | different
-3: try hard to keep | customers happy
-5: Chains | great for consistency
-6: example | hurry
-8: prefer local spots on weekends | charm | owners remember
-9: chains win on convenience | local spots win on charm
-연결: prefer local spots on weekends > charm | 이유
-
-== Q227
-1: Gatherings in small towns | big cities | small towns
-2: cities
-3: festivals | parties
-5: announcements come over the village
-6: grandmother's village | party
-7: organized through group chats
-8: small-town style better | feels warmer and more personal
-9: city gatherings | easier to plan
-연결: small towns > cities | 대조
-연결: small-town style better > feels warmer and more personal | 이유
-
-== Q228
-1: Different generations | different views
-2: parents
-3: care about health
-5: being healthy simply meant not
-6: thought a little extra weight | sign of good health
-7: generation thinks being healthy means | being fit
-8: think my generation's view | better | take care of ourselves
-9: being happy and well-fed matters
-연결: parents > generation thinks being healthy means | 대조
-연결: think my generation's view > take care of ourselves | 이유
-
-== Q229
-1: people I see most often | parents
-3: family-oriented and really active | hiking together every weekend | both
-5: huge animal lover | little dog basically runs
-6: dad enjoys a drink | dinner
-7: taste in food | different
-8: think I'm a mix | love dogs like my mom | love meat like my dad
-9: Somehow | balance each other out perfectly
-연결: huge animal lover > taste in food | 대조
-연결: think I'm a mix > love dogs like my mom | 이유
-
-== Q230
-1: worst problem | phone
-2: waiting for a call | first job offer
-3: battery dropped to two percent | turned my phone off
-4: course | that's exactly | called
-5: borrowed a charger | café nearby | heart pounding
-6: told | almost screamed
-7: carry a portable charger
-연결: battery dropped to two percent > course | 결과
-연결: borrowed a charger > told | 결과
-
-== Q231
-1: memorable phone call I've ever | first job offer
-2: waiting for the company | call me with the results
-3: battery dropped to two percent | turned my phone off
-4: that's exactly | HR manager tried to call
-5: rushed into a café | charge my phone | called
-6: said I got the job | called my parents
-7: keep my phone charged | important calls
-연결: battery dropped to two percent > that's exactly | 결과
-연결: rushed into a café > said I got the job | 결과
-
-== Q232
-1: rely on my smartphone | gotten me into trouble
-2: meet a colleague downtown
-3: GPS drained my battery | phone died
-4: couldn't pay | check the map
-5: asked a convenience store clerk | let me charge my phone | sent my colleague a quick
-6: thirty minutes late | luckily
-7: download offline maps
-연결: GPS drained my battery > couldn't pay | 결과
-연결: asked a convenience store clerk > thirty minutes late | 결과
-
-== Q233
-1: once | stressful problem with my banking
-2: paying my rent | lunch break
-3: app froze in the middle | transfer
-4: almost all my money | month
-5: called the bank's customer center | sent them screenshots of both | transfers
-6: canceled the duplicate transfer within | hour
-7: take a screenshot | hit send
-연결: app froze in the middle > almost all my money | 결과
-연결: called the bank's customer center > canceled the duplicate transfer within | 결과
-
-== Q234
-1: few problems with YouTube | favorite website
-2: following a cooking video | making dinner
-3: two unskippable ads popped up | middle
-4: hands | covered in flour
-5: tried an ad blocker | searched online for other fixes
-6: worked | gave in and signed up
-7: download recipe videos | start cooking
-연결: two unskippable ads popped up > hands | 결과
-연결: tried an ad blocker > worked | 결과
-
-== Q235
-1: appointment I'll never forget | dental clinic last month
-2: going in for a regular | cleaning
-3: receptionist said | no appointment under my name
-4: taken half a day off | work
-5: showed her the confirmation text | phone | found out the booking app
-6: dentist squeezed | clinic even gave
-7: keep my confirmation texts
-연결: receptionist said > taken half a day off | 결과
-연결: showed her the confirmation text > dentist squeezed | 결과
-
-== Q236
-1: worst transportation problem | during a holiday trip
-3: highway turned completely bumper-to-bumper
-4: one-hour drive | turning into a three-hour nightmare
-5: pulled into a rest area | mom gave me some motion | sickness medicine
-6: finally arrived | exhausted
-7: leaves at dawn
-연결: highway turned completely bumper-to-bumper > one-hour drive | 결과
-연결: pulled into a rest area > finally arrived | 결과
-
-== Q237
-1: worst problem | furniture | sofa
-2: having some friends over | dinner
-3: someone knocked over a full | glass of red wine
-4: almost brand-new
-5: blotted it with paper towels | sprayed some stain remover | scrubbed it for almost
-6: stain wouldn't come out | called a professional cleaning service
-7: keep a washable cover
-연결: someone knocked over a full > sofa | 결과
-연결: blotted it with paper towels > stain wouldn't come out | 결과
-
-== Q238
-1: embarrassing recycling problem | first moved into my apartment
-2: figuring out the rules
-3: trash bag showed up | front of my door
-4: mixed plastic bottles | plastic wrap
-5: opened the bag and sorted | piece by piece | printed out the recycling guidelines
-6: collected the next week | neighbors stopped giving me looks
-7: check the rules | not sure
-연결: trash bag showed up > mixed plastic bottles | 결과
-연결: opened the bag and sorted > collected the next week | 결과
-
-== Q239
-1: memorable recycling experience | milk cartons | carton
-2: reading the notice board | apartment building
-3: realized | throwing away milk cartons
-4: notice said cartons | rinsed
-5: started rinsing and flattening every | that's how I found out | community center gives
-6: took me two months | save them up
-7: rinse my cartons
-연결: realized > notice said cartons | 결과
-연결: started rinsing and flattening every > took me two months | 결과
-
-== Q240
-1: product in this industry | fell short of expectations
-2: living with my parents
-3: new robot vacuum started spinning | circles in the middle
-4: paid a lot of money
-5: called the service center | said the early models | weren't very smart
-6: kept getting stuck in corners | shoved it in the closet
-7: read real user reviews | buying new gadgets
-연결: new robot vacuum started spinning > paid a lot of money | 결과
-연결: called the service center > kept getting stuck in corners | 결과
-
-== Q241
-1: Health problems | happen to anyone
-2: walking along the river | staring at my phone | walk
-3: stepped on an uneven spot | twisted my ankle badly
-4: barely put any weight
-5: orthopedic clinic nearby | luckily | sprain
-6: wore a compression bandage | used pain-relief patches
-7: put my phone
-연결: stepped on an uneven spot > barely put any weight | 결과
-연결: orthopedic clinic nearby > wore a compression bandage | 결과
-
-== Q242
-1: food experience I'll never forget | dinner
-2: starving | long day at work
-3: stomach started cramping | wolfed down a huge bowl
-4: fever | felt dizzy
-5: rushed to the pharmacy | medicine | spent the whole night lying
-6: felt better the next day | couldn't eat anything spicy
-7: slow down
-연결: stomach started cramping > fever | 결과
-연결: rushed to the pharmacy > felt better the next day | 결과
-
-== Q243
-1: extreme weather I've experienced | powerful typhoon last year
-2: getting ready for bed
-3: emergency alerts went off | phone
-4: wind | strong
-5: taped up the windows | filled the bathtub with water | case the power went out
-6: river near my place overflowed | subway shut down | home
-7: keep an emergency kit
-연결: emergency alerts went off > wind | 결과
-연결: taped up the windows > river near my place overflowed | 결과
-
-== Q244
-1: earliest memories of Korea's nature | seeing Seoraksan Mountain
-2: eight
-3: parents took | fall
-4: took a cable car up | pressed my face against
-5: standing at the top | seeing rocky peaks rolling
-6: only seen mountains | textbook
-7: down | legs
-8: whenever I see fall leaves | think
-연결: took a cable car up > standing at the top | 구체화
-
-== Q245
-1: favorite place as a kid | famous beach on the south
-2: seven
-3: family went there almost every | summer
-4: spent hours building sandcastles | little red bucket and collecting
-5: finding a huge conch shell | holding it to my ear
-6: evenings | ate grilled seafood
-7: year | sunburned
-8: summers | happiest memories
-연결: spent hours building sandcastles > finding a huge conch shell | 구체화
-
-== Q246
-1: holiday memory I'll never forget | going to a theme park | park
-2: eight
-3: excited | couldn't sleep the night
-4: packed
-5: moment we started dropping | screamed my head off
-6: lunch | burgers and fries
-7: melted all over my hands | heat
-8: Children's Day still feels | little special
-연결: park > moment we started dropping | 구체화
-
-== Q247
-1: family visited my grandmother's house | countryside every holiday
-2: nine
-3: remember one visit in particular | Grandma
-4: cousins and I spent | afternoon catching tadpoles | cousins
-5: sleeping on the warm floor
-6: Grandma kept sneaking us sweet | rice cakes
-7: terrible indigestion | drive to the only pharmacy
-8: miss my grandma's cooking
-연결: cousins and I spent > sleeping on the warm floor | 구체화
-
-== Q248
-1: started eating healthy | goes back to my childhood
-3: friends ate instant noodles | snacks
-4: mom packed lunch boxes | vegetables
-5: let me help | spinach side dishes on weekends
-6: complained | hardly ever got sick
-7: moved out and lived | convenience store food
-8: finally understand why | strict about food
-연결: mom packed lunch boxes > let me help | 구체화
-
-== Q249
-1: recent holiday | Chuseok
-2: drove to my grandmother's house | countryside
-3: songpyeon rice cakes together around | kitchen table
-4: Mine looked terrible | grandma said they tasted
-5: held a small memorial service | ancestors
-6: ate way too | especially the pancakes my aunt
-8: quiet holiday
-연결: songpyeon rice cakes together around > Mine looked terrible | 구체화
-연결: held a small memorial service > ate way too | 구체화
-
-== Q250
-1: last | free
-2: met downtown
-3: shopping | finally bought a jacket
-4: sale | felt really lucky
-5: watched a new action movie | theater
-6: special effects | mind-blowing on the big screen
-8: simple day
-연결: shopping > sale | 구체화
-연결: watched a new action movie > special effects | 구체화
-
-== Q251
-1: Last weekend | spent the whole Saturday
-2: planned a full day out
-3: grabbed tacos from a food | truck that's
-4: good | each ordered seconds
-5: wandered around a vintage market | downtown
-6: ended up buying an old | wooden desk clock
-8: such a simple day
-연결: grabbed tacos from a food > good | 구체화
-연결: wandered around a vintage market > ended up buying an old | 구체화
-
-== Q252
-1: last time I stayed | hotel
-2: stayed at a beachside resort | Gangneung with my sister
-3: checked | opened the curtains
-4: room | big balcony right over
-5: swam in the rooftop pool | massages at the spa | pool
-6: high up
-8: didn't | productive
-연결: checked > room | 구체화
-연결: swam in the rooftop pool > pool | 구체화
-
-== Q253
-1: memorable trips in nature | family trip to the east
-2: rented a little cabin | beach
-3: woke up to the sound | waves and walked along
-4: water | clear blue
-5: swimming and hiked a short | trail with an amazing view
-6: see the whole coastline
-8: ate outside | watching the sunset
-연결: woke up to the sound > water | 구체화
-연결: swimming and hiked a short > see the whole coastline | 구체화
-
-== Q254
-1: last | international restaurant
-2: Japanese restaurant near the station | coworkers
-3: ordered sushi and shrimp tempura | tempura
-4: crispy and juicy
-5: chef brought out a plate | fresh salmon
-6: melted in my mouth
-8: little pricey
-연결: ordered sushi and shrimp tempura > tempura | 구체화
-연결: chef brought out a plate > melted in my mouth | 구체화
-
-== Q255
-1: last time I ordered delivery | last night
-2: home from work way too | tired to cook
-3: opened a delivery app | ordered fried chicken
-4: That's my ultimate comfort food
-5: showed up ten minutes earlier | app said
-6: hot and super crispy | threw in a free
-8: lazy night
-연결: opened a delivery app > That's my ultimate comfort food | 구체화
-연결: showed up ten minutes earlier > hot and super crispy | 구체화
-
-== Q256
-1: last time I ate | healthy
-2: salad place near my office | two coworkers
-3: ordered a salad box | grilled chicken
-4: surprisingly filling | dressing
-5: shared a plate of steamed | sweet potatoes
-6: coworker said | first time trying quinoa
-8: felt light and focused | afternoon
-연결: ordered a salad box > surprisingly filling | 구체화
-연결: shared a plate of steamed > coworker said | 구체화
-
-== Q257
-1: gathering I remember well | neighborhood festival in my area
-2: whole apartment complex gathered | park next door
-3: set up food stalls | rice cakes
-4: tickets to every family
-5: talent show | group of grandmothers
-6: kids | cheering and clapping along
-8: great chance to meet | neighbors
-연결: talent show > kids | 구체화
-
-== Q258
-1: holiday party | recently
-2: eight of us got together
-3: dinner at a nice Japanese | restaurant and shared a huge
-4: super fresh
-5: friend's place with a Christmas | tree covered in string lights
-6: exchanged gifts and played board | games
-8: blast
-연결: dinner at a nice Japanese > super fresh | 구체화
-연결: friend's place with a Christmas > exchanged gifts and played board | 구체화
-
-== Q259
-1: Yesterday | typical day for me online
-2: online from morning to night
-3: checked the news headlines | weather the second I woke
-4: replied to messages | subway
-5: ordered some vitamins online during | lunch break and paid
-6: only took a few taps
-8: stayed up way too late
-연결: checked the news headlines > replied to messages | 구체화
-연결: ordered some vitamins online during > only took a few taps | 구체화
-
-== Q260
-1: Koreans love spending their free | outdoors
-2: mountains | seventy percent of the country
-3: weekends | trails
-4: hike | people grab rice wine
-5: riverside parks
-6: People bike | picnics along the water
-7: summer | everyone heads to the beach
-8: hiking with my parents | once a month
-연결: mountains > weekends | 구체화
-연결: riverside parks > People bike | 구체화
-
-== Q261
-1: people in Korea | want to get out
-2: campsite | camping
-3: You'll see families setting up | big tents and grilling meat
-4: set up
-5: café with a view
-6: People drive out | countryside just to sit
-7: spring | flower festivals
-8: café person | camping with friends a couple
-연결: campsite > You'll see families setting up | 구체화
-연결: café with a view > People drive out | 구체화
-
-== Q262
-1: people in Korea | free
-2: Han River parks in Seoul
-3: People rent bikes | jogging
-4: order fried chicken | riverbank
-5: trendy café or shopping mall
-6: rainy days | malls
-7: summer | people head to the beaches
-8: favorite spot | riverside park near my place
-연결: Han River parks in Seoul > People rent bikes | 구체화
-연결: trendy café or shopping mall > rainy days | 구체화
-
-== Q263
-1: holidays | people in Korea usually head
-2: hometowns | especially on Chuseok and Lunar
-3: massive exodus from the cities | highway rest stops get completely
-4: families gather at their parents
-5: airport | young people travel abroad instead
-6: Places like Japan and Vietnam | especially popular
-7: shorter holidays | people go to amusement parks
-8: visit my grandmother first | take a short trip
-연결: hometowns > massive exodus from the cities | 구체화
-연결: airport > Places like Japan and Vietnam | 구체화
-
-== Q264
-1: area | people
-2: rented party room
-3: book one for a few | hours
-4: especially popular for birthdays | year-end parties
-5: barbecue restaurants and bars near | station
-6: Coworkers | staff dinners
-8: spring and fall
-9: prefer party rooms | loud as you want
-연결: rented party room > book one for a few | 구체화
-연결: barbecue restaurants and bars near > Coworkers | 구체화
-
-== Q265
-1: use lots of gadgets | every day
-2: smartphone
-3: basically my command center | moment I wake up
-4: use it to check | work schedule | work
-5: replaces | many other things
-6: open my apartment door | app and pay
-7: use it to join video
-8: honestly can't imagine a single | day without
-연결: replaces > open my apartment door | 구체화
-
-== Q266
-1: lots of websites I visit | stands out as my favorite
-2: YouTube
-3: subscribed to tons of channels | notification whenever there's a new
-4: use it almost every day | subway
-5: every mood
-6: watch online lectures | want to learn
-7: recommendations | spot-on
-8: become my main source | both entertainment and information
-연결: every mood > watch online lectures | 구체화
-
-== Q267
-1: watch lots of different videos | online
-2: mukbang videos | people eat huge amounts
-3: weirdly satisfying to watch | especially late at night
-4: watch them on YouTube | scroll through short-form videos
-5: relaxing | long day
-6: favorite creators finished ten bowls | spicy noodles in one sitting
-7: Besides | watch news clips and music
-8: YouTube feed | basically half food and half
-연결: relaxing > favorite creators finished ten bowls | 구체화
-
-== Q268
-1: lots of restaurants near | home
-2: small pork barbecue restaurant | five-minute walk from my place
-3: cozy | only about ten tables
-4: grill the meat | table over charcoal
-5: pork belly | thick
-6: owner always brings out free | steamed eggs
-7: gets packed on Friday nights | weekdays
-8: go-to place whenever friends visit | neighborhood
-연결: pork belly > owner always brings out free | 구체화
-
-== Q269
-1: order take-out quite a bit | favorite place
-2: Burger King drive-thru near | home
-3: open late | grab my food without
-4: always get the Whopper combo | onion rings
-5: fast and the food always | tastes the same
-6: busy weeknights | order on the app
-7: app-only coupons | cheap
-8: lifesaver | don't
-연결: fast and the food always > busy weeknights | 구체화
-
-== Q270
-1: phone | lots of great features
-2: camera
-3: takes amazing photos | night
-4: portrait mode | makes everyday photos look professional
-5: capture moments the second | happen
-6: last month | took a photo
-7: use it to scan documents | translate menus
-8: feature I use every single
-연결: capture moments the second > last month | 구체화
-
-== Q271
-1: fashion style | casual and practical
-2: comfortable
-3: simple clothes | suit the weather
-4: wearing jeans | gray hoodie
-5: move around freely all day
-6: work at my desk | run errands
-7: dress up for special occasions | weddings
-8: closet | full of basics
-연결: move around freely all day > work at my desk | 구체화
-
-== Q272
-1: person I see most often | best friend | friend
-2: reliable
-3: met in college | live just two subway stops
-4: He's tall | always wears glasses
-5: always shows up | need help
-6: moved into my apartment | spent his whole weekend helping
-7: meet up almost every week | dinner or a game
-8: feels more like family
-연결: always shows up > moved into my apartment | 구체화
-
-== Q273
-1: know a few healthy people | person really stands out
-3: She's in her sixties | energy
-4: cooks almost everything at home | eats lots of vegetables
-5: consistent
-6: goes hiking every weekend | rain or shine
-7: doesn't follow any diet trends | she's hardly ever sick
-8: she's my role model | comes to health
-연결: consistent > goes hiking every weekend | 구체화
-
-== Q274
-1: many famous companies | industry
-2: Samsung
-3: founded in 1938 | believe it or not
-4: entered the electronics market | late 1960s with pretty basic
-5: grew into a global brand
-6: its phones | memory chips
-7: biggest employers in Korea
-8: almost every home in Korea | least one Samsung product
-연결: grew into a global brand > its phones | 구체화
-
-== Q275
-1: Young people in Korea | clear list of dream companies
-2: big tech firms like Naver | Kakao
-3: Along with conglomerates like Samsung | Hyundai
-4: offer great salaries | benefits
-5: flexible culture | remote work and casual dress
-6: friend of mine at Naver | works from home twice
-7: Wearing one of their ID | badges
-8: many young people spend years | preparing for their hiring tests
-연결: flexible culture > friend of mine at Naver | 구체화
-
-== Q276
-1: few grocery stores | neighborhood
-2: big supermarket across | park
-3: bright and spacious | huge fresh produce section
-4: organic corner with things | brown rice
-5: fresh and reasonably priced
-6: Sunday evenings | put half-price stickers on vegetables
-7: open | midnight
-8: healthy grocery shopping
-연결: fresh and reasonably priced > Sunday evenings | 구체화
-
-== Q277
-1: think phone overuse among young | people
-2: many teenagers just can't put | phones down | phones
-3: causes health problems like bad | eyesight and neck pain
-4: recently saw a news report | saying some teenagers spend
-5: schools now collect phones | morning and give
-6: put my phone in another | room
-7: great tools
-연결: many teenagers just can't put > recently saw a news report | 구체화
-연결: schools now collect phones > put my phone in another | 구체화
-
-== Q278
-1: People | lots of concerns | internet
-2: anyone | fake video or photo
-3: false stories spread faster | truth on social media
-4: once saw a video | famous actor promoting an investment
-5: platforms | starting to label AI-made content
-6: always check whether a story | comes from a trusted news
-7: amazing
-연결: anyone > once saw a video | 구체화
-연결: platforms > always check whether a story | 구체화
-
-== Q279
-1: Technology | changed the way people spend
-2: streaming services and delivery apps | movie night and a full
-3: convenient and saves money
-4: friends now spend whole weekends | home
-5: people worry | spending more time alone
-6: try to spend one night | day out every weekend
-7: technology should give | choices
-연결: streaming services and delivery apps > friends now spend whole weekends | 구체화
-연결: people worry > try to spend one night | 구체화
-
-== Q280
-1: People in Korea put | huge amount of effort into
-2: job market | competitive
-3: many people feel | good job decides the rest
-4: you'll see students carrying planners | count down the days
-5: many students | internships
-6: earned a cloud certification | six-month internship
-7: effort pays off | people should also take care
-연결: job market > you'll see students carrying planners | 구체화
-연결: many students > earned a cloud certification | 구체화
-
-== Q281
-1: consumer electronics industry brings huge | benefits to Korea | industry
-2: don't | many natural resources
-3: creates a ton of well-paying | jobs
-4: whole cities | Suwon and Gumi
-5: many young people dream | working in this field
-6: feel proud | see Korean phones and TVs
-7: done wonders for our economy
-연결: don't > whole cities | 구체화
-연결: many young people dream > feel proud | 구체화
-
-== Q282
-1: Many restaurants in Korea | changing their menus | people
-2: working out and watching
-3: younger customers care about calories | protein
-4: many places now put big | numbers on their menus
-5: restaurants even offer brown rice | or half portions of noodles
-6: always check the calories | order lunch
-7: trend | great
-연결: people > many places now put big | 구체화
-연결: restaurants even offer brown rice > always check the calories | 구체화
-
-== Q283
-1: Take-out and delivery places | jumping on the healthy food
-2: busy office workers want quick | meals
-3: delivery apps make it easy | compare calories and ingredients
-4: easily order chicken breast | brown rice lunch boxes
-5: salad delivery places | popping up all over office
-6: order a salad box | least twice a week
-7: busy people | eat well
-연결: busy office workers want quick > easily order chicken breast | 구체화
-연결: salad delivery places > order a salad box | 구체화
-
-== Q284
-1: people plan a gathering | often disagree
-2: people wanted a fancy venue | others thought
-3: not everyone drinks | people argued about whether
-4: planning meeting | coworker said we should rent
-5: compromised on a cheaper party | room and better food
-6: suggested a vote | group chat
-7: listen to everyone and find | middle ground
-연결: people wanted a fancy venue > planning meeting | 구체화
-연결: compromised on a cheaper party > suggested a vote | 구체화
-
-== Q285
-1: People | few concerns about gatherings | drinking
-2: Korea
-3: people sometimes feel pressured | keep drinking
-4: party last year | few people got pretty wasted
-5: noise | fights
-6: drink moderately and make sure | everyone gets home safely
-7: gatherings should | fun for everyone
-연결: Korea > party last year | 구체화
-연결: noise > drink moderately and make sure | 구체화
-
-== Q286
-1: Holidays | people in Korea
-2: traffic | exhausting
-3: holiday costs keep going up | gifts to food
-4: nice box of fruit | relatives
-5: young people also complain | relatives asking annoying questions
-6: travel a day early | set a budget for gifts
-7: worth it to see | whole family together
-연결: traffic > nice box of fruit | 구체화
-연결: young people also complain > travel a day early | 구체화
-
-== Q287
-1: Korea's relationship with Japan | ups and downs
-2: people | traveling back and forth
-3: two governments | working together
-4: few years ago | people boycotted Japanese products
-5: Japanese snacks and anime | hugely popular here again
-6: Osaka twice in the last | two years
-7: history still matters | people-to-people ties
-연결: people > few years ago | 구체화
-연결: Japanese snacks and anime > Osaka twice in the last | 구체화
-
-== Q288
-1: tech story | people talking
-2: hackers stole SIM card data | millions of customers
-3: People lined up for hours | phone stores to get free
-4: people worried criminals | copy their phone numbers
-5: lots of customers switched | other carriers
-6: talking about how safe | personal data
-7: tech companies | take security much more seriously
-연결: hackers stole SIM card data > People lined up for hours | 구체화
-연결: hackers stole SIM card data > lots of customers switched | 결과
-
-== Q289
-1: Recycling | news
-2: government | planned to ban plastic straws
-3: Café owners | already stocked up on paper
-4: affected almost everyone | drinks coffee
-5: environmental groups slammed the decision | cafés kept using paper straws
-6: arguing about whether | call
-7: government should make clear rules | stick
-연결: government > Café owners | 구체화
-연결: government > environmental groups slammed the decision | 결과
-
-== Q290
-1: recent environmental story I saw | mountains of plastic waste
-2: amount of plastic from delivery | containers
-3: Recycling centers can't handle | ends up being burned or
-4: almost everyone orders delivery | people felt a little guilty
-5: delivery apps added a button
-6: discussing whether reusable containers | catch
-7: small habits like skipping plastic | utensils
-연결: amount of plastic from delivery > Recycling centers can't handle | 구체화
-연결: amount of plastic from delivery > delivery apps added a button | 결과
-
-== Q291
-1: pay attention to food safety | news | food
-2: dozens of people | sick
-3: chain pulled the onions | its menu in many states
-4: huge chain | millions of people eat
-5: Korean news also checked whether | local restaurants
-6: talking about how safe fast
-7: restaurants need stricter checks | should all pay attention
-연결: dozens of people > chain pulled the onions | 구체화
-연결: dozens of people > Korean news also checked whether | 결과
-
-== Q292
-1: Health issues | over the news lately
-2: temperatures hit close to forty | degrees last summer
-3: Many | elderly people and outdoor workers
-4: showed how dangerous extreme heat
-5: government sent emergency alerts | opened cooling shelters in community
-6: discussing how to protect people | work outside
-7: need to check on older | neighbors during heat waves
-연결: temperatures hit close to forty > Many | 구체화
-연결: temperatures hit close to forty > government sent emergency alerts | 결과
-
-== Q293
-1: health-related event | shocked a lot of people
-2: thousands of trainee doctors walked | out to protest a plan
-3: emergency rooms couldn't take new | patients
-4: almost everyone knew someone | trouble getting treatment
-5: government and doctors negotiated | months
-6: arguing
-7: first
-연결: thousands of trainee doctors walked > emergency rooms couldn't take new | 구체화
-연결: thousands of trainee doctors walked > government and doctors negotiated | 결과
-
-== Q294
-1: historical event between Korea | its neighbors | Korea
-2: fighting in the Korean War | stopped
-3: only a ceasefire | not a peace treaty | peace
-4: technically at war
-5: peninsula stayed divided | millions of families
-6: debating how to bring lasting
-7: understanding this history helps explain | relationships with all our neighbors
-연결: fighting in the Korean War > only a ceasefire | 구체화
-연결: fighting in the Korean War > peninsula stayed divided | 결과
-
-== Q295
-1: Besides making calls | use my phone for basically | phone
-2: second I wake up
-3: check the weather | schedule for the day
-4: pay for the subway | scroll through the news
-5: lunch | use it to pay
-6: use it to order groceries | pay bills
-7: weekends | camera and my map
-8: remote control for my whole
-연결: check the weather > pay for the subway | 결과
-연결: pay for the subway > lunch | 구체화
-
-== Q296
-1: don't | many calls
-2: evening | walking home from the station
-3: call my parents | chat for about twenty or
-4: catch up with one or | two close friends
-5: Sometimes | dishes with my phone wedged
-6: check my messages and reply | missed
-7: work | mostly use messenger apps instead
-8: evening calls | nice way to unwind
-연결: call my parents > catch up with one or | 결과
-연결: catch up with one or > Sometimes | 구체화
-
-== Q297
-1: basically online all day
-2: second I wake up
-3: check the news headlines | weather
-4: scroll through social media | work
-5: office | online constantly for emails
-6: banking and shopping | phone during breaks
-7: evening | watch YouTube or stream
-8: internet | part of almost
-연결: check the news headlines > scroll through social media | 결과
-연결: scroll through social media > office | 구체화
-
-== Q298
-1: internet | big part of my everyday
-2: quick look at my messages | calendar
-3: listen to a podcast | work
-4: use online tools at work | share files and join video
-5: job happens in the cloud | online from nine to six
-6: look up recipes or order | groceries online for dinner
-7: read webtoons or catch up | news
-8: lost without a good Wi-Fi | connection
-연결: listen to a podcast > use online tools at work | 결과
-연결: use online tools at work > job happens in the cloud | 구체화
-
-== Q299
-1: days | banking on my phone | bank
-2: payday
-3: check my balance | sure my salary came
-4: transfer money for rent | pay my bills
-5: only takes a few taps | notification for every transaction
-6: move some money into | savings account
-7: only go to a branch | things I can't
-8: almost never need to visit
-연결: check my balance > transfer money for rent | 결과
-연결: transfer money for rent > only takes a few taps | 구체화
-
-== Q300
-1: appointments | online
-2: quick search on a map
-3: look up the place | hair salon or a dental | check
-4: slots
-5: places let you book | don't
-6: text confirming the appointment
-7: places without online booking | call during my lunch break
-8: easier | used
-연결: look up the place > check | 결과
-연결: check > places let you book | 구체화
-
-== Q301
-1: Eating at a restaurant | goes the same
-2: entrance | tell the staff how many
-3: seated and look | menu
-4: order a few dishes | share
-5: Side dishes come out | free to refill
-6: press the call bell | table whenever I need | call bell
-7: pay at the counter | card
-8: favorite part
-연결: seated and look > order a few dishes | 결과
-연결: order a few dishes > Side dishes come out | 구체화
-
-== Q302
-1: weekday dinners | simple
-2: quick look in the fridge | home
-3: Mondays | Wednesdays
-4: watching a show and clean
-5: Tuesdays and Thursdays | late meetings
-6: take a short walk | help my digestion
-7: tired | order delivery
-8: try to cook at home | cheaper and healthier
-연결: Mondays > watching a show and clean | 결과
-연결: watching a show and clean > Tuesdays and Thursdays | 구체화
-
-== Q303
-1: picky | comes to choosing a restaurant
-2: map app
-4: check the star ratings | read the most recent reviews
-5: always look at the photos | customers posted
-6: check whether I need | reservation and how long
-7: special occasion | ask friends for recommendations
-8: little research saves | bad meals
-연결: check the star ratings > always look at the photos | 구체화
-
-== Q304
-1: Buying and cooking healthy food | part of my weekly routine | week
-2: Sunday afternoon
-3: short shopping list
-4: supermarket and pick up fresh | vegetables
-5: always check the expiration dates | food comes
-6: prep everything at home | washing the vegetables and dividing
-7: weekdays | steam or grill something simple
-8: little planning makes | easier to eat healthy
-연결: short shopping list > supermarket and pick up fresh | 결과
-연결: supermarket and pick up fresh > always check the expiration dates | 구체화
-
-== Q305
-1: everyday meals | simple
-2: triangle kimbap from the convenience | store
-3: grab a coffee | office
-4: eat out with coworkers | lunch
-5: Korean lunches always come | rice and a few side
-6: cook something simple at home | dinner
-7: weekends | sometimes treat myself to fried
-8: eat a lot of rice | try to keep it balanced
-연결: grab a coffee > eat out with coworkers | 결과
-연결: eat out with coworkers > Korean lunches always come | 구체화
-
-== Q306
-1: few habits | keep me healthy
-2: big glass of water | stretching
-3: jogging in the park | thirty minutes
-4: take the stairs instead | elevator at the office
-5: try to eat a balanced | lunch with plenty of vegetables
-6: work out at the gym | near my place three times
-7: weekends | hiking with my parents
-8: small habits make a huge | difference in how I feel
-연결: jogging in the park > take the stairs instead | 결과
-연결: take the stairs instead > try to eat a balanced | 구체화
-
-== Q307
-1: shopping habits | become pretty simple
-2: online | phone
-3: browse a couple of fashion | apps during my commute
-4: save items | cart and wait
-5: Packages show up | door
-6: check reviews and size charts | order
-7: Once | outlet mall outside the city
-8: practical shopper | hates paying full price
-연결: browse a couple of fashion > save items | 결과
-연결: save items > Packages show up | 구체화
-
-== Q308
-1: clothes shopping in person | routine
-2: leave home
-3: put on comfortable shoes | I'll
-4: browse the whole mall
-5: head to the basics stores | first and then check out
-6: try things on and flip | over the price tag
-7: compare the price with online | stores on my phone
-8: cheaper online | order
-연결: put on comfortable shoes > browse the whole mall | 결과
-연결: browse the whole mall > head to the basics stores | 구체화
-
-== Q309
-1: together with my friends | simple things
-2: café near the station
-3: catch up on how everyone's | doing over coffee
-4: out for dinner | Korean barbecue or spicy chicken
-5: always share | order a few different dishes
-6: play a game of badminton | park or
-7: tired | hang out at someone's place
-8: spending quality time together
-연결: catch up on how everyone's > out for dinner | 결과
-연결: out for dinner > always share | 구체화
-
-== Q310
-1: visit a friend's or family | member's home
-2: door | change into the guest slippers
-3: hand over a small gift | fruit or a box
-4: cook something together or order | food
-5: friends usually put | charge of the rice
-6: hang out on the couch | watching a show or playing
-7: gets late | sometimes stay over
-8: feels much more comfortable | meeting outside
-연결: hand over a small gift > cook something together or order | 결과
-연결: cook something together or order > friends usually put | 구체화
-
-== Q311
-1: use my furniture all day | pieces get more use
-2: dining table | eat breakfast and check
-3: move to my desk | work from home | desk
-4: sit in my office chair | sure it's a comfortable
-5: two monitors and a small
-6: sprawl out on my L-shaped | sofa to watch a show | sofa
-7: weekends | eat dinner on the sofa
-8: basically my decompression zone
-연결: move to my desk > sit in my office chair | 결과
-연결: sit in my office chair > desk | 구체화
-
-== Q312
-1: stay at hotels | travel for vacation or work
-2: front desk
-3: give them my name | credit card
-4: up to my room | check the bed
-5: always test the shower pressure | or break a stay
-6: open the curtains to see | view and unpack my suitcase
-7: look up good restaurants nearby | ask the front desk
-8: unpacking right away helps | relax and feel at home
-연결: give them my name > up to my room | 결과
-연결: up to my room > always test the shower pressure | 구체화
-
-== Q313
-1: People use the internet | almost everything these days | people
-2: online from the moment | Korea
-3: search for restaurants and store | hours
-4: want to know whether | café
-5: grandparents video-call their grandkids | phones
-6: almost every service | banking to government documents
-7: often called
-8: online almost all day
-연결: search for restaurants and store > want to know whether | 구체화
-연결: almost every service > Korea | 결과
-
-== Q314
-1: Korea | high-tech country
-2: smartphones | far the most common technology
-3: People use | paying for coffee to finding
-4: scan a QR code | kiosk to order food or
-5: Lots of people also use | laptops
-6: slowly becoming part of daily | life
-7: hard | hour without using
-8: spend most of my day | laptop and my phone
-연결: People use > scan a QR code | 구체화
-연결: slowly becoming part of daily > hard | 결과
-
-== Q315
-1: People in Korea spend | free time in lots
-2: many people hang out | friends at cafés
-3: Watching movies and going | karaoke rooms
-4: Friday nights | streets near universities
-5: Lots of people also stay | home and binge-watch shows
-6: working out | become a big hobby
-7: always | no matter what you're into
-8: mix it up between going | out and staying
-연결: Watching movies and going > Friday nights | 구체화
-연결: working out > always | 결과
-
-== Q316
-1: Chuseok | biggest holiday in Korea
-2: millions of people head | hometowns
-3: Families gather at their grandparents | homes and make songpyeon rice
-4: everyone sits around the table | shaping the rice cakes
-5: morning | families hold a memorial service
-6: clean up around
-7: family and gratitude
-8: making songpyeon with my grandma | favorite part
-연결: Families gather at their grandparents > everyone sits around the table | 구체화
-
-== Q317
-1: few big holidays in Korea | holidays
-2: two biggest | Seollal | Chuseok
-3: both marked in red | calendar
-4: kids bow to their elders
-5: families share food and visit
-6: holidays like Children's Day | Christmas
-7: taking a break and spending
-8: love Seollal | little pocket money
-연결: holidays like Children's Day > holidays | 결과
-
-== Q318
-1: Recycling here isn't optional | strict
-2: people separate everything into plastic | cans | Korea
-3: apartment complexes | only take it out
-4: color-coded bins for each material | food waste goes into special
-5: break the rules | fined
-6: buy official trash bags | can't
-7: highest recycling rates
-8: take my recycling down every | Wednesday night
-연결: apartment complexes > color-coded bins for each material | 구체화
-연결: buy official trash bags > Korea | 결과
-
-== Q319
-1: well-known industries in Korea | consumer electronics
-2: Korean companies | incredibly competitive
-3: smartphones | memory chips
-4: many countries | biggest TV in the store
-5: industry also includes huge chip | factories and thousands of smaller
-6: keeps changing fast | new products every year
-7: main engines of our economy
-8: computer engineering grad | follow this industry closely
-연결: smartphones > many countries | 구체화
-연결: keeps changing fast > main engines of our economy | 결과
-
-== Q320
-1: days | industry people find most attractive
-2: field | giant magnet for talented people
-3: Chip makers and IT companies | offer some of the highest
-4: tech fairs | AI and chip booths
-5: Many companies also offer flexible | hours and remote work
-6: AI booming | industry feels like the future
-7: many people | trying to get into
-8: computer engineering grad | totally get the appeal
-연결: Chip makers and IT companies > tech fairs | 구체화
-연결: AI booming > many people | 결과
-
-== Q321
-1: industry Korean people | interested | people
-2: news every single day
-3: People talk | work
-4: parents recently started using | AI app to plan
-5: Big companies | investing huge amounts of money
-6: curious
-7: AI books top the bestseller | lists
-8: use AI tools at work | every day
-연결: People talk > parents recently started using | 구체화
-연결: people > AI books top the bestseller | 결과
-
-== Q322
-1: tons of restaurants in Korea | many
-2: typical | barbecue place
-3: sit around a grill | staff bring out lots | dish
-4: order pork belly | wrap it in lettuce
-5: places | tablets or call bells
-6: many restaurants specialize
-7: eating out | big part of Korean social
-8: barbecue with friends | favorite way to end
-연결: sit around a grill > order pork belly | 구체화
-연결: many restaurants specialize > eating out | 결과
-
-== Q323
-1: People in Korea | busier
-2: office workers | hour for lunch
-3: noon | you'll see crowds with ID
-4: popular places near my office | line out the door
-5: things get hectic | people just order lunch boxes
-6: dinner | often a quick meal
-7: speed | comes to weekday meals
-8: eat out at lunch | try to cook dinner
-연결: noon > popular places near my office | 구체화
-연결: dinner > speed | 결과
-
-== Q324
-1: different gatherings | live
-2: gatherings happen at bars | restaurants
-3: Friends meet up for drinks | coworkers
-4: Friday nights
-6: birthdays or year-end parties | people often rent party rooms
-7: apartment complex holds a small | festival in the park every
-8: always some kind of get-together | going
-9: staff dinner or a friend's | party almost every month
-연결: Friends meet up for drinks > Friday nights | 구체화
-연결: apartment complex holds a small > always some kind of get-together | 결과
-
-== Q325
-1: Healthy people tend to eat | simple
-2: lots of healthy people eat | baked sweet potatoes | eggs
-3: eat plenty of vegetables | fish instead of processed snacks
-4: typical healthy lunch might | multigrain rice
-5: Fermented foods like kimchi | soybean paste
-6: healthy people usually avoid sugary | drinks and drink lots
-7: see sweet potatoes and boiled
-8: try to eat a boiled | egg and a banana
-연결: eat plenty of vegetables > typical healthy lunch might | 구체화
-연결: healthy people usually avoid sugary > see sweet potatoes and boiled | 결과
-
-== Q326
-1: Healthy people | good eating habits
-2: healthy people eat balanced meals | little bit
-3: school lunch tray | rice
-4: coworker of mine | runs marathons never skips breakfast
-5: eat slowly and stop | eighty percent full
-6: don't go heavy on salt | or late-night snacks
-7: rarely get sick and always | seem full of energy
-8: trying to stop eating instant | noodles at midnight
-연결: school lunch tray > coworker of mine | 구체화
-연결: don't go heavy on salt > rarely get sick and always | 결과
-
-== Q327
-1: comes to healthy food | Korea
-2: people eat lots of vegetables | broccoli and spinach
-3: packed with vitamins | fiber
-4: bowl of bibimbap | five different vegetables
-5: Sweet potatoes and tofu | popular too
-6: many Korean foods | fermented | Korean food
-7: often called
-8: least one vegetable side dish | every meal
-연결: packed with vitamins > bowl of bibimbap | 구체화
-연결: many Korean foods > Korean food | 결과
-
-== Q328
-1: iconic Korean food | kimchi | kimchi stew
-2: almost every dinner table
-3: spicy | bubbling stew with kimchi
-4: served boiling hot | stone pot called a ttukbaegi
-5: fermented
-6: every family | its own recipe | recipe
-7: known as the ultimate Korean | soul food
-8: every week with my mom's
-연결: spicy > served boiling hot | 구체화
-연결: every family > known as the ultimate Korean | 결과
-
-== Q329
-1: Korea | peninsula
-2: seventy percent of the country | mountains
-3: Big rivers like the Han | run through major cities
-4: Seoul | see mountains from almost anywhere
-5: coastline | beautiful beaches
-6: thousands of small islands off | south and west coasts
-7: hiking and swimming | same weekend
-8: love | reach a mountain or
-연결: Big rivers like the Han > Seoul | 구체화
-연결: thousands of small islands off > hiking and swimming | 결과
-
-== Q330
-1: closest neighbors | Japan
-2: people | known for being polite
-3: punctual | keep public places really clean
-4: subway | people rarely talk
-5: keep their traditions alive | visiting shrines with red gates
-6: celebrate festivals with traditional clothes | fireworks
-7: many Koreans love traveling
-8: impressed by how quiet | trains
-연결: punctual > subway | 구체화
-연결: celebrate festivals with traditional clothes > many Koreans love traveling | 결과
-
-== Q331
-1: gathering I'll never forget | office year-end party
-2: thirty coworkers got together | rented party room
-3: games
-4: prepared a quiz | coworkers and bought small prizes | quiz
-5: microphone suddenly stopped working
-6: borrowed the speaker | karaoke machine and used
-7: team leader got every question | himself wrong | whole room burst out laughing
-8: People still bring it up | lunch
-9: unexpected moments | night special
-연결: microphone suddenly stopped working > borrowed the speaker | 결과
-연결: team leader got every question > whole room burst out laughing | 결과
-
-== Q332
-1: last time I helped prepare | party
-2: few of us planned | another friend's apartment
-3: decorations
-4: blew up about a hundred | balloons with a pump | lights
-5: keeping it a secret | friend kept asking
-6: told him | meeting for dinner
-7: walked in and we turned | shocked | dropped his phone
-8: ate cake and stayed up | talking
-9: work | totally worth
-연결: keeping it a secret > told him | 결과
-연결: walked in and we turned > shocked | 결과
-
-== Q333
-1: Last year | threw a small party | food
-2: whole family came over | apartment
-4: Instead of cooking | ordered sushi
-5: timing | arrive
-6: scheduled every delivery for exactly | six o'clock
-7: parents walked in and saw | table full of food | mom couldn't believe I'd done
-8: ate together and looked through | old family photos
-9: delivery made it easy | mattered
-연결: timing > scheduled every delivery for exactly | 결과
-연결: parents walked in and saw > mom couldn't believe I'd done | 결과
-
-== Q334
-1: special event I'll always remember | trip with my college friends
-2: five of us rented | cabin on the south coast
-3: barbecue
-4: bought the meat and charcoal | local market and packed
-5: started raining | lit the grill
-6: moved the grill under | porch roof and kept going
-7: rain stopped and the sun | came out over the sea | cheered and ran down
-8: stayed up all night talking | plans for the future
-9: perfect way to close | chapter of our lives
-연결: started raining > moved the grill under | 결과
-연결: rain stopped and the sun > cheered and ran down | 결과
-
-== Q335
-1: Recently | tried something new
-2: stress at work | wearing me down
-3: always focused on intense workouts | meditation sounded a little boring
-4: coworker said it changed | life
-5: first class | slow walking along the river
-6: felt strange at first | night
-7: stepped outside my comfort zone
-연결: stress at work > first class | 결과
-연결: first class > felt strange at first | 결과
-
-== Q336
-1: found out about a new | grocery store in my neighborhood | store
-2: came home and found | flyer stuck in my front | flyer
-3: not a big fan | flyers
-4: five-minute walk
-5: weekend | walked over and found wide
-6: prices | reasonable
-7: didn't throw
-연결: came home and found > weekend | 결과
-연결: weekend > prices | 결과
-
-== Q337
-1: started using YouTube in high | school
-2: friend sent me a link | hilarious cat video
-3: thought YouTube | silly clips
-4: kept sending me videos every
-5: started watching music videos | short lectures for my exams
-6: long | learning more from YouTube
-7: clicked | first link
-연결: friend sent me a link > started watching music videos | 결과
-연결: started watching music videos > long | 결과
-
-== Q338
-1: chose my current phone mainly | camera
-2: old phone started dying | lunch every day
-3: new phones | expensive
-4: friend showed me the night | photos from the latest Galaxy
-5: spent a whole evening watching | comparison videos on YouTube
-6: latest Galaxy flagship | mostly
-7: spent a little extra
-연결: old phone started dying > spent a whole evening watching | 결과
-연결: spent a whole evening watching > latest Galaxy flagship | 결과
-
-== Q339
-1: quite a few efforts | career
-2: realized | computer engineering degree alone wasn't | degree
-3: already busy with classes | part-time job
-4: professor said companies want people | actually build things
-5: studied for a cloud certification | every night for two months
-6: helped me land a six-month | internship at a tech company
-7: didn't stop
-연결: realized > studied for a cloud certification | 결과
-연결: studied for a cloud certification > helped me land a six-month | 결과
-
-== Q340
-1: calls with friends | rarely planned
-2: complaining about our day
-3: vent about things | crazy boss or terrible traffic
-4: each other's love lives | gossip about mutual friends | who's dating whom and who's
-5: swap recommendations | ridiculous video or a new
-6: sure we're all watching | same show
-7: topics | random
-연결: complaining about our day > vent about things | 구체화
-연결: swap recommendations > sure we're all watching | 구체화
-
-== Q341
-1: together with my family or | friends
-2: work
-3: talk about things like whether | someone's thinking about changing jobs
-4: money | saving | investing
-5: switch to fun things | travel plans
-6: dad always asks for show | recommendations
-7: mix of serious and light | topics
-연결: work > talk about things like whether | 구체화
-연결: switch to fun things > dad always asks for show | 구체화
-
-== Q342
-1: people talk about restaurants | Korea
-2: star ratings and reviews
-3: People say things | rated 4.8
-4: price and portion size | whether the side dishes | free to refill
-5: people talk about the vibe | whether the place
-6: trendy restaurants | famous just for their interiors
-7: taste still matters | reviews and photos
-연결: star ratings and reviews > People say things | 구체화
-연결: people talk about the vibe > trendy restaurants | 구체화
+== Q163
+1: When I was a kid | grandmother's house | in the countryside | every holiday
+2: one visit in particular
+3: huge dinner | favorite dishes | wolfed everything down
+4: Big mistake
+5: terrible indigestion
+6: stomach was killing me | felt dizzy | had a fever
+7: wasn't any medicine | only pharmacy in town
+8: resting on the warm floor
+9: slow down when I eat | that good
+연결: grandmother's house > in the countryside | 위치
+연결: huge dinner > favorite dishes | 구체화
+연결: wolfed everything down > terrible indigestion | 결과
+연결: terrible indigestion > stomach was killing me | 구체화
+연결: wasn't any medicine > only pharmacy in town | 결과
+연결: Big mistake > slow down when I eat | 결과
