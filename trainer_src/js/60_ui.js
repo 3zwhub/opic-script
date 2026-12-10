@@ -235,7 +235,7 @@ const UI = {
                 <button class="btn btn-soft text-sm" ${this.say(script.answer, 'fas fa-play')}><i class="fas fa-play"></i> 전체 듣기</button>
                 <span class="text-xs muted">문장을 누르면 그 문장만 읽습니다</span>
             </div>
-            <div class="answer-text">${sents.map((s, i) => `<span class="sentence" ${this.say(s, '')}><span class="sentence-num">${U.circled(i + 1)}</span>${U.esc(s)}</span>`).join('')}</div>`;
+            <div class="answer-text">${sents.map((s, i) => `<span class="sentence" ${this.say(s, '')}><span class="sentence-num">${U.circled(i + 1)}</span>${U.slots(U.esc(s))}</span>`).join('')}</div>`;
     },
 
     // 녹음 길이 표시용 색

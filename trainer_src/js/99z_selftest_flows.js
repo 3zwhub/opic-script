@@ -134,33 +134,45 @@ SelfTest.extra = async (tryCheck) => {
         Data.replaceCombosText(before);
         return [ok && Data.combosText() === before, ok ? '형식 정상' : block];
     });
-    await tryCheck('만능 스크립트: 같은 답변을 쓰는 요소도 질문은 각자 (재활용 어릴때·수거변화·인식변화 → Q072) · 한 콤보 안 같은 답변 없음', () => {
-        const t = Data.topic('재활용');
-        const infos = ['어릴때', '수거변화', '인식변화'].map(n => Data.el(t, n));
-        const sameScript = infos.every(i => i.scripts.length && i.scripts[0].id === 'Q072');
-        const qs = infos.map(i => Data.question(i).en);
-        const distinct = new Set(qs).size === 3 && qs.every(q => q.length > 20);
-        const dup = Data.topics('공통형').flatMap(tp => tp.combos.filter(c => {
+    await tryCheck('돌발 틀: 틀 요소는 각자 답변·[빈칸] 있음 · 한 콤보 안 같은 틀·같은 답변 없음 (재활용 수거변화·인식변화 = U1a)', () => {
+        const all = Data.topics('공통형').flatMap(tp => tp.chain.map(n => Data.el(tp, n)));
+        const framed = all.filter(i => i.frame);
+        const refCount = new Map();
+        all.forEach(i => i.answer.refs.forEach(q => refCount.set(q, (refCount.get(q) || 0) + 1)));
+        const shared = framed.filter(i => i.answer.refs.length !== 1 || refCount.get(i.answer.refs[0]) !== 1).map(i => i.topic.name + '.' + i.name);
+        const noSlot = framed.filter(i => !i.scripts[0] || !/\[[^\]]+\]/.test(i.scripts[0].answer)).map(i => i.name);
+        const dupFrame = Data.topics('공통형').flatMap(tp => tp.combos.filter(c => {
+            const fs = c.map(n => Data.el(tp, n).frame.split(' ')[0]).filter(Boolean);
             const ids = c.flatMap(n => Data.el(tp, n).answer.refs);
-            return new Set(ids).size !== ids.length;
+            return new Set(fs).size !== fs.length || new Set(ids).size !== ids.length;
         }).map(c => `${tp.name}:${c.join('/')}`));
-        return [sameScript && distinct && !dup.length, `같은 답변 ${sameScript}, 질문 ${new Set(qs).size}개, 콤보 안 중복 ${dup.length} ${dup.slice(0, 3).join(' ')}`];
+        const t = Data.topic('재활용');
+        const pair = ['수거변화', '인식변화'].map(n => Data.el(t, n));
+        const pairOk = pair.every(i => i.frame.startsWith('U1a ')) && pair[0].answer.refs[0] !== pair[1].answer.refs[0]
+            && new Set(pair.map(i => Data.question(i).en)).size === 2;
+        return [framed.length === 141 && !shared.length && !noSlot.length && !dupFrame.length && pairOk,
+            `틀 요소 ${framed.length}, 답변 공유 ${shared.length} ${shared.slice(0, 3).join(' ')}, 빈칸 없음 ${noSlot.length}, 콤보 안 중복 ${dupFrame.length} ${dupFrame.slice(0, 2).join(' ')}, 재활용 ${pairOk}`];
     });
-    await tryCheck('블록 카드: 만능 스크립트가 쓰이는 질문 표시 (목록 · 답변 화면, 재활용 Q072 → 3개)', () => {
+    await tryCheck('블록 카드: 틀 표시 (목록 · 답변 화면의 같은 틀 질문 · [빈칸] 색 표시)', () => {
+        const t = Data.topic('재활용'), info = Data.el(t, '수거변화'), qid = info.answer.refs[0];
         const el = document.createElement('div');
         Cards.lastTopic = '재활용';
         Cards.render(el, []);
-        const row = el.querySelector('[data-q="Q072"]');
-        const listOk = !!row && /만능 3/.test(row.textContent) && /수거변화\(14·15\)/.test(row.textContent)
+        const row = el.querySelector(`[data-q="${qid}"]`);
+        const listOk = !!row && /틀 U1a/.test(row.textContent) && /수거변화\(14·15\)/.test(row.textContent)
             && !el.querySelector('#ansList .truncate')   // 긴 제목·질문 줄이 폰에서 잘리지 않게 (말줄임 대신 줄바꿈)
             && /^v\d\d\.\d\d \d\d:\d\d$/.test(document.getElementById('buildStamp').textContent);   // 상단 빌드 시각
+        const keep = Cards.mode; Cards.mode = 'full';
         const el2 = document.createElement('div');
-        Cards.renderAnswer(el2, 'Q072');
-        const box = el2.querySelector('.uses-box');
-        const qs = box ? [...box.querySelectorAll('p.text-sm')].map(p => p.textContent) : [];
-        const ansOk = !!box && /질문 3개/.test(box.textContent) && new Set(qs).size === 3 && (box.textContent.match(/14·15번/g) || []).length === 2;
+        Cards.renderAnswer(el2, qid);
+        Cards.mode = keep;
+        const box = el2.querySelector('.frame-box');
+        const sibs = box ? box.querySelectorAll('[data-act="goAnswer"]').length : 0;
+        const expect = Cards.frameSiblings(info.frame, qid).length;
+        const slotOk = el2.querySelectorAll('.answer-text .slot').length > 5 && !/\[/.test(el2.querySelector('.answer-text').textContent);
+        const usesOk = !!el2.querySelector('.uses-box') && /수거변화/.test(el2.querySelector('.uses-box').textContent);
         UI.teardown();
-        return [listOk && ansOk, `목록 ${listOk} (${row ? row.textContent.replace(/\s+/g, ' ').trim().slice(0, 60) : '없음'}), 답변 화면 ${ansOk} (질문 ${qs.length}개)`];
+        return [listOk && sibs === expect && expect > 5 && slotOk && usesOk, `목록 ${listOk} (${row ? row.textContent.replace(/\s+/g, ' ').trim().slice(0, 60) : '없음'}), 같은 틀 ${sibs}/${expect}, 빈칸 표시 ${slotOk}, 질문 ${usesOk}`];
     });
     await tryCheck('요소 편집기 장면 칸: 역할마다 이름·내용이 맞고, 그대로 저장해도 장면 유지 (산업/진로노력 = 2번째 + 14번)', () => {
         const before = Data.combosText();

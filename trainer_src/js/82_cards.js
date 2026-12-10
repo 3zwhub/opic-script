@@ -44,7 +44,8 @@ const Cards = {
             const t = el.querySelector('#ansTopic').value; Cards.lastTopic = t;
             el.querySelector('#ansList').innerHTML = f.scripts.filter(s => Parse.scriptTopic(s) === t).map(s => {
                 const u = uses.get(s.id) || [];
-                const sub = u.length ? `<span class="block text-xs muted wrap-text">${u.length > 1 ? `<b class="text-blue-600">만능 ${u.length}</b> · ` : ''}${u.map(x => U.esc(x.name) + (Cards.is1415(x) ? '(14·15)' : '')).join(' · ')}</span>` : '';
+                const fr = u.length && u[0].frame ? `<b class="text-emerald-700">틀 ${U.esc(u[0].frame.split(' ')[0])}</b> · ` : '';
+                const sub = u.length ? `<span class="block text-xs muted wrap-text">${fr}${u.length > 1 ? `<b class="text-blue-600">만능 ${u.length}</b> · ` : ''}${u.map(x => U.esc(x.name) + (Cards.is1415(x) ? '(14·15)' : '')).join(' · ')}</span>` : '';
                 return `<button class="row-item" data-act="answer" data-q="${U.esc(s.id)}"><span class="num">${U.esc(s.id.replace(/^Q0*/, ''))}</span>
                 <span class="flex-1 min-w-0"><span class="block font-semibold wrap-text">${U.esc(s.title)}</span>${sub}</span><i class="fas fa-chevron-right text-gray-300"></i></button>`;
             }).join('');
@@ -68,6 +69,21 @@ const Cards = {
             i.answer.refs.forEach(q => { if (!m.has(q)) m.set(q, []); m.get(q).push(i); });
         }));
         return m;
+    },
+    // 같은 틀(공통 뼈대 + 질문별 [빈칸])을 쓰는 다른 질문들
+    frameSiblings(frame, qid) {
+        const id = String(frame || '').split(' ')[0];
+        if (!id) return [];
+        return Data.topics().flatMap(t => t.chain.map(n => Data.el(t, n)))
+            .filter(i => i.frame.split(' ')[0] === id && i.answer.refs.length && !i.answer.refs.includes(qid));
+    },
+    frameBox(frame, qid) {
+        const sib = this.frameSiblings(frame, qid);
+        if (!sib.length) return '';
+        return `<details class="mb-3 frame-box"><summary class="text-xs font-semibold cursor-pointer"><span class="chip chip-green">틀 ${U.esc(frame)}</span> 같은 틀로 답하는 다른 질문 ${sib.length}개</summary>
+            <p class="text-xs muted mt-1">초록 글씨가 질문마다 바뀌는 부분입니다. 뼈대는 그대로 두고 빈칸만 바꿔 말해 보세요.</p>
+            <button class="btn btn-soft text-sm mt-2" data-act="frameRandom"><i class="fas fa-shuffle"></i> 같은 틀 다른 질문 (무작위)</button>
+            <div class="flex flex-wrap gap-1 mt-2">${sib.map(i => `<button class="chip" data-act="goAnswer" data-q="${U.esc(i.answer.refs[0])}">${U.esc(i.topic.name)} · ${U.esc(i.name)}</button>`).join('')}</div></details>`;
     },
     // 14·15번 문항으로 나오는 요소 (2문항 콤보에 들어 있음)
     is1415(info) { return info.topic.combos.some(c => c.length === 2 && c.includes(info.name)); },
@@ -141,7 +157,7 @@ const Cards = {
             let k = 0;
             const body = sents.map((sent, si) => {
                 let html;
-                if (mode === 'full') html = U.esc(sent);
+                if (mode === 'full') html = U.slots(U.esc(sent));
                 else if (mode === 'first') html = tokenize(sent).map(w => /\s/.test(w) || !w ? w : U.esc(w.replace(/^(\W*)(\w)(\w*)(.*)$/, (m, a, b, c, d) => a + b + c.replace(/\w/g, '_') + d))).join('');
                 else html = tokenize(sent).map(w => {
                     const core = w.replace(/\W/g, '');
@@ -168,6 +184,7 @@ const Cards = {
             el.innerHTML = `<div class="wrap space-y-3">
                 <div class="seg">${[['blank', '빈칸'], ['first', '첫 글자'], ['sent', '문장 키워드'], ['keys', '키워드만'], ['map', '연결'], ['full', '전체']].map(([v, t]) => `<button data-act="mode" data-m="${v}" class="${mode === v ? 'on' : ''}">${t}</button>`).join('')}</div>
                 <div class="card">
+                    ${linked.length && linked[0].frame ? Cards.frameBox(linked[0].frame, qid) : ''}
                     ${linked.length ? Cards.usesBox(linked) : Parse.hasQuestion(s) ? `<div class="flex gap-2 items-start mb-3"><button class="icon-btn flex-shrink-0" style="width:32px;height:32px" ${UI.say(s.question)}><i class="fas fa-volume-high"></i></button><p class="text-sm">${U.esc(s.question)}</p></div>` : ''}
                     ${main}
                 </div>
@@ -184,7 +201,13 @@ const Cards = {
             showAll: () => el.querySelectorAll('.blank').forEach(b => b.classList.add('shown')),
             hideSent: () => { Cards.hideSent = !Cards.hideSent; draw(); },
             peek: b => { if (Cards.hideSent) b.classList.toggle('hidden'); },
-            kw: b => { focus = focus === b.dataset.kw ? null : b.dataset.kw; draw(); }
+            kw: b => { focus = focus === b.dataset.kw ? null : b.dataset.kw; draw(); },
+            goAnswer: b => { location.hash = '#/drill/cards/answer/' + b.dataset.q; },
+            frameRandom: () => {
+                const sib = Cards.frameSiblings(linked[0] && linked[0].frame, qid);
+                const pick = U.pick(sib);
+                if (pick) location.hash = '#/drill/cards/answer/' + pick.answer.refs[0];
+            }
         });
         draw();
     },

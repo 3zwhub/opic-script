@@ -38,6 +38,8 @@ const U = {
         const parts = protectedText.match(/[^.?!\n]+(?:[.?!]+["'’”]?|\n|$)/g) || [protectedText];
         return parts.map(s => s.replace(/\u0000/g, '.').trim()).filter(Boolean);
     },
+    // 만능 틀 답변의 [바꿔 끼우는 부분] 표시 (이스케이프한 HTML에 씁니다)
+    slots(html) { return String(html).replace(/\[([^\[\]]+)\]/g, '<span class="slot">$1</span>'); },
     circled(n) { return n <= 20 ? String.fromCharCode(9311 + n) : `(${n})`; },
     download(filename, text) {
         const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
