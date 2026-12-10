@@ -163,7 +163,7 @@ function buildTopic(name) {
       const [txt, nx = ''] = v.split('→');
       return { t: txt.trim(), next: nx.replace(/\(.*?\)/g, '').split('/').map(x => x.trim()).filter(x => t.chain.includes(x)) };
     });
-    const s = info.scripts[0];
+    const s = Data.scriptFor(info);
     const q = Data.question(info).en;
     return { name: n, type: info.type, no: info.locusNo || i + 1, locus: info.locus || `위치 ${i + 1}`, symbol: info.symbol, emoji: EMOJI[info.symbol] || '❔',
       link, why, signal: info.signal, scenes, q: info.answer.partial ? '' : q, refs: info.answer.refs, partial: info.answer.partial,

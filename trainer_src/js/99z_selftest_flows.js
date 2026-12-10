@@ -146,6 +146,27 @@ SelfTest.extra = async (tryCheck) => {
         }).map(c => `${tp.name}:${c.join('/')}`));
         return [sameScript && distinct && !dup.length, `같은 답변 ${sameScript}, 질문 ${new Set(qs).size}개, 콤보 안 중복 ${dup.length} ${dup.slice(0, 3).join(' ')}`];
     });
+    await tryCheck('주제를 넘는 만능 답변: 질문마다 첫 문장만 다르고 본문이 80% 이상 · 약 40초 (교통 문제 → Q156 휴일)', () => {
+        const all = Data.topics('공통형').flatMap(tp => tp.chain.map(n => Data.el(tp, n)));
+        const withOpener = all.filter(i => i.opener);
+        const bad = withOpener.filter(i => {
+            const full = Data.scriptFor(i).answer, body = U.sentences(i.scripts[0].answer).slice(1).join(' ');
+            const w = x => x.split(/\s+/).filter(Boolean).length;
+            return !full.startsWith(i.opener + ' ') || !full.endsWith(body) || w(body) / w(full) < 0.8 || w(full) > 120 || U.sentences(i.opener).length !== 1;
+        }).map(i => i.topic.name + '.' + i.name);
+        const byQ = new Map();
+        withOpener.forEach(i => { const q = i.answer.refs[0]; if (!byQ.has(q)) byQ.set(q, []); byQ.get(q).push(i); });
+        const partial = [...byQ.entries()].filter(([q]) => all.some(i => i.answer.refs.includes(q) && !i.opener)).map(([q]) => q);
+        const tr = Data.el(Data.topic('교통'), '문제'), hol = Data.el(Data.topic('휴일'), '최근');
+        const pairOk = tr.answer.refs[0] === 'Q156' && hol.answer.refs[0] === 'Q156' && Data.scriptFor(tr).answer !== Data.scriptFor(hol).answer
+            && Data.question(tr).en !== Data.question(hol).en && /transportation/i.test(Data.scriptFor(tr).answer.split('.')[0]);
+        const el = document.createElement('div');
+        Cards.renderAnswer(el, 'Q156');
+        const openersShown = el.querySelectorAll('.uses-box .opener').length;
+        UI.teardown();
+        return [withOpener.length >= 50 && !bad.length && !partial.length && pairOk && openersShown === 4,
+            `첫문장 요소 ${withOpener.length}, 기준 어긋남 ${bad.length} ${bad.slice(0, 3).join(' ')}, 첫문장 빠진 답변 ${partial.join(' ')}, 교통·휴일 ${pairOk}, 카드 첫 문장 ${openersShown}`];
+    });
     await tryCheck('블록 카드: 만능 스크립트가 쓰이는 질문 표시 (목록 · 답변 화면, 재활용 Q072 → 3개)', () => {
         const el = document.createElement('div');
         Cards.lastTopic = '재활용';

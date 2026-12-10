@@ -217,7 +217,7 @@
         <button id="backBtn" class="icon-btn hidden" aria-label="뒤로"><i class="fas fa-chevron-left"></i></button>
         <h1 id="pageTitle">OPIc 트레이너</h1>
         <button id="ttsStopTop" class="icon-btn hidden" aria-label="음성 정지"><i class="fas fa-stop text-red-500"></i></button>
-        <span id="buildStamp" class="build-stamp" title="이 버전을 빌드한 시각 (한국 시간, 빌드 직후 커밋)">v11.28 23:58</span>
+        <span id="buildStamp" class="build-stamp" title="이 버전을 빌드한 시각 (한국 시간, 빌드 직후 커밋)">v12.10 21:15</span>
         <button id="settingsBtn" class="icon-btn" aria-label="설정"><i class="fas fa-gear"></i></button>
     </header>
 
@@ -246,6 +246,7 @@
 #   - 요소                            요소 블록 시작. 아래 필드는 2칸 들여쓰기
 #     유형: 묘사 | 루틴 | 경험 | 비교 | 이슈
 #     답변: Q번호 (여러 개면 쉼표, 없으면 "없음", 일부만 맞으면 "일부 Q번호")
+#     첫문장: 만능 답변을 이 질문에 쓸 때 맨 앞 문장 (본문은 같고 첫 문장만 질문마다 다름)
 #     위치: 번호. 방 안의 실제 물건·자리
 #     기호: 이 질문을 뜻하는 물건 하나 (주제 안에서 겹치지 않게)
 #     연결: 위치와 기호를 한 그림으로 묶는 서술 (그 자리에 기호가 어떻게 놓였나, 괄호 안 = 기호가 그 질문인 이유)
@@ -264,6 +265,9 @@
 #   - 궁전은 '다음 질문 예측'용이다: 방 = 주제, 위치 = 질문, 장면 = 다음 후보를 가리킴.
 #     공통 규칙: 묘사로 열고 → (루틴) → 과거·비교 → 경험·문제로 닫는다. 14번 변화 → 15번 이슈.
 #   - 공통형(돌발) 답변은 '일반 묘사 → 나의 습관 → 과거 비교 → 문제·기억' 4칸 틀로 조립한다.
+#   - 만능 답변: 한 주제 안에서 같은 콤보에 나오지 않는 질문은 답변 하나를 같이 쓴다.
+#     다른 주제끼리도 같은 이야기로 답할 수 있으면 같이 쓰되, 질문마다 '첫문장'만 바꾸고
+#     본문(공통 부분)이 질문별 답의 80% 이상, 질문별 답은 약 110단어(40초)로 맞춘다.
 #   - '#'으로 시작하는 줄은 주석.
 
 == 집 | 유형: 서베이 | 장소: 거실
@@ -984,6 +988,7 @@
 - 산업
   유형: 묘사
   답변: Q074
+  첫문장: Korea is best known for its semiconductor industry, and these days, AI is at the center of it.
   위치: 1. 동네 길 끝 공장 담장
   기호: 거대한 공장 굴뚝
   연결: 동네 길 끝 공장 담장 너머로 거대한 공장 굴뚝이 솟아 있다. (굴뚝 = 대표 산업 → 유명한 국내 산업)
@@ -1027,6 +1032,7 @@
 - 매력업계
   유형: 묘사
   답변: Q074
+  첫문장: The industry people in Korea find most attractive these days is semiconductors and AI.
   위치: 5. 역 앞 광장 조형물
   기호: 거대한 말굽 자석
   연결: 역 앞 광장 조형물이 거대한 말굽 자석이라 사람들이 그쪽으로 끌려간다. (자석 = 끌리는 업계 → 매력적인 업계)
@@ -1106,6 +1112,7 @@
 - 관심업계
   유형: 이슈
   답변: Q074
+  첫문장: These days, people in Korea are most interested in the semiconductor and AI industry.
   위치: 11. 전시장 입구
   기호: 인파 몰린 박람회 부스
   연결: 길 끝 전시장 입구에 인파 몰린 박람회 부스가 줄을 서 있다. (박람회 부스 = 사람들이 몰리는 업계 → 관심 업계)
@@ -1213,11 +1220,13 @@
   난이도: Adv
 - 배달행사
   유형: 경험
-  답변: Q185
+  답변: Q088
+  첫문장: I once used a delivery app to prepare for a big party.
   위치: 9. 공원 정자
   기호: 생일파티 피자 상자 탑
   연결: 공원 정자 위에 생일파티 피자 상자가 탑처럼 쌓여 있다. (피자 상자 탑 = 행사 음식 → 특별한 날 배달)
   신호: take-out for a special event
+  질문: Have you ever used a take-out or delivery restaurant to prepare for a special event? Tell me about that experience.
   원문: 테이크아웃/배달 음식점을 통해 특별한 행사 준비 경험 묘사
   난이도: Adv
 - 평일식사
@@ -1363,6 +1372,7 @@
 - 기억
   유형: 경험
   답변: Q088
+  첫문장: One gathering I'll never forget is one I helped organize.
   위치: 3. 무대 앞 의자 줄
   기호: 뒤집힌 우산
   연결: 무대 앞 의자 줄에 뒤집힌 우산이 걸려 있다. 갑자기 비가 온 날이다. (뒤집힌 우산 = 뜻밖의 일 → 기억에 남는 모임)
@@ -1395,6 +1405,7 @@
 - 파티준비
   유형: 경험
   답변: Q088
+  첫문장: I once helped prepare a party, and it was more stressful than I expected.
   위치: 6. 문구점 진열대
   기호: 풍선 펌프
   연결: 문구점 진열대 맨 앞에 풍선 펌프가 놓여 있다. 파티 준비물을 사던 곳이다. (풍선 펌프 = 준비 → 파티 준비 도운 경험)
@@ -1417,6 +1428,7 @@
 - 행사이슈
   유형: 이슈
   답변: Q088
+  첫문장: When we were preparing for a company party, the biggest issue was the budget.
   위치: 8. 마을회관 문
   기호: 회의용 의사봉
   연결: 마을회관 문 안쪽에 회의용 의사봉이 탁자 위에 놓여 있다. (의사봉 = 회의 → 행사 관련 이슈)
@@ -1458,7 +1470,8 @@
 
 - 건강식품
   유형: 묘사
-  답변: Q192
+  답변: Q091
+  첫문장: Healthy food doesn't have to be fancy, and the best example I know is my mom's diet.
   위치: 1. 채소 가게 좌판
   기호: 싱싱한 브로콜리 다발
   연결: 채소 가게 좌판 맨 앞에 싱싱한 브로콜리 다발이 쌓여 있다. (브로콜리 = 건강한 음식 → 건강 식품 묘사)
@@ -1481,6 +1494,7 @@
 - 계기
   유형: 경험
   답변: Q093
+  첫문장: I started eating healthy food because of one really bad night.
   위치: 3. 반찬 가게 앞
   기호: 엄마의 녹즙기
   연결: 반찬 가게 앞에서 엄마의 녹즙기가 윙윙 돌며 초록 즙을 짜고 있다. (엄마의 녹즙기 = 건강하게 먹게 된 계기 → 계기)
@@ -1501,7 +1515,8 @@
   난이도: Adv
 - 대표음식
   유형: 묘사
-  답변: Q192
+  답변: Q091
+  첫문장: A traditional Korean food that's also really healthy is kimchi stew, and my mom makes the best one.
   위치: 5. 백반집 창가
   기호: 펄펄 끓는 김치찌개 뚝배기
   연결: 백반집 창가 자리에서 펄펄 끓는 김치찌개 뚝배기가 김을 낸다. (김치찌개 = 전통 음식 → 대표 음식)
@@ -1524,6 +1539,7 @@
 - 기억
   유형: 경험
   답변: Q093
+  첫문장: My most memorable food experience is actually a pretty painful one.
   위치: 7. 식당 야외 테이블
   기호: 식탁 위 깨진 접시
   연결: 식당 야외 테이블 위에 깨진 접시가 그대로 놓여 있다. (깨진 접시 = 식사 중 생긴 일 → 기억에 남는 식사)
@@ -1546,6 +1562,7 @@
 - 오염뉴스
   유형: 이슈
   답변: Q093
+  첫문장: The food safety news I remember best was about contaminated onions.
   위치: 9. 가판대 신문
   기호: 세균 그림 신문 1면
   연결: 가판대에 세균 그림이 박힌 신문 1면이 펼쳐져 있다. (세균 신문 = 식품 사고 → 식품 오염 뉴스)
@@ -1568,6 +1585,7 @@
 - 건강음식
   유형: 묘사
   답변: Q091
+  첫문장: Healthy food doesn't have to be fancy, and the best example I know is my mom's diet.
   위치: 1. 과일 가게 진열대
   기호: 브로콜리 한 송이
   연결: 과일 가게 진열대 가운데에 브로콜리 한 송이가 왕관처럼 올려져 있다. (브로콜리 = 건강한 음식 → 건강 음식)
@@ -1611,6 +1629,7 @@
 - 식습관
   유형: 묘사
   답변: Q091
+  첫문장: Healthy people have simple but strict eating habits, just like my mom.
   위치: 5. 구내식당 배식대
   기호: 칸칸이 나뉜 식판
   연결: 구내식당 배식대에 칸칸이 나뉜 식판이 쌓여 있다. (나뉜 식판 = 균형 잡힌 식사 → 건강한 사람의 식습관)
@@ -1622,6 +1641,7 @@
 - 건강한사람
   유형: 묘사
   답변: Q091
+  첫문장: The healthiest person I know is definitely my mom.
   위치: 6. 마라톤 결승 아치
   기호: 마라톤 완주 메달
   연결: 공원 마라톤 결승 아치에 완주 메달이 걸려 있다. (완주 메달 = 건강한 사람 → 아는 건강한 사람)
@@ -1653,7 +1673,8 @@
   난이도: Adv
 - 건강문제
   유형: 경험
-  답변: Q169
+  답변: Q093
+  첫문장: The health problem I remember best was a bad case of indigestion.
   위치: 13. 약국 앞 의자
   기호: 칭칭 감은 압박붕대
   연결: 약국 앞 의자에 발목에 감다 만 압박붕대와 파스가 걸쳐져 있다. (붕대·파스 = 몸에 생긴 문제와 치료 → 건강 문제와 해결 방법)
@@ -1675,7 +1696,8 @@
   메모: 14번 출제
 - 뉴스
   유형: 이슈
-  답변: Q169
+  답변: Q093
+  첫문장: The health news that stuck with me was about food poisoning.
   위치: 10. 방송국 앞 광장
   기호: 뉴스 앵커 마이크
   연결: 방송국 앞 광장에 뉴스 앵커 마이크가 세워져 있다. (앵커 마이크 = 건강 뉴스 → 최근 건강 뉴스)
@@ -1698,7 +1720,8 @@
   메모: 14번 출제
 - 사건
   유형: 이슈
-  답변: Q169
+  답변: Q093
+  첫문장: A health incident I remember well is a food poisoning outbreak.
   위치: 12. 버스정류장 기둥
   기호: 금연 표지판
   연결: 버스정류장 기둥에 금연 표지판이 새로 붙어 있다. (금연 표지판 = 건강 관련 사건 → 최근 건강 사건)
@@ -1740,6 +1763,7 @@
 - 야외활동
   유형: 묘사
   답변: Q103
+  첫문장: Outdoor activities in Korea really depend on the season.
   위치: 2. 등산용품점 앞
   기호: 등산 스틱
   연결: 등산용품점 앞 꽂이에 등산 스틱이 빼곡히 꽂혀 있다. (등산 스틱 = 야외 활동 → 인기 야외 활동)
@@ -1771,11 +1795,13 @@
   난이도: Adv
 - 가본장소
   유형: 경험
-  답변: Q105
+  답변: Q161
+  첫문장: A place I've been to that really shows off Korea's geography is the east coast.
   위치: 5. 둑길 전망대
   기호: 산 정상 기념 깃발
   연결: 둑길 전망대 난간에 산 정상 기념 깃발이 꽂혀 있다. (정상 깃발 = 다녀온 자연 → 기억에 남는 자연 방문)
   신호: a memorable time visiting nature
+  질문: People often have memorable and moving experiences when they explore their country's geography. You might climb a famous mountain or swim at a beautiful beach. Tell me the story of a memorable time you had while visiting a natural place in your country.
   원문: 지형 관련해서 본인이 가 본 국내 장소 추억 묘사
   난이도: Adv
 - 이웃국가
@@ -1792,6 +1818,7 @@
 - 여가활동
   유형: 묘사
   답변: Q103
+  첫문장: In their free time, a lot of Koreans head outdoors, depending on the season.
   위치: 7. 공원 배드민턴장
   기호: 공원 배드민턴 라켓
   연결: 공원 배드민턴장 그물에 배드민턴 라켓이 걸려 있다. (라켓 = 여가 활동 → 인기 여가 활동)
@@ -1849,6 +1876,7 @@
 - 사람들용도
   유형: 묘사
   답변: Q109
+  첫문장: In Korea, being online is just part of everyday life.
   위치: 1. 상가 지하 입구
   기호: 붐비는 PC방
   연결: 상가 지하 입구에서 붐비는 PC방 불빛과 키보드 소리가 새어 나온다. (PC방 = 사람들이 인터넷으로 하는 일 → 사람들의 용도)
@@ -1860,6 +1888,7 @@
 - 내용도
   유형: 루틴
   답변: Q108
+  첫문장: Honestly, I'm online almost all day, and I do most of it on my smartphone.
   위치: 2. 카페 창가 테이블
   기호: 스티커 붙은 내 노트북
   연결: 카페 창가 테이블에 스티커 붙은 내 노트북이 열려 있다. (내 노트북 = 내 인터넷 습관 → 나의 용도)
@@ -1883,6 +1912,7 @@
 - 웹사이트
   유형: 묘사
   답변: Q109
+  첫문장: My favorite website is YouTube, and it's a big part of how people here use the internet.
   위치: 4. 서점 간판
   기호: 황금 북마크 별
   연결: 서점 간판 끝에 황금 북마크 별이 달려 있다. (북마크 별 = 즐겨찾기 → 좋아하는 웹사이트)
@@ -1904,6 +1934,7 @@
 - 동영상
   유형: 묘사
   답변: Q109
+  첫문장: I watch all kinds of videos online, mostly on YouTube.
   위치: 6. 영화관 옆 전광판
   기호: 빨간 재생 버튼
   연결: 영화관 옆 전광판 한가운데에 빨간 재생 버튼이 떠 있다. (재생 버튼 = 동영상 → 보는 동영상)
@@ -1915,6 +1946,7 @@
 - 일상
   유형: 루틴
   답변: Q108
+  첫문장: Honestly, I'm online almost all day, and I do most of it on my smartphone.
   위치: 7. 버스정류장 충전기
   기호: 충전 케이블 꽂힌 휴대폰
   연결: 버스정류장 충전기에 충전 케이블 꽂힌 휴대폰이 매달려 있다. (충전 중인 휴대폰 = 매일 쓰는 인터넷 → 일상 인터넷 사용)
@@ -1937,6 +1969,7 @@
 - 어제
   유형: 경험
   답변: Q108
+  첫문장: Since I do almost everything on my phone, I was online pretty much all day yesterday, too.
   위치: 9. 문구점 일력
   기호: 어제 날짜의 일력 한 장
   연결: 문구점 계산대 옆 일력에 어제 날짜 한 장이 찢기지 않고 남아 있다. (어제 일력 = 어제 한 일 → 어제 인터넷으로 한 일)
@@ -1968,6 +2001,7 @@
 - 사이트문제
   유형: 경험
   답변: Q173
+  첫문장: The biggest problem I've had with my favorite website, YouTube, was getting hacked.
   위치: 14. 휴대폰 수리점 진열창
   기호: 건너뛰기 불가 광고 창
   연결: 수리점 진열창 화면마다 '건너뛰기 불가' 광고가 떠서 영상이 넘어가지 않는다. (끝나지 않는 광고 = 사이트를 쓰며 겪은 불편)
@@ -1978,6 +2012,7 @@
 - 우려
   유형: 이슈
   답변: Q173
+  첫문장: People's biggest concerns about the internet are security and privacy, and I've been through it myself.
   위치: 10. 은행 ATM 위 카메라
   기호: 자물쇠 채운 웹캠
   연결: 은행 ATM 위 카메라에 자물쇠가 채워져 있다. (자물쇠 웹캠 = 보안 걱정 → 개인정보 우려)
@@ -2021,7 +2056,8 @@
   난이도: Int
 - 용도
   유형: 루틴
-  답변: Q119
+  답변: Q108
+  첫문장: Besides making calls, I use my phone to do pretty much everything online.
   위치: 2. 가게 안 시연대
   기호: 앱 아이콘 가득한 홈 화면
   연결: 가게 안 시연대 휴대폰에 앱 아이콘 가득한 홈 화면이 켜져 있다. (앱 가득한 홈 화면 = 매일 쓰는 용도 → 휴대폰 용도)
@@ -2033,6 +2069,7 @@
 - 첫전화기비교
   유형: 비교
   답변: Q114
+  첫문장: My first phone was nothing like the smartphone I use now.
   위치: 3. 중고폰 진열장
   기호: 낡은 폴더폰
   연결: 중고폰 진열장 맨 아래 칸에 낡은 폴더폰이 놓여 있다. (폴더폰 = 첫 휴대폰 → 첫 전화기와 비교)
@@ -2045,6 +2082,7 @@
 - 문제
   유형: 경험
   답변: Q115
+  첫문장: The biggest problem I've had with my phone is the battery.
   위치: 4. 수리 접수대
   기호: 부풀어 오른 배터리
   연결: 수리 접수대 위에 부풀어 오른 배터리가 놓여 있다. (부푼 배터리 = 고장 → 휴대폰 문제 경험)
@@ -2076,6 +2114,7 @@
 - 기억
   유형: 경험
   답변: Q115
+  첫문장: The most memorable call I've ever had almost didn't happen because of my battery.
   위치: 7. 우체국 창구
   기호: 오래된 음성 메시지 테이프
   연결: 우체국 창구에 오래된 음성 메시지 테이프가 맡겨져 있다. (음성 메시지 = 잊지 못할 통화 → 기억에 남는 통화)
@@ -2096,6 +2135,7 @@
 - 이용변화
   유형: 비교
   답변: Q114
+  첫문장: The way people use phones has changed a lot, and my old phone shows it best.
   위치: 9. 공원 타임캡슐 표지석
   기호: 타임캡슐 속 구형 스마트폰
   연결: 공원 타임캡슐 표지석 위에 구형 스마트폰이 올려져 있다. (구형 스마트폰 = 5년 전 → 이용 변화)
@@ -2125,7 +2165,8 @@
 
 - 기술
   유형: 묘사
-  답변: Q122
+  답변: Q109
+  첫문장: In Korea, smartphones are by far the most common technology, and people use them mainly to go online.
   위치: 1. 번화가 사거리
   기호: 거리 가득 메운 전광판
   연결: 번화가 사거리 건물마다 전광판이 거리를 가득 메운다. (전광판 = 사람들이 쓰는 기술 → 흔한 기술)
@@ -2136,7 +2177,8 @@
   난이도: Int
 - 내기술
   유형: 묘사
-  답변: Q123
+  답변: Q108
+  첫문장: The technology I can't live without is my smartphone, and I use it mostly to go online.
   위치: 2. 카페 콘센트 자리
   기호: 손때 묻은 내 노트북
   연결: 카페 콘센트 자리에 손때 묻은 내 노트북이 충전 중이다. (내 노트북 = 매일 쓰는 기술 → 내가 쓰는 기술)
@@ -2147,7 +2189,8 @@
   난이도: Int
 - 과거현재
   유형: 비교
-  답변: Q174
+  답변: Q114
+  첫문장: My earliest memory of technology is my first cell phone, which I got in middle school.
   위치: 3. 전파상 쇼윈도
   기호: 브라운관 컴퓨터 모니터
   연결: 전파상 쇼윈도에 브라운관 컴퓨터 모니터가 놓여 있다. (브라운관 모니터 = 옛날 기술 → 기술의 첫 기억)
@@ -2158,7 +2201,8 @@
   난이도: Adv
 - 문제
   유형: 경험
-  답변: Q123
+  답변: Q115
+  첫문장: The tech problem I remember best was with my phone battery.
   위치: 4. 전파상 수리대
   기호: 연기 나는 멀티탭
   연결: 전파상 수리대 위 멀티탭에서 연기가 피어오른다. (연기 나는 멀티탭 = 고장 → 기술 의존 문제)
@@ -2168,7 +2212,8 @@
   난이도: Adv
 - 최신기술
   유형: 비교
-  답변: Q174
+  답변: Q074
+  첫문장: The hottest technology in Korea right now is definitely AI, which is closely tied to our chip industry.
   위치: 5. 가전 매장 쇼윈도
   기호: 반은 카세트, 반은 AI 스피커
   연결: 가전 매장 쇼윈도에 반쪽은 낡은 카세트 녹음기, 반쪽은 AI 스피커인 기계가 놓여 있다. (반반 = 요즘 인기 기술이 예전과 어떻게 달라졌나 → 최신 기술)
@@ -2180,7 +2225,8 @@
   메모: 14번 출제. 출처: 사용자 제보 + 오픽만수르 기술 14·15번 글(2024-03-12)
 - 관련기사
   유형: 이슈
-  답변: Q122
+  답변: Q173
+  첫문장: The tech news that stuck with me most was about hacking, partly because it happened to me, too.
   위치: 6. 지하철역 신문 가판대
   기호: AI 호외 신문
   연결: 지하철역 가판대에 'AI가 일자리 바꾼다' 호외 신문이 수북이 쌓여 있다. (호외 = 최근 본 기술 뉴스 → 기술 관련 기사)
@@ -2198,12 +2244,14 @@
 
 - 날씨계절
   유형: 묘사
-  답변: Q126
+  답변: Q103
+  첫문장: Korea has four distinct seasons, and each one changes how people spend their time.
   위치: 1. 동네 게시판
   기호: 사계절 그림 달력
   연결: 동네 게시판에 사계절 그림 달력이 붙어 있다. (사계절 달력 = 계절 → 우리나라 날씨)
   신호: the weather in your country
   장면: 사계절 달력이 휙휙 넘어가며 창문에 붙은 온도계를 부글부글 끓게 하고, 마지막 장에서 어릴 적 눈사람 사진이 떨어진다 → 오늘날씨 / 과거현재
+  질문: Tell me about the weather in your country. Are there different seasons? What is the weather typically like?
   원문: 우리나라 날씨와 계절 묘사
   난이도: Int
 - 오늘날씨
@@ -2219,10 +2267,12 @@
 - 극단날씨
   유형: 경험
   답변: Q128
+  첫문장: The most extreme weather I've ever experienced was a typhoon on Jeju Island.
   위치: 3. 버스정류장 휴지통
   기호: 바람에 뒤집힌 우산
   연결: 버스정류장 휴지통에 바람에 뒤집힌 우산이 꽂혀 있다. (뒤집힌 우산 = 폭풍 → 악천후 경험)
   신호: severe weather caused problems
+  질문: Severe weather can often cause serious problems. Tell me about an experience you had when the weather created some kind of problems. Maybe roads were flooded, maybe schools and businesses were closed due to snow or cold weather conditions. Tell me about an experience you had when severe weather created some kind of problem. Give me lots of details.
   원문: 극단적 날씨 관련 경험 묘사
   난이도: Adv
 - 과거현재
@@ -2264,21 +2314,25 @@
   난이도: Int
 - 어릴때
   유형: 비교
-  답변: Q132
+  답변: Q163
+  첫문장: When I was a kid, getting around was a lot slower than it is now.
   위치: 3. 자전거 보관대
   기호: 녹슨 세발자전거
   연결: 자전거 보관대 끝에 녹슨 세발자전거가 묶여 있다. (세발자전거 = 어릴 때 이동 → 어린 시절 교통 비교)
   신호: travel when you were a child
   장면: 녹슨 세발자전거가 내리막을 질주하다 바퀴가 펑크 난 타이어로 변해 펑 터진다 → 문제
+  질문: How did you travel when you were a child? Were the types of transportation different back then? Describe for me how people used to get around in your city or town.
   원문: 어렸을 때의 교통수단 묘사 || 어렸을 때의 사람들의 교통수단 묘사
   난이도: Adv
 - 문제
   유형: 경험
-  답변: Q133
+  답변: Q156
+  첫문장: The worst transportation problem I've had was getting stuck in holiday traffic last Chuseok.
   위치: 4. 정비소 앞
   기호: 펑크 난 타이어
   연결: 정비소 앞에 펑크 난 타이어가 세워져 있다. (펑크 타이어 = 길에서 생긴 문제 → 교통 문제 경험)
   신호: a transportation problem you faced
+  질문: Problems often arise related to transportation. Cars break down, trains run late, or there are traffic jams. Tell me about a transportation problem that you once faced. Tell me everything that happened and what you did to deal with the situation.
   원문: 교통편 사용 중 본인이 겪은 문제 설명
   난이도: Adv
 
@@ -2427,12 +2481,14 @@
   난이도: Int
 - 기억
   유형: 경험
-  답변: Q145
+  답변: Q128
+  첫문장: The most memorable hotel I've stayed at was on Jeju Island, and not just because of the view.
   위치: 3. 여행사 창문
   기호: 바닷가 리조트 엽서
   연결: 여행사 창문에 바닷가 리조트 엽서가 붙어 있다. (리조트 엽서 = 기억에 남는 호텔 → 기억에 남는 호텔)
   신호: a hotel that you remember
   장면: 엽서 속 파도가 철썩 튀어나와 구겨진 체크아웃 영수증을 흠뻑 적신다 → 최근
+  질문: People often have memories of especially beautiful and interesting hotels. Tell me about a hotel that you remember for some reason. Where was it? What did it look like? Describe it for me in as much detail as possible.
   원문: 기억에 남는 호텔 묘사와 기억에 남는 이유 설명
   난이도: Adv
 - 최근
@@ -2502,12 +2558,14 @@
 
 - 장소
   유형: 묘사
-  답변: Q151
+  답변: Q103
+  첫문장: Where people in Korea go in their free time really depends on the season.
   위치: 1. 공원 잔디밭
   기호: 공원 잔디밭 돗자리
   연결: 공원 잔디밭에 돗자리가 깔려 있다. (돗자리 = 여가 장소 → 사람들이 여가에 가는 곳)
   신호: places people spend free time
   장면: 공원 돗자리가 날아올라 모래시계를 둘둘 휘감고, 그 위로 보드게임 주사위가 데굴데굴 굴러다닌다 → 과거현재 / 하는일
+  질문: Tell me about some places people in your country like to spend their free time. Do they visit parks, beaches or other places? What are some popular free time locations?
   원문: 우리나라 사람들이 자유시간에 가는 장소들 묘사
   난이도: Int
 - 과거현재
@@ -2523,11 +2581,13 @@
   난이도: Adv
 - 최근
   유형: 경험
-  답변: Q154
+  답변: Q200
+  첫문장: My last free day was Saturday, which I spent with my two best friends from college.
   위치: 3. 영화관 매표소
   기호: 찢어진 영화표 반쪽
   연결: 영화관 매표소 창구에 찢어진 영화표 반쪽이 끼워져 있다. (영화표 반쪽 = 최근 여가 → 최근 자유 시간)
   신호: last time you had free time
+  질문: Tell me about the last time you had some free time. What did you do? Who did you spend your free time with? Tell me everything that happened the last time you had some free time.
   원문: 최근 자유시간에 본인이 한 일 설명
   난이도: Adv
 - 하는일
@@ -2573,6 +2633,7 @@
 - 하는일
   유형: 루틴
   답변: Q156
+  첫문장: On Chuseok, most families gather in their hometowns, and last Chuseok was a typical one for us.
   위치: 2. 떡집 진열대
   기호: 말랑한 송편 반죽
   연결: 떡집 진열대에 말랑한 송편 반죽이 쌓여 있다. (송편 반죽 = 명절에 하는 일 → 휴일에 하는 일)
@@ -2594,6 +2655,7 @@
 - 최근
   유형: 경험
   답변: Q156
+  첫문장: My most recent holiday was Chuseok, and it started with a nightmare drive.
   위치: 4. 전자제품 가게 소파
   기호: 소파 위 TV 리모컨
   연결: 전자제품 가게 전시 소파 위에 TV 리모컨이 놓여 있다. (리모컨 = 집에서 보낸 휴일 → 최근 휴일)
@@ -2616,6 +2678,7 @@
 - 걱정
   유형: 이슈
   답변: Q156
+  첫문장: Holidays in Korea come with real concerns, and Chuseok traffic is the biggest one.
   위치: 6. 골목 쓰레기 배출장
   기호: 터질 듯한 쓰레기봉투
   연결: 골목 쓰레기 배출장에 터질 듯한 쓰레기봉투가 쌓여 있다. (터질 듯한 봉투 = 명절 뒤 문제 → 휴일 걱정)
@@ -2658,20 +2721,24 @@
 - 최근
   유형: 경험
   답변: Q200
+  첫문장: Last weekend, I spent the whole Saturday with my two best friends from college.
   위치: 3. 사진 인화기 앞
   기호: 방금 뽑은 폴라로이드 사진
   연결: 즉석 사진 인화기 앞에 방금 뽑은 폴라로이드 사진이 떨어져 있다. (폴라로이드 = 최근 만남 → 최근에 만난 일)
   신호: the last time you met them
   장면: 폴라로이드 사진이 현상되며 생일 고깔모자가 솟아나고, 사진 속 친구 집 초인종이 띵동띵동 울린다 → 이벤트 / 방문최근
+  질문: Tell me about something you did with your family or friends recently. Who were you with, what did you do, and how was it?
   원문: 가족/친구와 최근에 했던 일 묘사
   난이도: Int
 - 이벤트
   유형: 경험
   답변: Q161
+  첫문장: A special event I'll always remember is a beach trip with my college friends.
   위치: 4. 파티용품점 쇼윈도
   기호: 생일 고깔모자
   연결: 파티용품점 쇼윈도에 생일 고깔모자가 쌓여 있다. (고깔모자 = 특별한 날 → 함께한 행사)
   신호: a special event or holiday
+  질문: Could you tell me about a special event or a holiday you celebrated with your family or friends? Tell me all about that event or the holiday from beginning to end.
   원문: 가족/친구와 보낸 특별했던 이벤트 또는 휴일 설명
   난이도: Int
 - 방문최근
@@ -2697,11 +2764,13 @@
 - 방문어릴때
   유형: 경험
   답변: Q163
+  첫문장: When I was a kid, the place I looked forward to most was my grandmother's house.
   위치: 7. 할머니댁 골목 평상
   기호: 할머니댁 사탕 단지
   연결: 할머니댁 골목 평상 위에 사탕 단지가 놓여 있다. (사탕 단지 = 어릴 적 방문 → 어린 시절 방문 기억)
   신호: a visit in your childhood
   장면: 사탕 단지 뚜껑을 열자 안에서 친구 집 초인종이 미친 듯이 울린다 → 방문최근
+  질문: Talk about a visit to a friend or a family member in your childhood. Who did you visit and whom did you go with? What do you remember about that visit? What made the visit special?
   원문: 가족/친구 집에 어렸을 때 방문했던 경험 묘사
   난이도: Int
 - 2명비교
@@ -3340,9 +3409,9 @@ K: pretty much everything, biggest category, cardboard, delivery boxes, flatten 
 A: Recycling has changed a lot since I was a kid. Back then, it was mostly voluntary. At my elementary school, we had a paper collection day, so I'd tie up old newspapers with string and bring them to school. Empty bottles usually went to the local junk dealer, who pushed a cart around the neighborhood. There was no real pickup system, and honestly, people didn't care that much. These days, it's a whole different story. Recycling trucks come right to the gate of our apartment complex every week, and everything has to be sorted properly. People's attitudes have changed, too. Old notices used to say "Please cooperate," but now they say "Fines for violations." People take it much more seriously, partly because of the fines, but also because they care about the environment.
 K: since I was a kid, mostly voluntary, paper collection day, tie up old newspapers with string, Empty bottles, local junk dealer, pushed a cart, no real pickup system, didn't care that much, whole different story, Recycling trucks, gate of our apartment complex, sorted properly, attitudes have changed, Please cooperate, Fines for violations, much more seriously, care about the environment
 
-산업01-Q074-[만능] 유명한 산업·매력 있는 업계·사람들이 관심 갖는 업계: Tell me about one industry in your country that is well-known. You can talk about any industry such as the entertainment, technology, automotive industry or other industries. Pick one industry and tell me all about it.
-A: One of the most well-known industries in Korea is consumer electronics, along with semiconductors. Korean companies are incredibly competitive, and their products are exported all over the world. They've changed our daily lives, too. For example, the dishwasher has freed up our evenings, because we just load it and press a button. These days, this field is like a giant magnet for talented people. Chip makers and IT companies offer some of the highest salaries, and with AI booming, the industry feels like the future. That's why so many people are interested in it. At tech fairs, the smart appliance and chip booths are always packed. As a computer engineering grad, I totally get the appeal, and I think this industry will stay in the spotlight for a long time.
-K: most well-known industries, consumer electronics, semiconductors, incredibly competitive, exported all over the world, changed our daily lives, dishwasher, freed up our evenings, press a button, giant magnet, highest salaries, AI booming, feels like the future, so many people are interested, tech fairs, smart appliance and chip booths, always packed, computer engineering grad, get the appeal, stay in the spotlight
+산업01-Q074-[만능] 유명한 산업·매력 있는 업계·사람들이 관심 갖는 업계·요즘 인기 기술 (14번): Tell me about one industry in your country that is well-known. You can talk about any industry such as the entertainment, technology, automotive industry or other industries. Pick one industry and tell me all about it.
+A: Korea is best known for its semiconductor industry, and these days, AI is at the center of it. Korean chip makers produce a huge share of the memory chips that power AI, so the whole field is booming. Just a few years ago, AI speakers misunderstood you half the time. Now AI can hold a natural conversation and even write code, and it's built into everything from phones to fridges. It's made life way more efficient, although some people rely on it a little too much. No wonder the industry is like a giant magnet for talented people. The salaries are among the highest in the country, and the work feels like the future.
+K: semiconductor industry, AI is at the center, memory chips that power AI, the whole field is booming, Just a few years ago, misunderstood you half the time, natural conversation, write code, from phones to fridges, way more efficient, rely on it a little too much, No wonder, giant magnet for talented people, among the highest, feels like the future
 
 산업02-Q075-[만능] 유명한 기업·젊은이들이 가고 싶어 하는 기업: Can you tell me about one promising or famous company in this particular industry? Tell me how the company started, and all the things that have happened that made it become so well-known.
 A: The company that stands out the most is easily Samsung. It was founded in 1938, but believe it or not, it started as a small trading company selling dried fish and groceries. It entered the electronics market in the late 1960s, and its first products, like black-and-white TVs, were pretty basic. By the 1990s, it had become a global brand. Today, it's not just famous; it's also the company young people want to join the most. Big conglomerates like Samsung, Hyundai, and SK, and tech firms like Naver and Kakao, are always at the top of the list. They offer great salaries, benefits, and job security. Wearing one of their ID badges is kind of a status symbol, so competition to get in is incredibly fierce.
@@ -3384,17 +3453,17 @@ K: most gatherings happen, bars and restaurants, meet up for drinks, staff dinne
 A: A gathering I remember well was a holiday party with my friends last Christmas. We started with dinner at a nice Japanese restaurant and shared a huge platter of fish, and everything was super fresh. After that, we went to a friend's place, where there was a Christmas tree covered in string lights, and we exchanged gifts and played board games until late. It was a blast, but it also reminded me of the biggest concern about gatherings, which is drinking too much. A few people got pretty wasted, and one guy even kicked an empty bottle on the way out and it smashed. Noise, fights, and drunk driving are what people worry about the most. So these days, I try to drink moderately and make sure everyone gets home safely.
 K: holiday party, last Christmas, nice Japanese restaurant, huge platter of fish, super fresh, friend's place, Christmas tree, string lights, exchanged gifts, played board games until late, It was a blast, biggest concern, drinking too much, pretty wasted, kicked an empty bottle, smashed, Noise, fights, and drunk driving, worry about the most, drink moderately, gets home safely
 
-모임03-Q088-[만능] 모임 기억·파티 준비를 도운 경험·행사 준비 이슈: Sometimes when people get together for celebrations or gatherings, unexpected things can happen. Tell me all about something unexpected that happened at a celebration or a gathering in the area where you live. Tell me what happened from beginning to end.
-A: One gathering I'll never forget was our office year-end party last December. I helped prepare it, and I was in charge of decorations. We rented a small party room, set up a tree, and I blew up about a hundred balloons with a pump until my arms were sore. Planning it wasn't easy, though. At the meeting beforehand, people argued about the budget. Some wanted a fancy venue, while others thought it was a waste of money, so we compromised on a cheaper room and better food. The party itself was great, but I drank way too much. The next morning, I had a terrible hangover and had to grab hangover medicine and stomach pills from the pharmacy. Ever since then, I've been a lot more careful.
-K: never forget, office year-end party, helped prepare it, in charge of decorations, small party room, a hundred balloons, until my arms were sore, wasn't easy, argued about the budget, fancy venue, waste of money, compromised, cheaper room and better food, drank way too much, terrible hangover, hangover medicine and stomach pills, a lot more careful
+모임03-Q088-[만능] 모임 기억·파티 준비를 도운 경험·행사 준비 이슈·배달로 행사 준비: Sometimes when people get together for celebrations or gatherings, unexpected things can happen. Tell me all about something unexpected that happened at a celebration or a gathering in the area where you live. Tell me what happened from beginning to end.
+A: One gathering I'll never forget is one I helped organize. It was our office year-end party last December, and I was in charge of the food. At the planning meeting, people argued about the budget. Some wanted a fancy restaurant, while others thought it was a waste of money, so we compromised on a small party room and delivery food. I ordered ten pizzas, fried chicken, and a cake through a delivery app and scheduled everything for exactly six. Of course, the chicken showed up forty minutes late, and I was panicking the whole time. Still, it turned out to be the best party we'd ever had.
+K: never forget, helped organize, office year-end party, in charge of the food, planning meeting, argued about the budget, fancy restaurant, waste of money, compromised, delivery food, ten pizzas, delivery app, exactly six, forty minutes late, panicking the whole time, best party we'd ever had
 
-식품01-Q091-[만능] 건강한 사람들의 음식·식습관·내가 아는 건강한 사람: Many people try to eat healthy these days. What kinds of foods are healthy and why are they healthy for us?
-A: Healthy people tend to eat simple, natural food. Think baked sweet potatoes, boiled eggs, vegetables, and fish, instead of processed snacks. They also have good eating habits. They eat balanced meals with a little bit of everything, kind of like a school lunch tray with separate sections, and they don't overeat or go heavy on salt. The healthiest person I know is my mom. She's in her sixties, but she goes hiking every weekend and has even collected medals for finishing long mountain trails. She cooks almost everything at home, eats lots of vegetables, and never skips breakfast. She's also in bed by ten every night. Honestly, she has way more energy than I do, and she's my role model when it comes to health.
-K: simple, natural food, baked sweet potatoes, boiled eggs, vegetables, and fish, processed snacks, good eating habits, balanced meals, a little bit of everything, school lunch tray, separate sections, don't overeat, heavy on salt, healthiest person I know, my mom, in her sixties, goes hiking every weekend, collected medals, cooks almost everything at home, never skips breakfast, in bed by ten, way more energy, my role model
+식품01-Q091-[만능] 건강한 음식·건강한 식습관·건강한 사람·건강 식품·우리나라 대표 음식: Many people try to eat healthy these days. What kinds of foods are healthy and why are they healthy for us?
+A: Healthy food doesn't have to be fancy, and the best example I know is my mom's diet. My mom is in her sixties, but she has more energy than I do, and I'm sure it's because of her diet. She eats simple, natural food, like vegetables, grilled mackerel, and kimchi, which are packed with fiber, healthy fats, and good bacteria. Her specialty is kimchi stew, a classic Korean dish made with aged kimchi, pork, and tofu. It's served boiling hot in a stone pot with rice, and Koreans eat it all year round, especially on cold winter days. She cooks at home, never skips breakfast, and goes easy on salt.
+K: doesn't have to be fancy, my mom's diet, in her sixties, more energy than I do, because of her diet, simple, natural food, grilled mackerel, fiber, healthy fats, and good bacteria, kimchi stew, aged kimchi, pork, and tofu, boiling hot, stone pot, all year round, cold winter days, cooks at home, never skips breakfast, goes easy on salt
 
-식품03-Q093-[만능] 건강식을 먹게 된 계기·음식 관련 기억·식품 오염 뉴스: Tell me about a memorable experience you had while eating something. It could have been something good or bad. What happened? Why was it so memorable or special? Tell me everything in as much detail as possible.
-A: I started eating healthy because of my mom. When I was a kid, she packed lunch boxes with vegetables and meat every day and made me drink a glass of milk every morning. Still, I've had some bad food experiences. A few months ago, I was starving, so I wolfed down my dinner way too fast and got terrible indigestion. My stomach was a mess, I had a fever, and I had to rush to the pharmacy for medicine. That made me much more careful about what and how I eat. I also pay attention to food safety news. Recently, there was a food poisoning outbreak linked to sliced onions on fast-food burgers, and some restaurants stopped selling them for a while. Since then, I always check where my food comes from.
-K: started eating healthy, because of my mom, packed lunch boxes, vegetables and meat, glass of milk every morning, bad food experiences, starving, wolfed down my dinner, terrible indigestion, stomach was a mess, had a fever, rush to the pharmacy, much more careful, food safety news, food poisoning outbreak, sliced onions, fast-food burgers, stopped selling them, where my food comes from
+식품03-Q093-[만능] 음식 관련 기억·건강식을 먹게 된 계기·식품 오염 뉴스·건강 문제·건강 뉴스·건강 사건: Tell me about a memorable experience you had while eating something. It could have been something good or bad. What happened? Why was it so memorable or special? Tell me everything in as much detail as possible.
+A: My most memorable food experience is actually a pretty painful one. A couple of years ago, I was starving after work, so I wolfed down a huge bowl of spicy noodles way too fast. That night, I got terrible indigestion and a fever, and I had to rush to a late-night pharmacy for medicine. That's when I started eating healthier, with more vegetables and no more late-night meals. Around the same time, a food poisoning outbreak linked to sliced onions on fast-food burgers was all over the news. About a hundred people got sick, and some chains pulled onions for weeks. Since then, I've been much more careful about what I eat and where it comes from.
+K: memorable food experience, pretty painful, starving after work, wolfed down, spicy noodles, way too fast, terrible indigestion, a fever, late-night pharmacy, started eating healthier, more vegetables, no more late-night meals, food poisoning outbreak, sliced onions, fast-food burgers, all over the news, About a hundred people got sick, pulled onions for weeks, much more careful, where it comes from
 
 건강01-Q096-[만능] 건강 루틴·새로 시도한 것·동네 식료품점·헬스장의 과거와 현재: Tell me about all the things you do in order to stay healthy.
 A: I have a few habits that keep me healthy. On weekday mornings, I go jogging in the park, and three times a week I work out at the gym near my place. For food, I shop at a big local supermarket across from the park. It's cheap and fresh and has everything from vegetables to seafood. Recently, I also tried something new, a riverside walking meditation class. I'd always focused on intense workouts, but stress was wearing me down, so I wanted a calmer approach, and it really helped me sleep better. My gym has changed a lot, too. When I first joined, it had rusty barbells and a paper sign-in sheet. Now, I scan a QR code to get in, and the treadmills have touchscreens.
@@ -3412,25 +3481,21 @@ K: changed a lot between generations, my parents' day, simply meant not being si
 A: Korea is a peninsula, so it's surrounded by the sea on three sides, and about seventy percent of the country is mountains. Big rivers like the Han run through major cities, and the coastline has beautiful beaches, especially around Busan. Just across the sea from Busan is Japan, one of our closest neighbors. Japanese people are known for being polite and considerate, and they keep their traditions alive, like visiting shrines with red gates and displaying traditional dolls. Our region has a complicated history, though. One event that still shapes everything is the 1953 Korean War Armistice. It stopped the fighting, but it was only a ceasefire, not a peace treaty. That's why Korea is still technically at war with the North, and it affects our relationships with all our neighbors.
 K: a peninsula, sea on three sides, seventy percent of the country is mountains, Big rivers like the Han, major cities, beautiful beaches, around Busan, across the sea from Busan, Japan, closest neighbors, polite and considerate, keep their traditions alive, shrines with red gates, traditional dolls, complicated history, 1953 Korean War Armistice, stopped the fighting, only a ceasefire, not a peace treaty, technically at war, relationships with all our neighbors
 
-지형02-Q103-[만능] 야외 활동·사람들이 시간 날 때 하는 활동: Tell me about the outdoor activities that are popular in your country. Do people go hiking, bike or swim? What do people typically do outdoors?
-A: Koreans love spending their free time outdoors. Since about seventy percent of the country is mountains, hiking is huge. On weekends, the trails are packed with people in colorful hiking gear, using hiking poles. Camping is really popular, too, and in winter, people go skiing and snowboarding. Because there are so many rivers, riverside parks are perfect for biking, jogging, and picnics, and in summer, everyone heads to the beach. Of course, not everything happens outdoors. After a hike, a lot of people grab beer and fried chicken with friends. Honestly, that's one of the most common ways to unwind here. So I'd say people's free time is a mix of staying active outside and hanging out over food and drinks.
-K: free time outdoors, seventy percent of the country is mountains, hiking is huge, packed with people, colorful hiking gear, hiking poles, Camping, skiing and snowboarding, riverside parks, biking, jogging, and picnics, heads to the beach, not everything happens outdoors, beer and fried chicken, most common ways to unwind, staying active outside, food and drinks
+지형02-Q103-[만능] 야외 활동·사람들이 시간 날 때 하는 활동·자유시간에 가는 장소·우리나라 날씨와 계절: Tell me about the outdoor activities that are popular in your country. Do people go hiking, bike or swim? What do people typically do outdoors?
+A: Outdoor activities in Korea really depend on the season. About seventy percent of the country is mountains, so hiking is popular all year round. Spring and fall are mild and sunny, so trails and riverside parks are packed, especially when the cherry blossoms or fall leaves are out. Summer is scorching hot and humid, with a monsoon season in July, so everyone heads to the beach or cool mountain valleys. Winter is freezing, with mornings often dropping to minus ten, which is why ski resorts are so crowded. If you ask me, nothing beats a hike on a crisp fall day.
+K: depend on the season, seventy percent, mountains, hiking is popular all year round, mild and sunny, riverside parks, cherry blossoms, fall leaves, scorching hot and humid, monsoon season, the beach, mountain valleys, freezing, minus ten, ski resorts, nothing beats, crisp fall day
 
 지형03-Q104-[만능] 어린 시절 지형 관련 추억·어릴 때 가장 좋아한 곳: Tell me about an early memory of your country's geography. Perhaps, you visited a special place or went to an important natural landmark. Describe what you saw when you visited that special place.
 A: Since Korea is a peninsula, there are beaches everywhere, and my favorite place as a kid was a famous beach on the south coast. My family went there almost every summer. I still remember how packed it was during peak season, with colorful parasols covering the sand as far as I could see. I spent hours building sandcastles with my little red bucket and collecting seashells. One time, I found a huge conch shell and held it to my ear, convinced I could hear the ocean. In the evenings, we'd eat grilled seafood at the restaurants along the beach. Those summers are some of my happiest childhood memories, and whenever I smell the ocean, it all comes back to me.
 K: a peninsula, beaches everywhere, my favorite place as a kid, famous beach on the south coast, almost every summer, packed, peak season, colorful parasols, as far as I could see, building sandcastles, little red bucket, collecting seashells, huge conch shell, held it to my ear, hear the ocean, grilled seafood, along the beach, happiest childhood memories, smell the ocean, all comes back to me
 
-지형04-Q105-자연 속에서 기억에 남는 경험 (동해안 가족 여행): People often have memorable and moving experiences when they explore their country's geography. You might climb a famous mountain or swim at a beautiful beach. Tell me the story of a memorable time you had while visiting a natural place in your country.
-A: One of my most memorable trips was a family trip to the east coast two summers ago. We rented a little cabin right by the beach, and every morning, we woke up to the sound of the waves. The east coast is famous for its clear blue water and the mountains that come right down to the sea, so the views were incredible. During the day, we walked along the shore and went swimming, and in the evening, we bought fresh snow crabs at the local market. My dad steamed them on the cabin's barbecue grill, and we ate outside while watching the sunset. It wasn't a fancy trip, but spending time together in nature like that is something I'll never forget.
-K: most memorable trips, family trip to the east coast, two summers ago, little cabin right by the beach, sound of the waves, clear blue water, mountains that come right down to the sea, views were incredible, walked along the shore, went swimming, fresh snow crabs, local market, steamed them, barbecue grill, watching the sunset, wasn't a fancy trip, together in nature, never forget
+인터넷01-Q108-[만능] 내 인터넷 습관·어제 인터넷으로 한 일·매일 쓰는 기술·통화 외 용도: What are your usual habits when you are online? Do you usually share videos, do your shopping, read the news, etc? What do you usually do online?
+A: Honestly, I'm online almost all day, and I do most of it on my smartphone. I skim the headlines, check the weather, and reply to messages before I even get out of bed. Yesterday was a perfect example. On the subway, I read an article about the new subway fares, and during my lunch break, I finally ordered some vitamins I'd been meaning to buy for weeks. In the evening, I paid my phone bill and booked movie tickets for the weekend, and then I ended up watching YouTube way longer than I'd planned. If my phone died for a day, I honestly wouldn't know what to do with myself.
+K: online almost all day, on my smartphone, skim the headlines, check the weather, reply to messages, before I even get out of bed, Yesterday was a perfect example, On the subway, the new subway fares, lunch break, ordered some vitamins, meaning to buy for weeks, paid my phone bill, booked movie tickets, watching YouTube, way longer than I'd planned, If my phone died, wouldn't know what to do
 
-인터넷01-Q108-[만능] 내 인터넷 습관·일상적인 인터넷·어제 인터넷으로 한 일: What are your usual habits when you are online? Do you usually share videos, do your shopping, read the news, etc? What do you usually do online?
-A: I'm basically online all day. My routine starts the second I wake up. I check the news headlines, then the weather, and then I reply to messages. On my way to work, I scroll through social media, and at the office, I'm online constantly for emails and research. I also do all my banking on my phone, like transferring money and paying bills, so my phone is pretty much always plugged into a charger. Yesterday was a perfect example. I followed my usual morning routine, ordered some vitamins online during my lunch break, paid my phone bill in the evening, and then ended up watching YouTube way longer than I planned before bed. So the internet is part of almost everything I do.
-K: online all day, the second I wake up, news headlines, the weather, reply to messages, scroll through social media, online constantly, emails and research, all my banking on my phone, transferring money and paying bills, plugged into a charger, Yesterday was a perfect example, usual morning routine, ordered some vitamins online, lunch break, paid my phone bill, way longer than I planned, part of almost everything
-
-인터넷02-Q109-[만능] 사람들이 인터넷으로 하는 일·내가 보는 동영상·좋아하는 사이트: Tell me about your favorite website or type of website you visit. Why do you like it? Give me as many details as you can.
-A: People in Korea use the internet for almost everything, like searching for restaurants and store hours, shopping, messaging, and of course, watching videos. For me, the website I use the most is definitely YouTube. I'm subscribed to tons of channels, and whenever there's a new upload, I get a notification. My favorite kind of video is mukbang, where people eat huge amounts of food. They're weirdly satisfying to watch. I also scroll through short-form videos on the subway. Besides fun stuff, I watch news clips, music videos, and even online lectures. What I like most about YouTube is that there's something for every mood, and the recommendations are spot-on. Honestly, it's become my main source of both entertainment and information.
-K: almost everything, restaurants and store hours, shopping, messaging, watching videos, website I use the most, YouTube, subscribed to tons of channels, new upload, notification, mukbang, huge amounts of food, weirdly satisfying, short-form videos, on the subway, news clips, music videos, and even online lectures, something for every mood, spot-on, entertainment and information
+인터넷02-Q109-[만능] 사람들이 인터넷으로 하는 일·좋아하는 웹사이트·주로 보는 동영상·사람들이 쓰는 기술: What do people in your country usually do on the internet?
+A: In Korea, being online is just part of everyday life. People use the internet for almost everything, like searching for restaurants, shopping, messaging, and watching videos. For me, the website I use the most is definitely YouTube. My favorite kind of video is mukbang, where people eat huge amounts of food, which is weirdly satisfying to watch. I also scroll through short-form videos on the subway and watch news clips and even online lectures. What I like most is that there's something for every mood, and the recommendations are spot-on. Honestly, it's become my main source of both entertainment and information.
+K: part of everyday life, almost everything, searching for restaurants, shopping, watching videos, use the most, YouTube, mukbang, huge amounts of food, weirdly satisfying, short-form videos, news clips, online lectures, something for every mood, spot-on, entertainment and information
 
 인터넷03-Q110-[만능] 처음 인터넷 하던 때·사이트를 쓰게 된 계기·연령별 차이: When did you first become interested in surfing the internet? Tell me about your first experience or experiences of surfing the internet in great detail. What were your first impressions of it? What do you remember about it?
 A: I still remember surfing the internet for the first time. We had a dial-up connection, so the modem made this loud screeching noise, and web pages loaded one line at a time on our bulky monitor. My mom always reminded me not to pick up the phone, or it would cut the connection. I started using YouTube in high school, after a friend sent me a link to a hilarious video. I was hooked right away. These days, the internet is completely different, and how people use it really depends on age. Young people are on their phones all the time, making videos and posting on social media. Older people mostly use it for news and messaging, and many of them fall for scams, so younger family members often have to help them out.
@@ -3440,41 +3505,29 @@ K: for the first time, dial-up connection, loud screeching noise, one line at a 
 A: My favorite thing about my phone is definitely the camera. It takes amazing photos, even at night, and the zoom is incredible. I also love listening to music with my wireless earbuds, but the camera is the main reason I chose this phone. When my old phone started dying, I knew I'd stick with Samsung, so the real question was which model to get. I spent a whole evening watching comparison videos on YouTube and reading user reviews. In the end, I went with the latest Galaxy flagship, mostly because its camera got the best reviews. It was a bit pricey, but I use the camera every single day, whether I'm taking food pics or photos of my friends, so it was totally worth it.
 K: favorite thing about my phone, the camera, even at night, the zoom is incredible, wireless earbuds, main reason I chose this phone, old phone started dying, stick with Samsung, which model to get, comparison videos on YouTube, user reviews, latest Galaxy flagship, best reviews, a bit pricey, every single day, food pics, totally worth it
 
-전화기02-Q114-[만능] 첫 전화기와 지금·사람들의 휴대폰 이용 변화: Tell me about the first phone you used. How was it? How was it different from the phone you are using now?
-A: My first cell phone was a basic flip phone. It could only make calls and send texts, and it was so bulky and heavy that it felt like a brick. Phones have come a long way since then, and now I can do almost everything on my smartphone. Even compared to five years ago, the way people use their phones has changed a lot. Back then, people mostly searched online or read the news, because mobile internet was pretty slow. Now, with 5G and free Wi-Fi everywhere, people stream videos, play games, do their banking, and even work on their phones. Phones have gotten thinner and lighter, but they do way more than before. It's hard to believe how fast it all happened.
-K: basic flip phone, calls and send texts, bulky and heavy, felt like a brick, come a long way, almost everything on my smartphone, compared to five years ago, searched online or read the news, mobile internet was pretty slow, 5G and free Wi-Fi, stream videos, play games, do their banking, work on their phones, thinner and lighter, way more than before, how fast it all happened
+전화기02-Q114-[만능] 첫 전화기와 지금·사람들의 휴대폰 이용 변화·기술의 과거와 현재: Tell me about the first phone you used. How was it? How was it different from the phone you are using now?
+A: My first phone was nothing like the smartphone I use now. It was a basic flip phone that could only make calls and send texts, and it was so bulky that it felt like a brick. I remember spending ages typing a single message, because I had to press each button up to three times to get one letter. Even five years ago, people mostly just searched online or read the news, since mobile internet was pretty slow. Now, with 5G everywhere, people stream videos, do their banking, and even work on their phones. It's hard to believe how fast it all happened.
+K: nothing like the smartphone, basic flip phone, calls and send texts, felt like a brick, spending ages, press each button up to three times, five years ago, searched online or read the news, mobile internet was pretty slow, 5G everywhere, stream videos, do their banking, work on their phones, how fast it all happened
 
-전화기03-Q115-[만능] 전화기 문제·기억에 남는 전화 통화: Some features and services on phones are easy to use. But you may have to get help from friends, family or the service providers for certain features, battery problems or other phone services. Tell me about a time when you had a problem using your phone. What was the problem and how did you deal with the situation?
-A: The most common problem I've had with my phone is the battery. Since I use it all day, it dies at the worst possible times. The worst was when I was waiting for a call about my first job offer. My battery was so low that I turned the phone off to save power, and of course, that's exactly when the HR manager called. When I turned it back on, there was a voicemail asking me to call back. My heart was pounding as I dialed, and when she said I got the job, I almost screamed. Right after that, I called my parents, and my mom actually cried. I still have that voicemail saved on my phone. Since then, I always carry a portable charger, just in case.
-K: most common problem, the battery, worst possible times, first job offer, so low, turned the phone off, save power, HR manager called, a voicemail, call back, heart was pounding, I got the job, almost screamed, called my parents, mom actually cried, voicemail saved on my phone, portable charger, just in case
+전화기03-Q115-[만능] 전화기 문제·기억에 남는 전화 통화·기술 때문에 겪은 문제: Some features and services on phones are easy to use. But you may have to get help from friends, family or the service providers for certain features, battery problems or other phone services. Tell me about a time when you had a problem using your phone. What was the problem and how did you deal with the situation?
+A: The biggest problem I've had with my phone is the battery. Since I use my phone all day, the battery dies at the worst possible times. The worst was when I was waiting for a call about my first job offer. My battery was so low that I turned the phone off to save power, and of course, that's exactly when the HR manager called. When I saw the missed call, my heart was pounding as I called her back, and when she said I'd gotten the job, I almost screamed. Since then, I never leave home without a portable charger.
+K: the battery, use my phone all day, worst possible times, waiting for a call, first job offer, so low, turned the phone off, HR manager called, missed call, heart was pounding, I'd gotten the job, almost screamed, never leave home without, portable charger
 
 전화기06-Q118-친구/가족과 휴대폰으로 대화하는 내용: Tell me about the kinds of things you and your friends talk about on the phone.
 A: My calls with friends are rarely planned. They usually start with a quick text that turns into a ten-minute call, just to vent about something. A lot of it is complaining about our day, like a crazy boss or terrible traffic on the way home. We also check in on each other's love lives and catch up on gossip about mutual friends. Another big part is recommendations. We're always swapping links, like, "Did you see that ridiculous TikTok?" or making sure we're all watching the same Netflix series so we can talk about it. Honestly, the topics are pretty random, but those calls are my favorite way to blow off steam.
 K: rarely planned, quick text, ten-minute call, vent about something, complaining about our day, crazy boss, terrible traffic, love lives, gossip about mutual friends, recommendations, swapping links, ridiculous TikTok, same Netflix series, pretty random, blow off steam
 
-전화기07-Q119-[만능] 통화 외 용도·통화 습관·휴대폰 과다 사용: I'd like to know about your routine of talking on the phone. Who do you talk with, when do you usually talk on the phone and how long do you talk for? Do you do other things at the same time when you are on the phone?
+전화기07-Q119-[만능] 통화 습관·휴대폰 과다 사용: I'd like to know about your routine of talking on the phone. Who do you talk with, when do you usually talk on the phone and how long do you talk for? Do you do other things at the same time when you are on the phone?
 A: Besides making calls, I use my phone for basically everything, from paying with a quick tap to managing my schedule and messaging. When it comes to actual phone calls, I mostly talk to my family and a few close friends. I usually call my parents in the evening while walking home, and we chat for about twenty or thirty minutes. Sometimes I even do the dishes with my phone wedged between my ear and shoulder. Honestly, I'm on my phone way too much, and that's true for a lot of young people. Many teenagers just can't put their phones down, and it causes problems like bad eyesight, neck pain from looking down all the time, and fewer face-to-face conversations. So I'm trying to cut back myself.
 K: Besides making calls, basically everything, paying with a quick tap, managing my schedule, family and a few close friends, call my parents, while walking home, twenty or thirty minutes, do the dishes, between my ear and shoulder, way too much, young people, can't put their phones down, bad eyesight, neck pain, looking down all the time, fewer face-to-face conversations, cut back myself
-
-기술01-Q122-[만능] 사람들이 쓰는 기술·기술 관련 뉴스 (15번): What kind of technology do people typically use in your country? Do people use computers, cell phones, or hand-held devices? What are some common forms of technology that people have?
-A: In Korea, smartphones are by far the most common technology. People use them for everything, from scanning QR codes at kiosks to finding their way with navigation apps. More and more, AI is becoming part of daily life, too, and it's been all over the news lately. One story that caught my attention was about AI taking over entry-level office jobs. Companies are using AI tools to write reports, answer customer emails, and even do basic coding. As a computer engineering grad, that hit close to home. People talk about it all the time. Some are worried about being replaced, while others see it as an opportunity. Most people are dealing with it by upskilling, like taking online courses and learning to use AI at work.
-K: by far the most common technology, scanning QR codes at kiosks, navigation apps, part of daily life, all over the news, caught my attention, AI taking over entry-level office jobs, write reports, answer customer emails, basic coding, computer engineering grad, hit close to home, talk about it all the time, worried about being replaced, an opportunity, upskilling, online courses, use AI at work
-
-기술02-Q123-[만능] 매일 쓰는 기술·기술 때문에 겪은 문제: Tell me about a piece of technology that you use every day? What kind of things do you use it for?
-A: The technology I use the most every day is my smartphone. It's basically my command center. I use it to check my work schedule, make payments, message friends, and get around the city. Because I rely on it so much, it's also gotten me into trouble. Recently, I was on my way to meet a colleague downtown. My battery was at about thirty percent, but the GPS drained it almost instantly. My phone died right when I was booking a taxi, so the taxi just drove off. I couldn't pay, check the map, or even call my colleague. I felt completely helpless. Now I always keep a fully charged power bank in my bag. It really showed me how dependent I am on technology.
-K: technology I use the most, my smartphone, command center, work schedule, make payments, message friends, get around the city, rely on it so much, gotten me into trouble, meet a colleague downtown, about thirty percent, GPS drained it, booking a taxi, just drove off, couldn't pay, completely helpless, fully charged power bank, how dependent I am
-
-날씨01-Q126-국내 날씨 (사계절, 특징): Tell me about the weather in your country. Are there different seasons? What is the weather typically like?
-A: Korea has four distinct seasons, and each one feels completely different. Spring and fall are the best. The weather is mild and sunny, so people go hiking, camping, and on picnics. In spring, cherry blossoms are everywhere, and in fall, the mountains turn red and yellow. Summer, on the other hand, is scorching hot and super humid. There's also a monsoon season in July, when it pours for weeks. Winter is the complete opposite. It's freezing, and morning temperatures often drop to minus ten degrees, with biting winds. We get snow, too, which looks beautiful but makes the roads really slippery. My favorite season is fall, but I have to admit, ice-cold watermelon on a hot summer day is hard to beat.
-K: four distinct seasons, completely different, Spring and fall are the best, mild and sunny, hiking, camping, and on picnics, cherry blossoms, mountains turn red and yellow, scorching hot, super humid, monsoon season, pours for weeks, complete opposite, minus ten degrees, biting winds, roads really slippery, My favorite season is fall, ice-cold watermelon, hard to beat
 
 날씨02-Q127-현재 날씨 묘사: Tell me about the weather at where you are today. What is happening right now?
 A: Honestly, the weather today is pretty miserable. Right now, it's a mix of rain and wet snow here in Seoul. It's just above freezing, so instead of a pretty snowy day, everything is turning into gray slush. The sky is completely overcast, and there's a damp chill that gets right into your bones. The sidewalks are slippery, and cars keep splashing slush onto people waiting at crosswalks. It's definitely not a day for going out. If I had the choice, I'd stay home all day, wrap myself in a warm blanket, and drink a hot cup of coffee while watching the snow from the window.
 K: pretty miserable, a mix of rain and wet snow, here in Seoul, just above freezing, pretty snowy day, gray slush, completely overcast, damp chill, into your bones, sidewalks are slippery, splashing slush, crosswalks, not a day for going out, stay home all day, warm blanket, hot cup of coffee, from the window
 
-날씨03-Q128-기상 악화로 인한 문제 경험: Severe weather can often cause serious problems. Tell me about an experience you had when the weather created some kind of problems. Maybe roads were flooded, maybe schools and businesses were closed due to snow or cold weather conditions. Tell me about an experience you had when severe weather created some kind of problem. Give me lots of details.
-A: Korea gets hit by typhoons almost every summer, and last year, a really powerful one made landfall near my city. The night before, we got emergency alerts on our phones telling us to stay indoors. The wind was so strong that the windows in my apartment were rattling, and I could hear trees snapping outside. By the next morning, the river near my place had overflowed, and the underground parking lots were flooded. Some cars were completely underwater. The subway was shut down, so I couldn't get to work, and I had to work from home for two days. It was honestly terrifying, and it made me realize how serious extreme weather has become.
-K: hit by typhoons, almost every summer, really powerful one, made landfall, emergency alerts, stay indoors, wind was so strong, windows in my apartment were rattling, trees snapping, river near my place had overflowed, underground parking lots were flooded, completely underwater, subway was shut down, couldn't get to work, work from home for two days, honestly terrifying, extreme weather
+날씨03-Q128-[만능] 극단적 날씨 경험·기억에 남는 호텔: Severe weather can often cause serious problems. Tell me about an experience you had when the weather created some kind of problems. Maybe roads were flooded, maybe schools and businesses were closed due to snow or cold weather conditions. Tell me about an experience you had when severe weather created some kind of problem. Give me lots of details.
+A: The most extreme weather I've ever experienced was a typhoon on Jeju Island. A few summers ago, I stayed at a beachside hotel on Jeju Island, and halfway through the trip, a powerful typhoon hit. The wind was so strong that my ocean-view windows were rattling, and I could hear palm trees snapping outside. All flights were canceled, so I was stuck there for two extra days. The staff were amazing, though. They taped the windows, handed out candles when the power went out, and even gave us free meals. When the storm finally passed, the sunrise over the ocean was the most beautiful thing I'd ever seen.
+K: extreme weather, typhoon, beachside hotel, halfway through the trip, powerful typhoon, so strong, windows were rattling, palm trees snapping, flights were canceled, two extra days, staff were amazing, taped the windows, handed out candles, free meals, storm finally passed, sunrise over the ocean, most beautiful
 
 날씨04-Q129-국내 날씨 변화 (어린 시절 vs 현재): How has the weather in your country changed over time? What was the weather typically like when you were a child? How was the weather different from the weather today?
 A: The weather in Korea has changed a lot since I was a kid. We still have four seasons, but summers are way hotter and longer now. When I was young, summer was hot, but nights cooled down, and we could sleep with just a fan. These days, there are tropical nights when the temperature doesn't drop below twenty-five degrees, and a couple of years ago, it even hit forty degrees in some areas. Winters have changed, too. I remember getting lots of snow and building snowmen every winter, but now snow barely sticks, and it melts almost right away. Spring and fall feel shorter, too. It's pretty clear that climate change is real, and it's happening right here.
@@ -3487,14 +3540,6 @@ K: really easy, so well organized, the bus or the subway, transit map, pretty mu
 교통02-Q131-주로 이용하는 교통수단 (운전 vs 대중교통): What means of transportation do you use to get around? Do you drive or take public transportation?
 A: I take the subway most of the time, especially to get to work. I just tap my transit card and go, and it's one of the cheapest and most reliable ways to get around. Depending on where I'm headed, I also take the bus. When I'm running late, I'll grab a taxi, but fares add up quickly, and watching the meter go up makes me nervous, so I only do it when I absolutely have to. I also have a car, and I've been driving since I got my license in 2013. Driving is convenient on weekends, when I want to go somewhere outside the city. But on weekdays, the subway is definitely my go-to.
 K: subway most of the time, get to work, tap my transit card, cheapest and most reliable, Depending on where I'm headed, take the bus, running late, grab a taxi, fares add up quickly, watching the meter go up, absolutely have to, have a car, license in 2013, convenient on weekends, outside the city, on weekdays, my go-to
-
-교통03-Q132-어린 시절 교통 경험, 현재와의 차이: How did you travel when you were a child? Were the types of transportation different back then? Describe for me how people used to get around in your city or town.
-A: Transportation has changed dramatically since I was a kid. Back then, trains were really slow. When my family visited my grandparents, we took an old train that rattled the whole way, and it took almost five hours. Now, the KTX bullet train zooms past, and the same trip takes about half the time. Driving was different, too. My dad used a big paper map, and we got lost all the time, with my parents arguing over which way to turn. These days, GPS tells you exactly where to go, and you can even check traffic in real time. Flying has also become much cheaper thanks to budget airlines. Overall, getting around is so much faster and easier now.
-K: changed dramatically, really slow, visited my grandparents, rattled the whole way, almost five hours, KTX bullet train, zooms past, about half the time, Driving was different, big paper map, got lost all the time, arguing over which way to turn, GPS, exactly where to go, traffic in real time, much cheaper, budget airlines, faster and easier
-
-교통04-Q133-교통 문제 경험 (차량 고장, 지연, 체증 등): Problems often arise related to transportation. Cars break down, trains run late, or there are traffic jams. Tell me about a transportation problem that you once faced. Tell me everything that happened and what you did to deal with the situation.
-A: The worst transportation problem I've had was during a holiday trip to my grandparents' house. We left on the morning of Chuseok, which was a huge mistake, because the highway was completely bumper-to-bumper. At some points, we sat on the highway without moving for twenty minutes, staring at a sea of red brake lights. A trip that usually takes about an hour took almost three and a half hours. I was stuck in the back seat the whole time, and I got so carsick that I felt light-headed and had to use a motion sickness bag. By the time we arrived, I was exhausted. Since then, my family always leaves at dawn or the night before to avoid the holiday traffic.
-K: worst transportation problem, holiday trip, morning of Chuseok, huge mistake, bumper-to-bumper, without moving for twenty minutes, sea of red brake lights, usually takes about an hour, three and a half hours, back seat, so carsick, light-headed, motion sickness bag, exhausted, leaves at dawn, night before, avoid the holiday traffic
 
 패션01-Q134-국내 사람들의 일반적인 옷차림 (일/여가): What kinds of clothes do people in your country typically wear? Are there different clothes for work and for play? Tell me about the clothes in your country.
 A: Koreans are really into fashion, and people generally dress pretty well. At work, it depends on the company. Banks and law firms are still formal, with suits and ties, but a lot of tech companies have moved to business casual, like nice pants and knitwear. After work and on weekends, people dress much more casually, in hoodies, jeans, and sneakers. Seasons matter a lot, too. In summer, people wear light linen and sunglasses, and in winter, everyone bundles up in long padded coats and scarves. Trends also spread really fast here, because people follow fashion influencers and ads everywhere. So I'd say Koreans are trendy, but they also know how to dress for the occasion.
@@ -3532,10 +3577,6 @@ K: all kinds of hotels, depending on your budget, luxury five-star hotels, inter
 A: I usually stay at hotels when I travel for vacation or work. When I arrive, I head to the front desk, give them my name and credit card, and get my key card. Then I go up to my room, check the bed and the bathroom, open the curtains to see the view, and unpack my suitcase. The last time I stayed at a hotel was on my summer vacation, at a beachside resort. I followed my usual routine, but when I opened the curtains, the ocean view was absolutely stunning. During the stay, I swam in the pool, got a massage, and watched the sunrise from the balcony. It was the most relaxing trip I've had in a long time.
 K: vacation or work, front desk, name and credit card, key card, check the bed and the bathroom, open the curtains, see the view, unpack my suitcase, last time I stayed at a hotel, summer vacation, beachside resort, usual routine, ocean view, absolutely stunning, swam in the pool, got a massage, watched the sunrise, most relaxing trip
 
-호텔03-Q145-기억에 남는 호텔 (장소, 생김새, 특징): People often have memories of especially beautiful and interesting hotels. Tell me about a hotel that you remember for some reason. Where was it? What did it look like? Describe it for me in as much detail as possible.
-A: The most memorable hotel I've stayed at was a beachside hotel on Jeju Island a few years ago. What made it special was the view. My room faced the ocean, and on the first morning, the sunrise literally filled the whole room with orange light. I just sat on the bed and watched it with my coffee. The hotel also had an amazing spa, so I treated myself to a massage, and I felt like I was floating afterward. The breakfast buffet was incredible, too, with fresh tropical fruit and local specialties. It was a little expensive, but it was worth every penny, and I still think about that sunrise whenever I need to relax.
-K: most memorable hotel, beachside hotel, Jeju Island, the view, faced the ocean, first morning, sunrise literally filled the whole room, orange light, with my coffee, amazing spa, treated myself to a massage, felt like I was floating, breakfast buffet, fresh tropical fruit, local specialties, a little expensive, worth every penny, whenever I need to relax
-
 서비스 예약01-Q147-주로 약속 잡는 장소 종류 (병원, 미용실 등): People often have appointments for different things. Tell me about the kinds of places you go for different appointments.
 A: Most of my appointments fall into two categories: health and self-care. On the health side, I see the dentist twice a year for a cleaning, the eye doctor when I need new glasses, and my regular clinic for checkups. On the self-care side, I book haircuts at a salon every month or so, and lately, I've been going to Pilates classes, which need to be reserved in advance. Funnily enough, many of these places are in the same building near my office. The dentist, the eye clinic, the hair salon, and the Pilates studio are all on different floors, so it's super convenient. And since I can book almost everything through apps now, juggling them is pretty easy.
 K: two categories, health and self-care, the dentist, twice a year, eye doctor, new glasses, regular clinic, haircuts at a salon, every month or so, Pilates classes, reserved in advance, Funnily enough, same building near my office, on different floors, super convenient, book almost everything through apps, juggling them
@@ -3548,10 +3589,6 @@ K: online or over the phone, look up the place, hair salon or a dental clinic, w
 A: An appointment I still remember from childhood was my first haircut at a real hair salon. Before that, my dad always took me to a small barber shop, so the salon felt like a whole new world. It smelled like chemicals, hair dryers were buzzing everywhere, and I felt tiny sitting in the huge chair in front of a giant mirror. My stylist had bright purple hair, and I thought she was the coolest person ever. But when she picked up her big scissors, I got really nervous. I was convinced she'd cut my ear by mistake. Of course, she didn't, and when she spun me around to see my new haircut, I felt so grown-up and proud.
 K: from childhood, first haircut, real hair salon, small barber shop, whole new world, smelled like chemicals, hair dryers were buzzing, felt tiny, huge chair, giant mirror, bright purple hair, coolest person ever, big scissors, really nervous, cut my ear by mistake, spun me around, new haircut, grown-up and proud
 
-자유시간01-Q151-국내 사람들이 여가 시간에 가는 장소: Tell me about some places people in your country like to spend their free time. Do they visit parks, beaches or other places? What are some popular free time locations?
-A: When people in Korea have free time, they love getting outdoors. Riverside parks are hugely popular, especially along the Han River in Seoul. People rent bikes, go jogging, have picnics, and even order fried chicken right to the riverbank. Since about seventy percent of the country is mountains, hiking trails are always packed on weekends, and camping has become a big trend too. You'll see camping gear displayed in outdoor stores everywhere. In summer, people head to the beaches, and in winter, to ski resorts. Of course, cities have plenty of indoor spots as well, like shopping malls, movie theaters, and trendy cafés. So there's always somewhere to go, no matter the season.
-K: free time, love getting outdoors, Riverside parks, Han River in Seoul, rent bikes, go jogging, have picnics, fried chicken right to the riverbank, seventy percent of the country is mountains, hiking trails, packed on weekends, camping, big trend, camping gear, outdoor stores, head to the beaches, ski resorts, indoor spots, shopping malls, movie theaters, and trendy cafés, no matter the season
-
 자유시간02-Q152-[만능] 사람들이 자유시간에 하는 일·기술이 바꾼 자유시간 (15번): What do people in your country like to do in their free time? What are some popular free time activities?
 A: People in Korea spend their free time in lots of ways. Many hang out with friends at bars, where they play drinking games and shout, "One more round!" Others go to the movies or cafés. But technology has really changed things. These days, a lot of people just stay home on weekends. With streaming services like Netflix and delivery apps, you can have a movie night and a full meal without ever leaving your couch. On the bright side, it's convenient and saves money. On the flip side, people end up spending more time alone, staring at screens. So it's kind of a double-edged sword. Personally, I try to keep a balance by spending one night in and one day out every weekend.
 K: free time in lots of ways, hang out with friends at bars, drinking games, One more round, movies or cafés, technology has really changed things, stay home on weekends, streaming services like Netflix, delivery apps, without ever leaving your couch, On the bright side, saves money, On the flip side, more time alone, staring at screens, double-edged sword, keep a balance, one night in and one day out
@@ -3560,17 +3597,13 @@ K: free time in lots of ways, hang out with friends at bars, drinking games, One
 A: I actually have a lot more free time now than I did as a student, even though I'm busy with work. In high school, my schedule was relentless. I had regular classes from early morning, and then I went straight to cram school until late at night, carrying a heavy backpack full of books. On weekends, my calendar was packed with extra classes, and before midterms, I barely slept. Free time was just a few minutes between studying. Now, things are different. After work and on weekends, my time is mostly my own. I can choose how to spend it, whether it's working out, meeting friends, or just relaxing. To me, that freedom to choose is the biggest change.
 K: a lot more free time, as a student, busy with work, relentless, early morning, cram school, late at night, heavy backpack, calendar was packed, extra classes, before midterms, barely slept, a few minutes between studying, things are different, mostly my own, choose how to spend it, working out, meeting friends, just relaxing, freedom to choose, biggest change
 
-자유시간04-Q154-최근 여가 시간에 했던 일: Tell me about the last time you had some free time. What did you do? Who did you spend your free time with? Tell me everything that happened the last time you had some free time.
-A: The last time I had some free time was last Saturday, and I spent it with a close friend. We met downtown in the early afternoon and killed some time shopping. I ended up buying a jacket I'd been eyeing for weeks. Then we grabbed coffee and headed to the theater to see a new action movie. The special effects were mind-blowing, especially on the big screen. After the movie, we went to an Italian place nearby. I was starving, so the seafood pasta tasted amazing. We wrapped up the night with a couple of beers at a bar, talking about our favorite scenes. It was a simple day, but it was exactly what I needed.
-K: last Saturday, close friend, met downtown, killed some time shopping, jacket I'd been eyeing for weeks, grabbed coffee, new action movie, special effects were mind-blowing, big screen, Italian place nearby, starving, seafood pasta, a couple of beers, favorite scenes, simple day, exactly what I needed
-
 휴일01-Q155-[만능] 우리나라 휴일과 사람들이 휴일을 보내는 곳: Tell me about some popular holidays in your country. Where do people typically celebrate their holidays? What kinds of things do they use to celebrate?
 A: The two biggest holidays in Korea are Seollal, the Lunar New Year, and Chuseok, which is kind of like Korean Thanksgiving. They're both marked in red on the calendar, and we usually get about three days off. During these holidays, there's a massive exodus from the cities, because everyone heads back to their hometowns. Highway rest stops get completely packed with cars. Most families gather at their parents' or grandparents' house, which is full of relatives all weekend. These days, though, more and more young people skip the trip and travel abroad instead, so airports get just as crowded as the highways. Either way, these holidays are all about taking a break and spending time with loved ones.
 K: two biggest holidays, Seollal, the Lunar New Year, Chuseok, Korean Thanksgiving, marked in red on the calendar, three days off, massive exodus from the cities, heads back to their hometowns, Highway rest stops, completely packed, parents' or grandparents' house, full of relatives, more and more young people, travel abroad, airports get just as crowded, taking a break, spending time with loved ones
 
-휴일02-Q156-[만능] 휴일에 하는 일·최근 휴일·휴일 관련 걱정: Choose one of the holidays you just told me about. Tell me all of the things people typically do to celebrate this holiday. What activities are involved?
-A: On Chuseok, the biggest holiday in Korea, millions of people head back to their hometowns, so the highways are always jammed. Families gather at their grandparents' homes, make songpyeon rice cakes together, and hold a memorial service for their ancestors. That's exactly what I did last Chuseok. It took my family five hours to drive to my grandmother's house, but once we got there, we made songpyeon, ate way too much, and watched movies on the couch with a big bowl of popcorn. Holidays do come with some concerns, though. The traffic is exhausting, holiday costs keep going up, and some relatives drink too much and ask annoying questions about jobs and marriage. Still, it's worth it to see the whole family together.
-K: biggest holiday in Korea, head back to their hometowns, highways are always jammed, grandparents' homes, songpyeon rice cakes, memorial service for their ancestors, exactly what I did, five hours, grandmother's house, ate way too much, watched movies on the couch, big bowl of popcorn, some concerns, traffic is exhausting, holiday costs keep going up, drink too much, annoying questions about jobs and marriage, worth it, whole family together
+휴일02-Q156-[만능] 휴일에 사람들이 하는 일·최근 휴일·휴일 관련 걱정·교통 문제 경험: Choose one of the holidays you just told me about. Tell me all of the things people typically do to celebrate this holiday. What activities are involved?
+A: On Chuseok, most families gather in their hometowns, and last Chuseok was a typical one for us. We left for my grandmother's house mid-morning, which turned out to be a huge mistake. The highway was bumper-to-bumper, so a trip that usually takes two hours took almost five, and I got so carsick that I had to lie down in the back seat. Once we got there, we did what most families do: we made songpyeon, held a memorial service for our ancestors, and ate way too much. The holiday does come with headaches, like the traffic, rising costs, and nosy relatives. That's why more people now leave the night before or travel abroad instead.
+K: gather in their hometowns, a typical one, grandmother's house, mid-morning, a huge mistake, bumper-to-bumper, usually takes two hours, almost five, so carsick, lie down in the back seat, what most families do, made songpyeon, memorial service, ate way too much, headaches, the traffic, rising costs, nosy relatives, leave the night before, travel abroad
 
 휴일03-Q157-어린 시절 특별한 공휴일 추억: Describe for me a special holiday memory that you have from your childhood. Tell me where you were and what the place looked like and everything you remember from the holiday scene.
 A: One holiday memory I'll never forget is going to a theme park on Children's Day when I was about eight. I was so excited that I couldn't sleep the night before. The park was packed, but I didn't care. The first thing I did was drag my dad to the giant roller coaster. The line was super long, and I was terrified at first, but once we started dropping, I screamed my head off and loved every second. For lunch, we had burgers and fries, and later, my parents bought me the biggest ice cream cone I'd ever seen. It melted all over my hands in the heat, but I was the happiest kid in the world that day.
@@ -3584,17 +3617,17 @@ K: see most often, my parents, similar in a lot of ways, total opposites, family
 A: When I get together with my friends or family, we usually catch up over coffee or a meal. We always start by updating each other on how everyone's doing. When I visit someone's home, it's even more relaxed. I change into the guest slippers, we cook something together or order food, and then we hang out on the couch watching a show. As for what we talk about, it's a mix of serious and light topics. We talk about work, like whether someone's thinking about changing jobs, and money stuff, like saving or investing. Then we switch to fun things, like what we're watching on Netflix or where we want to travel next. Honestly, it's all about spending quality time together.
 K: get together, catch up over coffee or a meal, updating each other, visit someone's home, even more relaxed, guest slippers, cook something together, order food, hang out on the couch, what we talk about, serious and light topics, changing jobs, saving or investing, fun things, watching on Netflix, where we want to travel next, quality time together
 
-가족/친구03-Q161-친구/가족과 기념했던 특별한 행사/공휴일: Could you tell me about a special event or a holiday you celebrated with your family or friends? Tell me all about that event or the holiday from beginning to end.
-A: A special event I'll always remember is a beach trip with my college friends to celebrate our graduation. We went to the south coast and rented a cabin with a great ocean view. During the day, we swam, played volleyball on the sand, and took a ridiculous number of photos. For lunch, we had a huge seafood feast with fish, shrimp, squid, and crab. In the evening, we had a barbecue outside the cabin and stayed up all night talking about our plans for the future. Looking back, it was the perfect way to close one chapter of our lives. I still have a photo from that trip on my desk, and it always makes me smile.
-K: always remember, beach trip, college friends, celebrate our graduation, south coast, rented a cabin, great ocean view, swam, played volleyball, ridiculous number of photos, huge seafood feast, fish, shrimp, squid, and crab, barbecue outside the cabin, stayed up all night, plans for the future, close one chapter of our lives, photo from that trip, on my desk, makes me smile
+가족/친구03-Q161-[만능] 가족·친구와 보낸 특별한 이벤트·지형 관련해 가 본 국내 장소: Could you tell me about a special event or a holiday you celebrated with your family or friends? Tell me all about that event or the holiday from beginning to end.
+A: A special event I'll always remember is a beach trip with my college friends. After graduation, my college friends and I took a trip to the east coast to celebrate. The east coast is famous for its clear blue water and the mountains that come right down to the sea, so the view from our cabin was incredible. During the day, we swam, played volleyball on the sand, and took a ridiculous number of photos. In the evening, we bought fresh snow crabs at the local market, steamed them outside the cabin, and stayed up all night talking about our future. Looking back, it was the perfect way to close one chapter of our lives.
+K: special event, beach trip, After graduation, east coast, to celebrate, clear blue water, come right down to the sea, view from our cabin, played volleyball, ridiculous number of photos, fresh snow crabs, local market, stayed up all night, our future, Looking back, close one chapter
 
 가족/친구04-Q162-친구/가족 방문 경험 (했을 때 했던 일, 기억에 남는 점): Talk about a time when you visited a friend or a family member. What did you do when you visited them? What was memorable about that visit? Tell me everything from beginning to end.
 A: Recently, I visited my best friend, Mike, who moved to Austin last year. I flew in on a Friday night, and when I rang his doorbell, it honestly felt like no time had passed since college. He gave me a quick tour of his apartment, and we caught up over a few beers. The most memorable part was the next evening. Instead of going out, we decided to cook a Thai green curry together from scratch. We completely messed up the recipe, and the curry turned way too green, but we couldn't stop laughing. We ate it on his balcony, watching the city skyline. It wasn't a fancy trip, but it reminded me how much our friendship means to me.
 K: visited my best friend, Mike, moved to Austin, Friday night, rang his doorbell, no time had passed, quick tour, caught up over a few beers, most memorable part, cook a Thai green curry, from scratch, messed up the recipe, way too green, couldn't stop laughing, on his balcony, city skyline, wasn't a fancy trip, our friendship
 
-가족/친구05-Q163-어린 시절 친구/가족 방문 추억 (대상, 동반자, 기억에 남는 점): Talk about a visit to a friend or a family member in your childhood. Who did you visit and whom did you go with? What do you remember about that visit? What made the visit special?
-A: When I was a kid, my family visited my grandmother's house in the countryside every holiday. I remember one visit in particular. Grandma had cooked a huge dinner with all my favorite dishes, and I was so hungry that I wolfed everything down. Big mistake. Later that night, I got terrible indigestion. My stomach was killing me, I felt dizzy, and I even had a fever. There wasn't any medicine in the house, so my dad had to drive to the only pharmacy in town. The pharmacist gave me something, and I spent the next day resting on the warm floor. Since then, I've learned to slow down when I eat, especially when the food is that good.
-K: When I was a kid, grandmother's house, in the countryside, every holiday, one visit in particular, huge dinner, favorite dishes, wolfed everything down, Big mistake, terrible indigestion, stomach was killing me, felt dizzy, had a fever, wasn't any medicine, only pharmacy in town, resting on the warm floor, slow down when I eat, that good
+가족/친구05-Q163-[만능] 어렸을 때 가족 집 방문·어렸을 때의 교통수단: Talk about a visit to a friend or a family member in your childhood. Who did you visit and whom did you go with? What do you remember about that visit? What made the visit special?
+A: When I was a kid, the place I looked forward to most was my grandmother's house. Every holiday, my family visited my grandmother's house in the countryside. Back then, there was no bullet train, so we took an old train that rattled the whole way and stopped at every tiny station. The trip took almost five hours. I didn't mind, though, because my dad would buy me boiled eggs and soda from the snack cart. When we finally got there, Grandma would be waiting at the gate with a huge dinner ready. Now the KTX gets you there in half the time, but I kind of miss those slow rides.
+K: looked forward to most, grandmother's house, Every holiday, in the countryside, no bullet train, rattled the whole way, every tiny station, almost five hours, didn't mind, boiled eggs and soda, snack cart, waiting at the gate, huge dinner, KTX, half the time, miss those slow rides
 
 산업07-Q164-[만능] 산업이 주는 이점·관심 업계 3년 전과 비교: You mentioned a well-known industry in your country. What kinds of benefits does that industry bring to your country? Tell me about it in detail.
 A: I'm really interested in the consumer electronics industry, because it brings huge benefits to Korea. We don't have many natural resources, so exporting smartphones, TVs, and chips is what keeps our economy going. It also creates a ton of jobs and has done wonders for our national image. On top of that, the industry keeps changing fast. Compared to three years ago, TVs have gotten so thin that they look like picture frames, and some can even roll up. The biggest change, though, is that everything has gotten smarter. Back then, smart features were kind of a gimmick, but now most appliances connect to an app and use AI to learn your habits. Prices have come down, too, so it's great for consumers and for the whole country.
@@ -3604,17 +3637,9 @@ K: consumer electronics industry, huge benefits, natural resources, exporting sm
 A: I found out about a new grocery store in my neighborhood in a pretty old-school way. A couple of months ago, I came home and found a flyer stuck in my front door. It said "Grand Opening, 50% Off," so it definitely caught my eye. To be honest, I'm usually not a big fan of flyers, but the store was just a five-minute walk away, so I decided to check it out that weekend. It turned out to be a really nice place. The produce was super fresh, the aisles were wide, and the prices were reasonable even after the opening sale ended. Now it's my go-to store, all thanks to one little flyer.
 K: new grocery store, old-school way, a couple of months ago, flyer stuck in my front door, Grand Opening, 50 percent off, caught my eye, not a big fan of flyers, five-minute walk, check it out, super fresh produce, wide aisles, reasonable prices, go-to store, one little flyer
 
-건강07-Q169-[만능] 건강 문제와 해결·건강 뉴스·건강 관련 사건: Tell me about a health problem that you had. What happened, and what did you do to deal with it? How did it turn out?
-A: Health problems can happen to anyone, and I've had my share. Last spring, I was staring at my phone while walking along the river, stepped on an uneven spot, and twisted my ankle badly. Luckily, it was just a sprain. I wore a compression bandage, used pain-relief patches, and stayed off my feet for two weeks. Health issues have been all over the news, too. Last summer, there was a record heat wave, with temperatures close to 40 degrees, and emergency rooms were flooded with heatstroke patients. On top of that, many trainee doctors had walked out in protest, so some ERs couldn't even take new patients. It was honestly scary. It made me realize how important it is to take care of yourself before you actually need a hospital.
-K: can happen to anyone, had my share, Last spring, staring at my phone, uneven spot, twisted my ankle, just a sprain, compression bandage, pain-relief patches, stayed off my feet, all over the news, record heat wave, close to 40 degrees, flooded with heatstroke patients, trainee doctors, walked out in protest, couldn't even take new patients, honestly scary, take care of yourself, need a hospital
-
-인터넷08-Q173-[만능] 사이트 이용 중 겪은 문제·인터넷 관련 우려: Have you ever had any problems or difficulties while using your favorite website? What happened, and how did you deal with it?
-A: The biggest problem I've had online is with YouTube ads. A while back, they got way out of hand. I'd have to sit through two unskippable ads just to watch a three-minute video, and sometimes they popped up right in the middle of a song. I tried an ad blocker, but YouTube kept blocking it, so in the end, I gave in and signed up for Premium. Ads are annoying, but people have much bigger concerns about the internet, like security and privacy. Phishing texts are everywhere these days. You get a message saying, "Please confirm your delivery address," and if you click the link, your personal information can be stolen. So I never click on suspicious links, and I use two-factor authentication for everything.
-K: biggest problem, YouTube ads, way out of hand, two unskippable ads, three-minute video, middle of a song, ad blocker, kept blocking it, gave in, signed up for Premium, much bigger concerns, security and privacy, Phishing texts, Please confirm your delivery address, click the link, personal information can be stolen, suspicious links, two-factor authentication
-
-기술05-Q174-[만능] 기술의 과거와 현재·요즘 인기 기술 (14번): I'd like to know about popular technology in your country. How has it developed over the years? How was it different from the technology we have now, and how does it affect people's lives?
-A: Technology has changed so much in my lifetime. My first cell phone could only make calls and send texts, and on family trips, my dad found his way with a thick paper road atlas. Now my smartphone does everything, and navigation apps tell me exactly where to go. These days, the hottest technology is AI assistants. Just a few years ago, AI speakers were pretty clunky. You had to speak slowly, and they'd still misunderstand you half the time. Now AI can hold a natural conversation, summarize long documents, and even help with coding. It's built into our phones, cars, and home appliances. It's made life way more efficient, especially at work, although some people rely on it a little too much.
-K: changed so much in my lifetime, first cell phone, calls and send texts, family trips, thick paper road atlas, does everything, navigation apps, hottest technology, AI assistants, pretty clunky, speak slowly, misunderstand you half the time, natural conversation, summarize long documents, help with coding, phones, cars, and home appliances, way more efficient, rely on it a little too much
+인터넷08-Q173-[만능] 웹사이트 이용 중 겪은 문제·인터넷 관련 우려·기술 관련 뉴스 (15번): Have you ever had any problems or difficulties while using your favorite website? What happened, and how did you deal with it?
+A: The biggest problem I've had with my favorite website, YouTube, was getting hacked. Last year, someone logged into my YouTube account from overseas and started posting spam links. I only found out when friends messaged me, so I changed my password and turned on two-factor authentication right away. Around the same time, one of Korea's biggest phone carriers was hacked, and the SIM card data of millions of customers was exposed. It was all anyone talked about for weeks. People waited in long lines to get their SIM cards replaced, and many even switched carriers. Years ago, people mainly worried about computer viruses, but now hacking feels like everyone's problem.
+K: favorite website, getting hacked, from overseas, spam links, friends messaged me, changed my password, two-factor authentication, phone carriers was hacked, SIM card data, millions of customers, all anyone talked about, long lines, SIM cards replaced, switched carriers, computer viruses, everyone's problem
 
 재활용05-Q177-[만능] 재활용 기억에 남는 경험·문제 경험: Tell me about a memorable experience you had related to recycling. What happened, and why was it so memorable?
 A: My most memorable recycling experience actually started with a problem. When I first moved into my apartment, I didn't know the rules, so I tossed plastic bottles, plastic wrap, and leftover food into one bag. The next morning, it was sitting in front of my door with a bright red "Cannot be collected" sticker on it. I had to open it up and sort everything out piece by piece, which was absolutely disgusting. After that, I printed out the guidelines and became kind of obsessed with recycling properly. I even found out that the community center gives you a roll of toilet paper for every thirty milk cartons. It took me two months to save them up, and I felt ridiculously proud when I traded them in. Now recycling is second nature to me.
@@ -3628,17 +3653,9 @@ K: When I was a kid, special event, small barbecue place, once a month, to celeb
 A: I've had a couple of memorable meals recently. Last week, I went to a Japanese restaurant near the station with some friends. We ordered sushi and shrimp tempura, and the tempura was so crispy and juicy that we ordered a second plate. It was a little pricey, but totally worth it. Then just last night, I got home late from work and was way too tired to cook, so I ordered delivery through an app. I got fried chicken, half spicy and half regular, which is my ultimate comfort food. It showed up ten minutes earlier than the app said, and it was still hot and super crispy. I ate it while watching Netflix. One was a fun night out and the other was a lazy night in, but I enjoyed both.
 K: memorable meals recently, Last week, Japanese restaurant near the station, sushi and shrimp tempura, crispy and juicy, second plate, a little pricey, totally worth it, just last night, too tired to cook, ordered delivery through an app, half spicy and half regular, ultimate comfort food, ten minutes earlier, hot and super crispy, watching Netflix, fun night out, lazy night in, enjoyed both
 
-음식점13-Q185-테이크아웃·배달로 특별한 행사를 준비한 경험: Have you ever used a take-out or delivery restaurant to prepare for a special event? Tell me about that experience.
-A: Last year, I threw a surprise birthday party for my best friend, and delivery food saved the day. I wanted to keep things simple, so instead of cooking, I ordered three large pizzas, some chicken wings, and a cake from a bakery app. The tricky part was the timing. Everything had to arrive before my friend got there, so I scheduled the delivery for exactly six o'clock. Luckily, it all showed up on time. We stacked the pizza boxes on the table, put party hats on top, and hid in the dark. When my friend walked in, we jumped out and yelled "Surprise!" It was chaotic, but super fun.
-K: surprise birthday party, best friend, saved the day, keep things simple, three large pizzas, chicken wings, bakery app, tricky part, the timing, before my friend got there, exactly six o'clock, on time, stacked the pizza boxes, party hats, hid in the dark, jumped out, chaotic, but super fun
-
 식품06-Q191-[만능] 일상 음식·건강식 장보기와 요리·최근 건강식·식품 구매 변화: Tell me about the last time you ate healthy food. What did you eat, where, and with whom?
 A: On a typical day, my meals are pretty simple. I grab a triangle kimbap at the convenience store in the morning, eat out with coworkers at lunch, and cook something simple at home for dinner. When I cook, I try to keep it healthy. I buy fresh vegetables and fish, and I always check the expiration dates. These days, though, I do most of my grocery shopping online. Compared to twenty years ago, food shopping has changed completely. My parents had to go to the market, but now I can order groceries at night and get them delivered by dawn. The last time I ate something really healthy was yesterday at lunch. I had a salad box with grilled chicken, quinoa, and avocado, and it was surprisingly filling.
 K: typical day, pretty simple, triangle kimbap, convenience store, eat out with coworkers, cook something simple, keep it healthy, fresh vegetables and fish, check the expiration dates, grocery shopping online, Compared to twenty years ago, changed completely, go to the market, order groceries at night, delivered by dawn, yesterday at lunch, salad box, grilled chicken, quinoa, and avocado, surprisingly filling
-
-식품07-Q192-[만능] 건강식품·우리나라 대표 음식: Tell me about a traditional food in your country. What is it made of, and when do people eat it?
-A: When it comes to healthy food, Korea has a lot to offer. Vegetables like broccoli and fish like mackerel are great examples, because they're packed with vitamins, fiber, and healthy fats. But the most iconic Korean food that's also healthy is kimchi. It's fermented, so it's great for digestion. A classic dish made with it is kimchi stew, or kimchi jjigae. It's a spicy, bubbling stew with kimchi, pork, tofu, and green onions, served boiling hot in a stone pot called a ttukbaegi, along with a bowl of rice. Koreans eat it all year round, especially on cold days, and every family has its own recipe. To me, it's the perfect mix of healthy and comforting, which is why it's the ultimate Korean soul food.
-K: healthy food, a lot to offer, broccoli, mackerel, vitamins, fiber, and healthy fats, most iconic Korean food, kimchi, fermented, great for digestion, kimchi stew, kimchi jjigae, spicy, bubbling stew, kimchi, pork, tofu, and green onions, boiling hot, ttukbaegi, bowl of rice, all year round, cold days, its own recipe, healthy and comforting, ultimate Korean soul food
 
 지형08-Q195-[만능] 지난 10년의 변화·다른 나라와의 관계 변화: Tell me about one change that your country has gone through over the past ten years. What was it like before, and what is it like now?
 A: Korea has changed a lot over the past ten years. One big change is how digital everything has become. Ten years ago, I still carried cash, but now I pay for almost everything with my phone, and many restaurants use kiosks instead of servers. Our relationships with other countries have changed, too, especially with Japan. A few years ago, things were really tense. There was a trade dispute, people boycotted Japanese products, and flights to Japan were almost empty. Now it's the complete opposite. Flights to Japan are often sold out, and the two governments are working together much more on the economy and security. So in just ten years, both our daily lives and our place in the world have changed dramatically.
@@ -3652,9 +3669,9 @@ K: Back in college, group project, AI was being used in healthcare, basically ou
 A: One thing I saw online that I'll never forget is a video of a dog that looks like it's cooking. It's wearing a tiny chef's hat and flipping a pancake with its paw. My friends and I shared it in our group chat, and we must have rewatched it dozens of times. Later, I found out it had over a hundred million views. Another post that really stuck with me was a heartwarming story. A man lost his wallet on the subway, and a stranger tracked him down and returned it with a note that said, "I hope your day gets better." It got over a hundred thousand likes. Whenever I'm having a rough day, I pull these up again, and they never fail to make me smile.
 K: never forget, dog that looks like it's cooking, tiny chef's hat, flipping a pancake, group chat, rewatched it dozens of times, a hundred million views, really stuck with me, heartwarming story, lost his wallet on the subway, stranger tracked him down, I hope your day gets better, a hundred thousand likes, rough day, pull these up, never fail to make me smile
 
-가족/친구06-Q200-가족·친구와 최근에 한 일: Tell me about something you did with your family or friends recently. Who were you with, what did you do, and how was it?
-A: Last weekend, I spent the whole Saturday with my two best friends from college. We hadn't seen each other in a couple of months, so we planned a full day out. First, we grabbed tacos from a food truck that's been all over social media. They were so good that we each ordered seconds. After that, we wandered around a vintage market downtown, and I ended up buying an old wooden desk clock for my parents. We finished the day at a local coffee roastery, where we sat for hours catching up on work, relationships, and travel plans. We even bought a bag of freshly roasted beans to share. It was such a simple day, but it totally recharged me for the week.
-K: Last weekend, whole Saturday, two best friends from college, a couple of months, full day out, grabbed tacos, food truck, all over social media, ordered seconds, vintage market downtown, old wooden desk clock, for my parents, local coffee roastery, sat for hours, catching up, freshly roasted beans, such a simple day, totally recharged me
+가족/친구06-Q200-[만능] 가족·친구와 최근에 한 일·최근 여가 시간에 한 일: Tell me about something you did with your family or friends recently. Who were you with, what did you do, and how was it?
+A: Last weekend, I spent the whole Saturday with my two best friends from college. We hadn't seen each other in months, so we'd planned a full day out weeks in advance. First, we grabbed tacos from a food truck that's been all over social media, and they were so good that we each ordered seconds. After that, we wandered around a vintage market downtown, where I ended up buying an old wooden desk clock for my parents. We finished at a coffee roastery, catching up on everything from work to travel plans. If I'd known how much I needed that day, I would've done it a lot sooner.
+K: whole Saturday, two best friends from college, hadn't seen each other in months, planned a full day out, tacos, food truck, all over social media, ordered seconds, vintage market, wooden desk clock, for my parents, coffee roastery, catching up, work to travel plans, If I'd known, a lot sooner
 
 패션06-Q201-옷 사러 갔던 경험, 겪은 문제: Tell me about the last time you went shopping for clothes. What did you need, where did you go, and were there any problems?
 A: The last time I went clothes shopping, it turned into a bit of a mess. I needed a pair of dress shoes for a friend's wedding, so I went to a department store downtown. I found the perfect pair, but they were sold out in my size, and the clerk said it'd take two weeks to restock. The wedding was only a week away, so I ended up ordering a similar pair online. While I was at it, I also bought a sweater online, but when it arrived, it was way too tight and too short. I had to send it back for an exchange, which was such a hassle. Since then, I always check the size chart and reviews before I buy anything.
@@ -5453,27 +5470,6 @@ K: last time I went clothes shopping, a bit of a mess, dress shoes, friend's wed
 연결: new grocery store > go-to store | 같은
 연결: flyer stuck in my front door > one little flyer | 같은
 
-== Q185
-1: surprise birthday party | best friend | saved the day
-2: keep things simple | three large pizzas | chicken wings | bakery app
-3: tricky part | the timing
-4: before my friend got there | exactly six o'clock
-5: on time
-6: stacked the pizza boxes | party hats | hid in the dark
-7: jumped out
-8: chaotic, but super fun
-연결: surprise birthday party > best friend | 구체화
-연결: surprise birthday party > saved the day | 구체화
-연결: keep things simple > three large pizzas | 결과
-연결: three large pizzas > chicken wings | 구체화
-연결: tricky part > the timing | 같은
-연결: the timing > before my friend got there | 이유
-연결: before my friend got there > exactly six o'clock | 결과
-연결: exactly six o'clock > on time | 결과
-연결: stacked the pizza boxes > party hats | 위치
-연결: hid in the dark > jumped out | 결과
-연결: jumped out > chaotic, but super fun | 결과
-
 == Q196
 1: Back in college | group project | AI was being used in healthcare | basically our library
 2: Google Scholar | research papers | read the summaries
@@ -5566,22 +5562,17 @@ K: last time I went clothes shopping, a bit of a mess, dress shoes, friend's wed
 연결: two months to save them up > ridiculously proud | 결과
 
 == Q074
-1: most well-known industries | consumer electronics | semiconductors
-2: incredibly competitive | exported all over the world
-3: changed our daily lives
-4: dishwasher | freed up our evenings | press a button
-5: giant magnet
-6: highest salaries | AI booming | feels like the future
-7: so many people are interested
-8: tech fairs | smart appliance and chip booths | always packed
-9: computer engineering grad | get the appeal | stay in the spotlight
-연결: consumer electronics > exported all over the world | 구체화
-연결: changed our daily lives > dishwasher | 구체화
-연결: dishwasher > freed up our evenings | 결과
-연결: giant magnet > highest salaries | 이유
-연결: giant magnet > feels like the future | 이유
-연결: so many people are interested > always packed | 결과
-연결: computer engineering grad > get the appeal | 이유
+1: semiconductor industry | AI is at the center
+2: memory chips that power AI | the whole field is booming
+3: Just a few years ago | misunderstood you half the time
+4: natural conversation | write code | from phones to fridges
+5: way more efficient | rely on it a little too much
+6: No wonder | giant magnet for talented people
+7: among the highest | feels like the future
+연결: memory chips that power AI > the whole field is booming | 결과
+연결: misunderstood you half the time > natural conversation | 대조
+연결: way more efficient > rely on it a little too much | 대조
+연결: giant magnet for talented people > among the highest | 이유
 
 == Q075
 1: stands out the most | Samsung
@@ -5779,39 +5770,17 @@ K: last time I went clothes shopping, a bit of a mess, dress shoes, friend's wed
 연결: worry about the most > drink moderately | 결과
 
 == Q088
-1: never forget | office year-end party
-2: helped prepare it | in charge of decorations
-3: small party room | a hundred balloons | until my arms were sore
-4: wasn't easy
-5: argued about the budget
-6: fancy venue | waste of money | compromised | cheaper room and better food
-7: drank way too much
-8: terrible hangover | hangover medicine and stomach pills
-9: a lot more careful
-연결: helped prepare it > in charge of decorations | 구체화
-연결: in charge of decorations > a hundred balloons | 구체화
-연결: wasn't easy > argued about the budget | 이유
-연결: fancy venue > waste of money | 대조
-연결: argued about the budget > compromised | 결과
-연결: drank way too much > terrible hangover | 결과
-연결: terrible hangover > a lot more careful | 결과
-
-== Q192
-1: healthy food | a lot to offer
-2: broccoli | mackerel | vitamins, fiber, and healthy fats
-3: most iconic Korean food | kimchi | kimchi
-4: fermented | great for digestion
-5: kimchi stew | kimchi jjigae
-6: spicy, bubbling stew | pork, tofu, and green onions | boiling hot | ttukbaegi | bowl of rice
-7: all year round | cold days | its own recipe
-8: healthy and comforting | ultimate Korean soul food
-연결: a lot to offer > broccoli | 구체화
-연결: broccoli > vitamins, fiber, and healthy fats | 이유
-연결: most iconic Korean food > kimchi | 같은
-연결: fermented > great for digestion | 결과
-연결: kimchi stew > kimchi jjigae | 같은
-연결: spicy, bubbling stew > ttukbaegi | 위치
-연결: healthy and comforting > ultimate Korean soul food | 이유
+1: never forget | helped organize
+2: office year-end party | in charge of the food
+3: planning meeting | argued about the budget
+4: fancy restaurant | waste of money | compromised | delivery food
+5: ten pizzas | delivery app | exactly six
+6: forty minutes late | panicking the whole time
+7: best party we'd ever had
+연결: argued about the budget > fancy restaurant | 구체화
+연결: fancy restaurant > waste of money | 대조
+연결: waste of money > compromised | 결과
+연결: exactly six > forty minutes late | 대조
 
 == Q191
 1: typical day | pretty simple
@@ -5832,40 +5801,29 @@ K: last time I went clothes shopping, a bit of a mess, dress shoes, friend's wed
 연결: salad box > surprisingly filling | 구체화
 
 == Q093
-1: started eating healthy | because of my mom
-2: packed lunch boxes | vegetables and meat | glass of milk every morning
-3: bad food experiences
-4: starving | wolfed down my dinner | terrible indigestion
-5: stomach was a mess | had a fever | rush to the pharmacy
-6: much more careful
-7: food safety news
-8: food poisoning outbreak | sliced onions | fast-food burgers | stopped selling them
-9: where my food comes from
-연결: started eating healthy > because of my mom | 이유
-연결: because of my mom > packed lunch boxes | 구체화
-연결: wolfed down my dinner > terrible indigestion | 결과
-연결: terrible indigestion > rush to the pharmacy | 결과
-연결: rush to the pharmacy > much more careful | 결과
+1: memorable food experience | pretty painful
+2: starving after work | wolfed down | spicy noodles | way too fast
+3: terrible indigestion | a fever | late-night pharmacy
+4: started eating healthier | more vegetables | no more late-night meals
+5: food poisoning outbreak | sliced onions | fast-food burgers | all over the news
+6: About a hundred people got sick | pulled onions for weeks
+7: much more careful | where it comes from
+연결: wolfed down > terrible indigestion | 결과
+연결: terrible indigestion > started eating healthier | 결과
 연결: food poisoning outbreak > sliced onions | 구체화
-연결: food poisoning outbreak > stopped selling them | 결과
+연결: About a hundred people got sick > pulled onions for weeks | 결과
 
 == Q091
-1: simple, natural food
-2: baked sweet potatoes | boiled eggs, vegetables, and fish | processed snacks
-3: good eating habits
-4: balanced meals | a little bit of everything | school lunch tray | separate sections | don't overeat | heavy on salt
-5: healthiest person I know | my mom
-6: in her sixties | goes hiking every weekend | collected medals
-7: cooks almost everything at home | never skips breakfast
-8: in bed by ten
-9: way more energy | my role model
-연결: simple, natural food > baked sweet potatoes | 구체화
-연결: simple, natural food > processed snacks | 대조
-연결: balanced meals > school lunch tray | 같은
-연결: healthiest person I know > my mom | 같은
-연결: goes hiking every weekend > collected medals | 결과
-연결: cooks almost everything at home > never skips breakfast | 구체화
-연결: way more energy > my role model | 이유
+1: doesn't have to be fancy | my mom's diet
+2: in her sixties | more energy than I do | because of her diet
+3: simple, natural food | grilled mackerel | fiber, healthy fats, and good bacteria
+4: kimchi stew | aged kimchi, pork, and tofu
+5: boiling hot | stone pot | all year round | cold winter days
+6: cooks at home | never skips breakfast | goes easy on salt
+연결: more energy than I do > because of her diet | 이유
+연결: simple, natural food > grilled mackerel | 구체화
+연결: grilled mackerel > fiber, healthy fats, and good bacteria | 이유
+연결: kimchi stew > aged kimchi, pork, and tofu | 구체화
 
 == Q096
 1: few habits
@@ -5922,23 +5880,6 @@ K: last time I went clothes shopping, a bit of a mess, dress shoes, friend's wed
 연결: log their workouts in apps > instead of a notebook | 대조
 연결: much more health-conscious > before problems start | 구체화
 
-== Q169
-1: can happen to anyone | had my share
-2: Last spring | staring at my phone | uneven spot | twisted my ankle
-3: just a sprain
-4: compression bandage | pain-relief patches | stayed off my feet
-5: all over the news
-6: record heat wave | close to 40 degrees | flooded with heatstroke patients
-7: trainee doctors | walked out in protest | couldn't even take new patients
-8: honestly scary
-9: take care of yourself | need a hospital
-연결: staring at my phone > twisted my ankle | 이유
-연결: uneven spot > twisted my ankle | 이유
-연결: just a sprain > compression bandage | 결과
-연결: record heat wave > flooded with heatstroke patients | 결과
-연결: walked out in protest > couldn't even take new patients | 결과
-연결: honestly scary > take care of yourself | 결과
-
 == Q102
 1: a peninsula | sea on three sides | seventy percent of the country is mountains
 2: Big rivers like the Han | major cities | beautiful beaches | around Busan
@@ -5957,20 +5898,16 @@ K: last time I went clothes shopping, a bit of a mess, dress shoes, friend's wed
 연결: not a peace treaty > technically at war | 결과
 
 == Q103
-1: free time outdoors
-2: seventy percent of the country is mountains | hiking is huge
-3: packed with people | colorful hiking gear | hiking poles
-4: Camping | skiing and snowboarding
-5: riverside parks | biking, jogging, and picnics | heads to the beach
-6: not everything happens outdoors
-7: beer and fried chicken
-8: most common ways to unwind
-9: staying active outside | food and drinks
-연결: seventy percent of the country is mountains > hiking is huge | 결과
-연결: hiking is huge > packed with people | 결과
-연결: riverside parks > biking, jogging, and picnics | 구체화
-연결: not everything happens outdoors > beer and fried chicken | 구체화
-연결: staying active outside > food and drinks | 대조
+1: depend on the season
+2: seventy percent | mountains | hiking is popular all year round
+3: mild and sunny | riverside parks | cherry blossoms | fall leaves
+4: scorching hot and humid | monsoon season | the beach | mountain valleys
+5: freezing | minus ten | ski resorts
+6: nothing beats | crisp fall day
+연결: mountains > hiking is popular all year round | 결과
+연결: mild and sunny > riverside parks | 결과
+연결: scorching hot and humid > the beach | 결과
+연결: freezing > ski resorts | 결과
 
 == Q195
 1: past ten years
@@ -5990,37 +5927,28 @@ K: last time I went clothes shopping, a bit of a mess, dress shoes, friend's wed
 연결: complete opposite > working together | 구체화
 
 == Q109
-1: almost everything | restaurants and store hours | shopping, messaging | watching videos
-2: website I use the most | YouTube
-3: subscribed to tons of channels | new upload | notification
-4: mukbang | huge amounts of food
-5: weirdly satisfying
-6: short-form videos | on the subway
-7: news clips, music videos, and even online lectures
-8: something for every mood | spot-on
-9: entertainment and information
-연결: almost everything > restaurants and store hours | 구체화
-연결: website I use the most > YouTube | 같은
-연결: subscribed to tons of channels > notification | 결과
+1: part of everyday life
+2: almost everything | searching for restaurants | shopping | watching videos
+3: use the most | YouTube
+4: mukbang | huge amounts of food | weirdly satisfying
+5: short-form videos | news clips | online lectures
+6: something for every mood | spot-on
+7: entertainment and information
+연결: part of everyday life > almost everything | 구체화
 연결: mukbang > huge amounts of food | 구체화
-연결: mukbang > weirdly satisfying | 구체화
-연결: something for every mood > spot-on | 구체화
+연결: something for every mood > entertainment and information | 결과
 
 == Q108
-1: online all day
-2: the second I wake up
-3: news headlines | the weather | reply to messages
-4: scroll through social media | online constantly | emails and research
-5: all my banking on my phone | transferring money and paying bills | plugged into a charger
-6: Yesterday was a perfect example
-7: usual morning routine | ordered some vitamins online | lunch break | paid my phone bill | way longer than I planned
-8: part of almost everything
-연결: the second I wake up > news headlines | 구체화
-연결: online constantly > emails and research | 구체화
-연결: all my banking on my phone > transferring money and paying bills | 구체화
-연결: all my banking on my phone > plugged into a charger | 결과
-연결: Yesterday was a perfect example > usual morning routine | 구체화
-연결: ordered some vitamins online > lunch break | 구체화
+1: online almost all day | on my smartphone
+2: skim the headlines | check the weather | reply to messages | before I even get out of bed
+3: Yesterday was a perfect example
+4: On the subway | the new subway fares | lunch break | ordered some vitamins | meaning to buy for weeks
+5: paid my phone bill | booked movie tickets | watching YouTube | way longer than I'd planned
+6: If my phone died | wouldn't know what to do
+연결: online almost all day > skim the headlines | 구체화
+연결: Yesterday was a perfect example > On the subway | 구체화
+연결: watching YouTube > way longer than I'd planned | 구체화
+연결: online almost all day > If my phone died | 같은
 
 == Q110
 1: for the first time
@@ -6056,21 +5984,17 @@ K: last time I went clothes shopping, a bit of a mess, dress shoes, friend's wed
 연결: rough day > pull these up | 결과
 
 == Q173
-1: biggest problem | YouTube ads
-2: way out of hand
-3: two unskippable ads | three-minute video | middle of a song
-4: ad blocker | kept blocking it | gave in | signed up for Premium
-5: much bigger concerns | security and privacy
-6: Phishing texts
-7: Please confirm your delivery address | click the link | personal information can be stolen
-8: suspicious links | two-factor authentication
-연결: way out of hand > two unskippable ads | 구체화
-연결: ad blocker > kept blocking it | 결과
-연결: kept blocking it > gave in | 결과
-연결: YouTube ads > much bigger concerns | 대조
-연결: Phishing texts > Please confirm your delivery address | 구체화
-연결: click the link > personal information can be stolen | 결과
-연결: personal information can be stolen > suspicious links | 결과
+1: favorite website | getting hacked
+2: from overseas | spam links
+3: friends messaged me | changed my password | two-factor authentication
+4: phone carriers was hacked | SIM card data | millions of customers
+5: all anyone talked about
+6: long lines | SIM cards replaced | switched carriers
+7: computer viruses | everyone's problem
+연결: friends messaged me > changed my password | 결과
+연결: phone carriers was hacked > SIM card data | 구체화
+연결: SIM card data > long lines | 결과
+연결: computer viruses > everyone's problem | 대조
 
 == Q113
 1: favorite thing about my phone | the camera
@@ -6103,91 +6027,28 @@ K: last time I went clothes shopping, a bit of a mess, dress shoes, friend's wed
 연결: way too much > cut back myself | 결과
 
 == Q114
-1: basic flip phone
-2: calls and send texts | bulky and heavy | felt like a brick
-3: come a long way | almost everything on my smartphone
-4: compared to five years ago
-5: searched online or read the news | mobile internet was pretty slow
-6: 5G and free Wi-Fi | stream videos | play games, do their banking | work on their phones
-7: thinner and lighter | way more than before
-8: how fast it all happened
-연결: basic flip phone > calls and send texts | 구체화
-연결: bulky and heavy > felt like a brick | 같은
-연결: come a long way > almost everything on my smartphone | 구체화
-연결: mobile internet was pretty slow > searched online or read the news | 이유
-연결: 5G and free Wi-Fi > stream videos | 결과
-연결: thinner and lighter > way more than before | 대조
+1: nothing like the smartphone
+2: basic flip phone | calls and send texts | felt like a brick
+3: spending ages | press each button up to three times
+4: five years ago | searched online or read the news | mobile internet was pretty slow
+5: 5G everywhere | stream videos | do their banking | work on their phones
+6: how fast it all happened
+연결: basic flip phone > felt like a brick | 구체화
+연결: spending ages > press each button up to three times | 이유
+연결: searched online or read the news > mobile internet was pretty slow | 이유
+연결: five years ago > 5G everywhere | 대조
 
 == Q115
-1: most common problem | the battery
-2: worst possible times
-3: first job offer
-4: so low | turned the phone off | save power | HR manager called
-5: a voicemail | call back
-6: heart was pounding | I got the job | almost screamed
-7: called my parents | mom actually cried
-8: voicemail saved on my phone
-9: portable charger | just in case
-연결: most common problem > the battery | 같은
-연결: so low > turned the phone off | 결과
-연결: turned the phone off > a voicemail | 결과
-연결: a voicemail > call back | 구체화
-연결: I got the job > almost screamed | 결과
-연결: called my parents > mom actually cried | 결과
-연결: the battery > portable charger | 결과
-
-== Q122
-1: by far the most common technology
-2: scanning QR codes at kiosks | navigation apps
-3: part of daily life | all over the news
-4: caught my attention | AI taking over entry-level office jobs
-5: write reports | answer customer emails | basic coding
-6: computer engineering grad | hit close to home
-7: talk about it all the time
-8: worried about being replaced | an opportunity
-9: upskilling | online courses | use AI at work
-연결: by far the most common technology > scanning QR codes at kiosks | 구체화
-연결: part of daily life > all over the news | 결과
-연결: AI taking over entry-level office jobs > write reports | 구체화
-연결: hit close to home > computer engineering grad | 이유
-연결: worried about being replaced > an opportunity | 대조
-연결: upskilling > online courses | 구체화
-
-== Q123
-1: technology I use the most | my smartphone
-2: command center
-3: work schedule | make payments, message friends | get around the city
-4: rely on it so much | gotten me into trouble
-5: meet a colleague downtown
-6: about thirty percent | GPS drained it
-7: booking a taxi | just drove off
-8: couldn't pay
-9: completely helpless
-10: fully charged power bank
-11: how dependent I am
-연결: my smartphone > command center | 같은
-연결: command center > work schedule | 구체화
-연결: rely on it so much > gotten me into trouble | 결과
-연결: GPS drained it > booking a taxi | 결과
-연결: booking a taxi > just drove off | 결과
-연결: completely helpless > fully charged power bank | 결과
-
-== Q174
-1: changed so much in my lifetime
-2: first cell phone | calls and send texts | family trips | thick paper road atlas
-3: does everything | navigation apps
-4: hottest technology | AI assistants
-5: pretty clunky
-6: speak slowly | misunderstand you half the time
-7: natural conversation | summarize long documents | help with coding
-8: phones, cars, and home appliances
-9: way more efficient | rely on it a little too much
-연결: first cell phone > does everything | 대조
-연결: thick paper road atlas > navigation apps | 대조
-연결: hottest technology > AI assistants | 같은
-연결: pretty clunky > speak slowly | 구체화
-연결: pretty clunky > natural conversation | 대조
-연결: way more efficient > rely on it a little too much | 대조
+1: the battery
+2: use my phone all day | worst possible times
+3: waiting for a call | first job offer
+4: so low | turned the phone off | HR manager called
+5: missed call | heart was pounding | I'd gotten the job | almost screamed
+6: never leave home without | portable charger
+연결: use my phone all day > worst possible times | 결과
+연결: first job offer > HR manager called | 구체화
+연결: missed call > heart was pounding | 결과
+연결: worst possible times > portable charger | 결과
 
 == Q135
 1: pretty casual
@@ -6275,20 +6136,18 @@ K: last time I went clothes shopping, a bit of a mess, dress shoes, friend's wed
 연결: double-edged sword > keep a balance | 결과
 
 == Q156
-1: biggest holiday in Korea | head back to their hometowns | highways are always jammed
-2: grandparents' homes | songpyeon rice cakes | memorial service for their ancestors
-3: exactly what I did
-4: five hours | grandmother's house | ate way too much | watched movies on the couch | big bowl of popcorn
-5: some concerns
-6: traffic is exhausting | holiday costs keep going up | drink too much | annoying questions about jobs and marriage
-7: worth it | whole family together
-연결: head back to their hometowns > highways are always jammed | 결과
-연결: grandparents' homes > songpyeon rice cakes | 위치
-연결: exactly what I did > five hours | 구체화
-연결: watched movies on the couch > big bowl of popcorn | 구체화
-연결: some concerns > traffic is exhausting | 구체화
-연결: some concerns > annoying questions about jobs and marriage | 구체화
-연결: some concerns > worth it | 대조
+1: gather in their hometowns | a typical one
+2: grandmother's house | mid-morning | a huge mistake
+3: bumper-to-bumper | usually takes two hours | almost five | so carsick | lie down in the back seat
+4: what most families do | made songpyeon | memorial service | ate way too much
+5: headaches | the traffic | rising costs | nosy relatives
+6: leave the night before | travel abroad
+연결: mid-morning > a huge mistake | 결과
+연결: bumper-to-bumper > almost five | 결과
+연결: almost five > so carsick | 결과
+연결: what most families do > made songpyeon | 구체화
+연결: headaches > the traffic | 구체화
+연결: headaches > leave the night before | 결과
 
 == Q160
 1: get together | catch up over coffee or a meal
@@ -6308,20 +6167,16 @@ K: last time I went clothes shopping, a bit of a mess, dress shoes, friend's wed
 연결: fun things > watching on Netflix | 구체화
 
 == Q200
-1: Last weekend | whole Saturday | two best friends from college
-2: a couple of months | full day out
-3: grabbed tacos | food truck | all over social media
-4: ordered seconds
-5: vintage market downtown | old wooden desk clock | for my parents
-6: local coffee roastery | sat for hours | catching up
-7: freshly roasted beans
-8: such a simple day | totally recharged me
-연결: a couple of months > full day out | 결과
-연결: grabbed tacos > food truck | 위치
-연결: food truck > all over social media | 구체화
-연결: vintage market downtown > old wooden desk clock | 위치
-연결: local coffee roastery > sat for hours | 위치
-연결: such a simple day > totally recharged me | 대조
+1: whole Saturday | two best friends from college
+2: hadn't seen each other in months | planned a full day out
+3: tacos | food truck | all over social media | ordered seconds
+4: vintage market | wooden desk clock | for my parents
+5: coffee roastery | catching up | work to travel plans
+6: If I'd known | a lot sooner
+연결: hadn't seen each other in months > planned a full day out | 결과
+연결: tacos > ordered seconds | 결과
+연결: vintage market > wooden desk clock | 위치
+연결: coffee roastery > catching up | 위치
 
 == Q066
 1: practical furniture | collected over the years
@@ -6399,20 +6254,6 @@ K: last time I went clothes shopping, a bit of a mess, dress shoes, friend's wed
 연결: huge conch shell > held it to my ear | 구체화
 연결: smell the ocean > all comes back to me | 결과
 
-== Q105
-1: most memorable trips | family trip to the east coast | two summers ago
-2: little cabin right by the beach | sound of the waves
-3: clear blue water | mountains that come right down to the sea | views were incredible
-4: walked along the shore | went swimming | fresh snow crabs | local market
-5: steamed them | barbecue grill | watching the sunset
-6: wasn't a fancy trip | together in nature | never forget
-연결: family trip to the east coast > little cabin right by the beach | 구체화
-연결: little cabin right by the beach > sound of the waves | 결과
-연결: clear blue water > views were incredible | 이유
-연결: fresh snow crabs > local market | 위치
-연결: steamed them > watching the sunset | 구체화
-연결: wasn't a fancy trip > together in nature | 대조
-
 == Q118
 1: rarely planned
 2: quick text | ten-minute call | vent about something
@@ -6428,24 +6269,6 @@ K: last time I went clothes shopping, a bit of a mess, dress shoes, friend's wed
 연결: recommendations > swapping links | 구체화
 연결: swapping links > ridiculous TikTok | 구체화
 연결: pretty random > blow off steam | 대조
-
-== Q126
-1: four distinct seasons | completely different
-2: Spring and fall are the best
-3: mild and sunny | hiking, camping, and on picnics
-4: cherry blossoms | mountains turn red and yellow
-5: scorching hot | super humid
-6: monsoon season | pours for weeks
-7: complete opposite
-8: minus ten degrees | biting winds
-9: roads really slippery
-10: My favorite season is fall | ice-cold watermelon | hard to beat
-연결: Spring and fall are the best > mild and sunny | 이유
-연결: mild and sunny > hiking, camping, and on picnics | 결과
-연결: cherry blossoms > mountains turn red and yellow | 대조
-연결: scorching hot > super humid | 구체화
-연결: scorching hot > complete opposite | 대조
-연결: complete opposite > minus ten degrees | 구체화
 
 == Q127
 1: pretty miserable
@@ -6463,20 +6286,17 @@ K: last time I went clothes shopping, a bit of a mess, dress shoes, friend's wed
 연결: warm blanket > hot cup of coffee | 구체화
 
 == Q128
-1: hit by typhoons | almost every summer | really powerful one | made landfall
-2: emergency alerts | stay indoors
-3: wind was so strong | windows in my apartment were rattling | trees snapping
-4: river near my place had overflowed | underground parking lots were flooded
-5: completely underwater
-6: subway was shut down | couldn't get to work | work from home for two days
-7: honestly terrifying | extreme weather
-연결: really powerful one > made landfall | 구체화
-연결: emergency alerts > stay indoors | 구체화
-연결: wind was so strong > windows in my apartment were rattling | 결과
-연결: river near my place had overflowed > underground parking lots were flooded | 결과
-연결: subway was shut down > couldn't get to work | 결과
-연결: couldn't get to work > work from home for two days | 결과
-연결: honestly terrifying > extreme weather | 이유
+1: extreme weather | typhoon
+2: beachside hotel | halfway through the trip | powerful typhoon
+3: so strong | windows were rattling | palm trees snapping
+4: flights were canceled | two extra days
+5: staff were amazing
+6: taped the windows | handed out candles | free meals
+7: storm finally passed | sunrise over the ocean | most beautiful
+연결: so strong > windows were rattling | 결과
+연결: flights were canceled > two extra days | 결과
+연결: staff were amazing > taped the windows | 구체화
+연결: storm finally passed > sunrise over the ocean | 결과
 
 == Q129
 1: changed a lot since I was a kid
@@ -6523,38 +6343,6 @@ K: last time I went clothes shopping, a bit of a mess, dress shoes, friend's wed
 연결: fares add up quickly > absolutely have to | 결과
 연결: convenient on weekends > outside the city | 이유
 연결: on weekdays > my go-to | 구체화
-
-== Q132
-1: changed dramatically
-2: really slow
-3: visited my grandparents | rattled the whole way | almost five hours
-4: KTX bullet train | zooms past | about half the time
-5: Driving was different
-6: big paper map | got lost all the time | arguing over which way to turn
-7: GPS | exactly where to go | traffic in real time
-8: much cheaper | budget airlines
-9: faster and easier
-연결: really slow > almost five hours | 구체화
-연결: really slow > KTX bullet train | 대조
-연결: KTX bullet train > about half the time | 결과
-연결: big paper map > got lost all the time | 결과
-연결: big paper map > GPS | 대조
-연결: much cheaper > budget airlines | 이유
-
-== Q133
-1: worst transportation problem | holiday trip
-2: morning of Chuseok | huge mistake | bumper-to-bumper
-3: without moving for twenty minutes | sea of red brake lights
-4: usually takes about an hour | three and a half hours
-5: back seat | so carsick | light-headed | motion sickness bag
-6: exhausted
-7: leaves at dawn | night before | avoid the holiday traffic
-연결: morning of Chuseok > huge mistake | 구체화
-연결: huge mistake > bumper-to-bumper | 이유
-연결: usually takes about an hour > three and a half hours | 대조
-연결: so carsick > light-headed | 결과
-연결: so carsick > motion sickness bag | 결과
-연결: leaves at dawn > avoid the holiday traffic | 이유
 
 == Q134
 1: really into fashion | dress pretty well
@@ -6648,21 +6436,6 @@ K: last time I went clothes shopping, a bit of a mess, dress shoes, friend's wed
 연결: peak season > prices can double | 결과
 연결: boutique hotels or guesthouses > more character | 이유
 
-== Q145
-1: most memorable hotel | beachside hotel | Jeju Island
-2: the view
-3: faced the ocean | first morning | sunrise literally filled the whole room | orange light
-4: with my coffee
-5: amazing spa | treated myself to a massage | felt like I was floating
-6: breakfast buffet | fresh tropical fruit | local specialties
-7: a little expensive | worth every penny | whenever I need to relax
-연결: most memorable hotel > beachside hotel | 같은
-연결: the view > faced the ocean | 구체화
-연결: sunrise literally filled the whole room > orange light | 구체화
-연결: amazing spa > treated myself to a massage | 구체화
-연결: treated myself to a massage > felt like I was floating | 결과
-연결: a little expensive > worth every penny | 대조
-
 == Q147
 1: two categories | health and self-care
 2: the dentist | twice a year | eye doctor | new glasses | regular clinic
@@ -6692,22 +6465,6 @@ K: last time I went clothes shopping, a bit of a mess, dress shoes, friend's wed
 연결: really nervous > cut my ear by mistake | 이유
 연결: new haircut > grown-up and proud | 결과
 
-== Q151
-1: free time | love getting outdoors
-2: Riverside parks | Han River in Seoul
-3: rent bikes | go jogging, have picnics | fried chicken right to the riverbank
-4: seventy percent of the country is mountains | hiking trails | packed on weekends | camping | big trend
-5: camping gear | outdoor stores
-6: head to the beaches | ski resorts
-7: indoor spots | shopping malls, movie theaters, and trendy cafés
-8: no matter the season
-연결: Riverside parks > Han River in Seoul | 위치
-연결: Riverside parks > rent bikes | 구체화
-연결: seventy percent of the country is mountains > hiking trails | 이유
-연결: camping > big trend | 구체화
-연결: love getting outdoors > indoor spots | 대조
-연결: indoor spots > shopping malls, movie theaters, and trendy cafés | 구체화
-
 == Q153
 1: a lot more free time | as a student | busy with work
 2: relentless
@@ -6725,22 +6482,6 @@ K: last time I went clothes shopping, a bit of a mess, dress shoes, friend's wed
 연결: a few minutes between studying > mostly my own | 대조
 연결: choose how to spend it > working out | 구체화
 연결: freedom to choose > biggest change | 같은
-
-== Q154
-1: last Saturday | close friend
-2: met downtown | killed some time shopping
-3: jacket I'd been eyeing for weeks
-4: grabbed coffee | new action movie
-5: special effects were mind-blowing | big screen
-6: Italian place nearby
-7: starving | seafood pasta
-8: a couple of beers | favorite scenes
-9: simple day | exactly what I needed
-연결: met downtown > killed some time shopping | 구체화
-연결: new action movie > special effects were mind-blowing | 구체화
-연결: starving > seafood pasta | 결과
-연결: a couple of beers > favorite scenes | 구체화
-연결: simple day > exactly what I needed | 대조
 
 == Q155
 1: two biggest holidays | Seollal | the Lunar New Year | Chuseok | Korean Thanksgiving
@@ -6793,19 +6534,15 @@ K: last time I went clothes shopping, a bit of a mess, dress shoes, friend's wed
 연결: loves meat > prefers seafood | 대조
 
 == Q161
-1: always remember | beach trip | college friends | celebrate our graduation
-2: south coast | rented a cabin | great ocean view
-3: swam, played volleyball | ridiculous number of photos
-4: huge seafood feast | fish, shrimp, squid, and crab
-5: barbecue outside the cabin | stayed up all night | plans for the future
-6: close one chapter of our lives
-7: photo from that trip | on my desk | makes me smile
-연결: beach trip > celebrate our graduation | 이유
-연결: rented a cabin > great ocean view | 구체화
-연결: huge seafood feast > fish, shrimp, squid, and crab | 구체화
-연결: stayed up all night > plans for the future | 구체화
-연결: celebrate our graduation > close one chapter of our lives | 같은
-연결: photo from that trip > on my desk | 위치
+1: special event | beach trip
+2: After graduation | east coast | to celebrate
+3: clear blue water | come right down to the sea | view from our cabin
+4: played volleyball | ridiculous number of photos
+5: fresh snow crabs | local market | stayed up all night | our future
+6: Looking back | close one chapter
+연결: clear blue water > view from our cabin | 결과
+연결: fresh snow crabs > local market | 위치
+연결: After graduation > close one chapter | 같은
 
 == Q162
 1: visited my best friend | Mike | moved to Austin
@@ -6825,21 +6562,18 @@ K: last time I went clothes shopping, a bit of a mess, dress shoes, friend's wed
 연결: wasn't a fancy trip > our friendship | 대조
 
 == Q163
-1: When I was a kid | grandmother's house | in the countryside | every holiday
-2: one visit in particular
-3: huge dinner | favorite dishes | wolfed everything down
-4: Big mistake
-5: terrible indigestion
-6: stomach was killing me | felt dizzy | had a fever
-7: wasn't any medicine | only pharmacy in town
-8: resting on the warm floor
-9: slow down when I eat | that good
-연결: grandmother's house > in the countryside | 위치
-연결: huge dinner > favorite dishes | 구체화
-연결: wolfed everything down > terrible indigestion | 결과
-연결: terrible indigestion > stomach was killing me | 구체화
-연결: wasn't any medicine > only pharmacy in town | 결과
-연결: Big mistake > slow down when I eat | 결과
+1: looked forward to most | grandmother's house
+2: Every holiday | in the countryside
+3: no bullet train | rattled the whole way | every tiny station
+4: almost five hours
+5: didn't mind | boiled eggs and soda | snack cart
+6: waiting at the gate | huge dinner
+7: KTX | half the time | miss those slow rides
+연결: no bullet train > rattled the whole way | 결과
+연결: almost five hours > didn't mind | 대조
+연결: didn't mind > boiled eggs and soda | 이유
+연결: no bullet train > KTX | 대조
+
 </script>
 <script type="text/plain" id="seed-palace">
 # 돌발주제 콤보 궁전 (궁전_스토리_프롬프트.md 기준)
@@ -7878,7 +7612,7 @@ const Data = {
         const lm = locusRaw.match(/^(\d+)\.\s*(.*)$/);
         return {
             topic: t, name, key: this.elKey(t, name), index: idx,
-            type: f('유형'), answer, answerRaw: f('답변'),
+            type: f('유형'), answer, answerRaw: f('답변'), opener: f('첫문장'),
             locusNo: lm ? Number(lm[1]) : idx + 1, locus: lm ? lm[2] : locusRaw,
             symbol: f('기호'), link: f('연결'), signal: f('신호'), scene: f('장면'), scene1: f('장면1'), scene2: f('장면2'),
             K: f('K'), memo: f('메모'), orig: f('원문'), level: f('난이도'), questionEn: f('질문'),
@@ -7935,6 +7669,14 @@ const Data = {
         return '공통 규칙: 과거·비교 다음에는 경험(최근·기억·문제)';
     },
 
+    // 이 질문용 답변: 만능 답변은 본문을 같이 쓰고 첫 문장만 질문마다 다릅니다 (요소의 '첫문장' 칸)
+    scriptFor(info) {
+        const s = info.scripts[0];
+        if (!s || !info.opener) return s || null;
+        const rest = U.sentences(s.answer).slice(1).join(' ');
+        return Object.assign({}, s, { answer: info.opener + ' ' + rest });
+    },
+
     // 질문 문장: 요소의 '질문' 칸 → 연결된 답변의 영어 질문 → 교재 원문 → 주제·요소 이름 순서로 고릅니다
     // (만능 스크립트는 여러 요소가 답변 하나를 같이 쓰므로, 요소마다 자기 질문을 '질문' 칸에 둡니다)
     question(info) {
@@ -7946,7 +7688,7 @@ const Data = {
     updateEl(t, name, values) {
         const e = t.elements[name] || (t.elements[name] = { name, fields: [] });
         if (!t.elOrder.includes(name)) t.elOrder.push(name);
-        const order = ['유형', '답변', '위치', '기호', '연결', '신호', '장면', '장면1', '장면2', 'K', '메모'];
+        const order = ['유형', '답변', '첫문장', '위치', '기호', '연결', '신호', '장면', '장면1', '장면2', 'K', '메모'];
         Object.entries(values).forEach(([k, v]) => {
             const before = order.slice(0, order.indexOf(k));
             Parse.setField(e, k, v, before);
@@ -8502,7 +8244,7 @@ const TtsStatic = {
     allSentences() {
         const texts = [INTRO_QUESTION, TTS_SAMPLE];
         Data.allFiles().forEach(f => (f.scripts || []).forEach(s => { if (Parse.hasQuestion(s)) texts.push(s.question); texts.push(s.answer); }));
-        Data.topics().forEach(t => t.chain.forEach(n => { const q = Data.el(t, n).questionEn; if (q) texts.push(q); }));
+        Data.topics().forEach(t => t.chain.forEach(n => { const e = Data.el(t, n); if (e.questionEn) texts.push(e.questionEn); if (e.opener) texts.push(e.opener); }));
         Data.expressions.forEach(x => texts.push(x.en));
         Stuck.list().forEach(x => texts.push(x.en));
         texts.push(...U.lsGet(this.MISSING_KEY, []));
@@ -9892,7 +9634,7 @@ function buildTopic(name) {
       const [txt, nx = ''] = v.split('→');
       return { t: txt.trim(), next: nx.replace(/\(.*?\)/g, '').split('/').map(x => x.trim()).filter(x => t.chain.includes(x)) };
     });
-    const s = info.scripts[0];
+    const s = Data.scriptFor(info);
     const q = Data.question(info).en;
     return { name: n, type: info.type, no: info.locusNo || i + 1, locus: info.locus || `위치 ${i + 1}`, symbol: info.symbol, emoji: EMOJI[info.symbol] || '❔',
       link, why, signal: info.signal, scenes, q: info.answer.partial ? '' : q, refs: info.answer.refs, partial: info.answer.partial,
@@ -10229,14 +9971,15 @@ const Cards = {
     is1415(info) { return info.topic.combos.some(c => c.length === 2 && c.includes(info.name)); },
     usesBox(linked) {
         const head = linked.length > 1
-            ? `<span class="chip chip-blue">만능 스크립트</span> 이 답변 하나로 답하는 질문 ${linked.length}개`
+            ? `<span class="chip chip-blue">만능 스크립트</span> 이 답변 하나로 답하는 질문 ${linked.length}개${linked.some(i => i.opener) ? ' · 본문은 같고 첫 문장만 질문마다 바꿉니다' : ''}`
             : '이 답변이 쓰이는 질문';
         return `<div class="mb-3 uses-box"><div class="text-xs font-semibold mb-1">${head}</div>${linked.map(i => {
             const q = Data.question(i);
             return `<div class="flex gap-2 items-start py-2" style="border-top:1px solid var(--line, #eee)">
                 ${q.en ? `<button class="icon-btn flex-shrink-0" style="width:28px;height:28px" ${UI.say(q.en)}><i class="fas fa-volume-high"></i></button>` : ''}
                 <div class="min-w-0"><div class="text-xs"><b>${U.esc(i.topic.name)} · ${U.esc(i.name)}</b>${this.is1415(i) ? ' <span class="chip">14·15번</span>' : ''}${i.symbol ? ' <span class="muted">🔹' + U.esc(i.symbol) + '</span>' : ''}</div>
-                ${q.en ? `<p class="text-sm">${U.esc(q.en)}</p>` : ''}<p class="text-xs muted">${U.esc(q.ko)}</p></div></div>`;
+                ${q.en ? `<p class="text-sm">${U.esc(q.en)}</p>` : ''}<p class="text-xs muted">${U.esc(q.ko)}</p>
+                ${i.opener ? `<p class="text-sm mt-1 opener" ${UI.say(i.opener, '')}><span class="chip chip-green">첫 문장</span> ${U.esc(i.opener)}</p>` : ''}</div></div>`;
         }).join('')}</div>`;
     },
 
@@ -10611,7 +10354,7 @@ const Drill = {
         return {
             key: info.key, label: `${t.name} · ${name}`, info, qEn: q.en, qKo: q.ko,
             topicName: t.name, topicType, qType: info.type || Data.guessType(info),
-            hint4: topicType === '공통형', script: info.scripts[0] || null
+            hint4: topicType === '공통형', script: Data.scriptFor(info)
         };
     },
     itemFromScript(s, label, qType = 'RP') {
@@ -11373,11 +11116,11 @@ const SelfTest = {
             const missing = seedLines.filter(l => !outLines.includes(l));
             return [same && a === b && missing.length === 0, `동일=${same}, 안정=${a === b}, 원본에만 있는 줄 ${missing.length}개 ${missing.slice(0, 3).join(' | ')}`];
         });
-        await tryCheck('답변 txt 파싱: 151개, Q번호 중복 없음', () => {
+        await tryCheck('답변 txt 파싱: 138개, Q번호 중복 없음', () => {
             const s = Parse.scripts(Data.seed('seed-answers'));
             const ids = new Set(s.map(x => x.id));
             const emptyQ = s.filter(x => !Parse.hasQuestion(x)).length;
-            return [s.length === 151 && ids.size === 151, `${s.length}개, 고유 ${ids.size}, 질문 없음 ${emptyQ}, 마지막 ${s[s.length - 1] && s[s.length - 1].id}`];
+            return [s.length === 138 && ids.size === 138, `${s.length}개, 고유 ${ids.size}, 질문 없음 ${emptyQ}, 마지막 ${s[s.length - 1] && s[s.length - 1].id}`];
         });
         await tryCheck('답변 본문 속 "xxx: yyy" 문장을 헤더로 오인하지 않음', () => {
             const s = Parse.scripts('집01-Q001-제목: Question?\nA: First line.\nThe key negotiables: price and time.\n집02-Q002-제목2: Q2?\nA: Two.');
@@ -11639,6 +11382,27 @@ SelfTest.extra = async (tryCheck) => {
             return new Set(ids).size !== ids.length;
         }).map(c => `${tp.name}:${c.join('/')}`));
         return [sameScript && distinct && !dup.length, `같은 답변 ${sameScript}, 질문 ${new Set(qs).size}개, 콤보 안 중복 ${dup.length} ${dup.slice(0, 3).join(' ')}`];
+    });
+    await tryCheck('주제를 넘는 만능 답변: 질문마다 첫 문장만 다르고 본문이 80% 이상 · 약 40초 (교통 문제 → Q156 휴일)', () => {
+        const all = Data.topics('공통형').flatMap(tp => tp.chain.map(n => Data.el(tp, n)));
+        const withOpener = all.filter(i => i.opener);
+        const bad = withOpener.filter(i => {
+            const full = Data.scriptFor(i).answer, body = U.sentences(i.scripts[0].answer).slice(1).join(' ');
+            const w = x => x.split(/\s+/).filter(Boolean).length;
+            return !full.startsWith(i.opener + ' ') || !full.endsWith(body) || w(body) / w(full) < 0.8 || w(full) > 120 || U.sentences(i.opener).length !== 1;
+        }).map(i => i.topic.name + '.' + i.name);
+        const byQ = new Map();
+        withOpener.forEach(i => { const q = i.answer.refs[0]; if (!byQ.has(q)) byQ.set(q, []); byQ.get(q).push(i); });
+        const partial = [...byQ.entries()].filter(([q]) => all.some(i => i.answer.refs.includes(q) && !i.opener)).map(([q]) => q);
+        const tr = Data.el(Data.topic('교통'), '문제'), hol = Data.el(Data.topic('휴일'), '최근');
+        const pairOk = tr.answer.refs[0] === 'Q156' && hol.answer.refs[0] === 'Q156' && Data.scriptFor(tr).answer !== Data.scriptFor(hol).answer
+            && Data.question(tr).en !== Data.question(hol).en && /transportation/i.test(Data.scriptFor(tr).answer.split('.')[0]);
+        const el = document.createElement('div');
+        Cards.renderAnswer(el, 'Q156');
+        const openersShown = el.querySelectorAll('.uses-box .opener').length;
+        UI.teardown();
+        return [withOpener.length >= 50 && !bad.length && !partial.length && pairOk && openersShown === 4,
+            `첫문장 요소 ${withOpener.length}, 기준 어긋남 ${bad.length} ${bad.slice(0, 3).join(' ')}, 첫문장 빠진 답변 ${partial.join(' ')}, 교통·휴일 ${pairOk}, 카드 첫 문장 ${openersShown}`];
     });
     await tryCheck('블록 카드: 만능 스크립트가 쓰이는 질문 표시 (목록 · 답변 화면, 재활용 Q072 → 3개)', () => {
         const el = document.createElement('div');

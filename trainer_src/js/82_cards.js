@@ -73,14 +73,15 @@ const Cards = {
     is1415(info) { return info.topic.combos.some(c => c.length === 2 && c.includes(info.name)); },
     usesBox(linked) {
         const head = linked.length > 1
-            ? `<span class="chip chip-blue">만능 스크립트</span> 이 답변 하나로 답하는 질문 ${linked.length}개`
+            ? `<span class="chip chip-blue">만능 스크립트</span> 이 답변 하나로 답하는 질문 ${linked.length}개${linked.some(i => i.opener) ? ' · 본문은 같고 첫 문장만 질문마다 바꿉니다' : ''}`
             : '이 답변이 쓰이는 질문';
         return `<div class="mb-3 uses-box"><div class="text-xs font-semibold mb-1">${head}</div>${linked.map(i => {
             const q = Data.question(i);
             return `<div class="flex gap-2 items-start py-2" style="border-top:1px solid var(--line, #eee)">
                 ${q.en ? `<button class="icon-btn flex-shrink-0" style="width:28px;height:28px" ${UI.say(q.en)}><i class="fas fa-volume-high"></i></button>` : ''}
                 <div class="min-w-0"><div class="text-xs"><b>${U.esc(i.topic.name)} · ${U.esc(i.name)}</b>${this.is1415(i) ? ' <span class="chip">14·15번</span>' : ''}${i.symbol ? ' <span class="muted">🔹' + U.esc(i.symbol) + '</span>' : ''}</div>
-                ${q.en ? `<p class="text-sm">${U.esc(q.en)}</p>` : ''}<p class="text-xs muted">${U.esc(q.ko)}</p></div></div>`;
+                ${q.en ? `<p class="text-sm">${U.esc(q.en)}</p>` : ''}<p class="text-xs muted">${U.esc(q.ko)}</p>
+                ${i.opener ? `<p class="text-sm mt-1 opener" ${UI.say(i.opener, '')}><span class="chip chip-green">첫 문장</span> ${U.esc(i.opener)}</p>` : ''}</div></div>`;
         }).join('')}</div>`;
     },
 

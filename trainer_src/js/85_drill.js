@@ -10,7 +10,7 @@ const Drill = {
         return {
             key: info.key, label: `${t.name} · ${name}`, info, qEn: q.en, qKo: q.ko,
             topicName: t.name, topicType, qType: info.type || Data.guessType(info),
-            hint4: topicType === '공통형', script: info.scripts[0] || null
+            hint4: topicType === '공통형', script: Data.scriptFor(info)
         };
     },
     itemFromScript(s, label, qType = 'RP') {

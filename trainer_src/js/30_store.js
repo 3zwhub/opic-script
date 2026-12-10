@@ -167,7 +167,7 @@ const Data = {
         const lm = locusRaw.match(/^(\d+)\.\s*(.*)$/);
         return {
             topic: t, name, key: this.elKey(t, name), index: idx,
-            type: f('유형'), answer, answerRaw: f('답변'),
+            type: f('유형'), answer, answerRaw: f('답변'), opener: f('첫문장'),
             locusNo: lm ? Number(lm[1]) : idx + 1, locus: lm ? lm[2] : locusRaw,
             symbol: f('기호'), link: f('연결'), signal: f('신호'), scene: f('장면'), scene1: f('장면1'), scene2: f('장면2'),
             K: f('K'), memo: f('메모'), orig: f('원문'), level: f('난이도'), questionEn: f('질문'),
@@ -224,6 +224,14 @@ const Data = {
         return '공통 규칙: 과거·비교 다음에는 경험(최근·기억·문제)';
     },
 
+    // 이 질문용 답변: 만능 답변은 본문을 같이 쓰고 첫 문장만 질문마다 다릅니다 (요소의 '첫문장' 칸)
+    scriptFor(info) {
+        const s = info.scripts[0];
+        if (!s || !info.opener) return s || null;
+        const rest = U.sentences(s.answer).slice(1).join(' ');
+        return Object.assign({}, s, { answer: info.opener + ' ' + rest });
+    },
+
     // 질문 문장: 요소의 '질문' 칸 → 연결된 답변의 영어 질문 → 교재 원문 → 주제·요소 이름 순서로 고릅니다
     // (만능 스크립트는 여러 요소가 답변 하나를 같이 쓰므로, 요소마다 자기 질문을 '질문' 칸에 둡니다)
     question(info) {
@@ -235,7 +243,7 @@ const Data = {
     updateEl(t, name, values) {
         const e = t.elements[name] || (t.elements[name] = { name, fields: [] });
         if (!t.elOrder.includes(name)) t.elOrder.push(name);
-        const order = ['유형', '답변', '위치', '기호', '연결', '신호', '장면', '장면1', '장면2', 'K', '메모'];
+        const order = ['유형', '답변', '첫문장', '위치', '기호', '연결', '신호', '장면', '장면1', '장면2', 'K', '메모'];
         Object.entries(values).forEach(([k, v]) => {
             const before = order.slice(0, order.indexOf(k));
             Parse.setField(e, k, v, before);
