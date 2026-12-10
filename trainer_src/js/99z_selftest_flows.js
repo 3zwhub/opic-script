@@ -164,18 +164,62 @@ SelfTest.extra = async (tryCheck) => {
         Cards.renderAnswer(el, 'Q156');
         const openersShown = el.querySelectorAll('.uses-box .opener').length;
         UI.teardown();
-        // 답변 문장 암기 목록: 답변이 모두 다른 주제로 옮겨 간 기술도 주제로 보이고, 기술 질문이 쓰는 답변이 다 나옴
-        const keep = Cards.lastTopic, el2 = document.createElement('div');
-        Cards.lastTopic = '기술';
-        Cards.render(el2, []);
-        const hasTopic = [...el2.querySelectorAll('#ansTopic option')].some(o => o.textContent === '기술');
-        const want = [...new Set(Data.topic('기술').chain.flatMap(n => Data.el(Data.topic('기술'), n).answer.refs))];
-        const shown = [...el2.querySelectorAll('#ansList [data-q]')].map(b => b.dataset.q);
-        const techOk = hasTopic && want.length >= 5 && want.every(q => shown.includes(q));
+        // 답변 문장 암기 목록: 모든 주제에서 그 주제 질문이 쓰는 답변이 빠짐없이 보임 (기술처럼 답변이 전부 다른 주제로 간 주제 포함)
+        const keep = Cards.lastTopic, missing = [];
+        let shown = [];
+        Data.topics().forEach(tp => {
+            const el2 = document.createElement('div');
+            Cards.lastTopic = tp.name;
+            Cards.render(el2, []);
+            const has = [...el2.querySelectorAll('#ansTopic option')].some(o => o.textContent === tp.name);
+            const rows = [...el2.querySelectorAll('#ansList [data-q]')];
+            const ids = rows.map(b => b.dataset.q);
+            if (tp.name === '기술') shown = ids;
+            const want = [...new Set(tp.chain.flatMap(n => Data.el(tp, n).answer.refs))].filter(q => Data.byKey.has(q));
+            want.forEach(q => { if (!has || !ids.includes(q)) missing.push(tp.name + ':' + q); });
+            if (rows.some(b => b.dataset.t !== tp.name)) missing.push(tp.name + ':주소');
+            UI.teardown();
+        });
         Cards.lastTopic = keep;
-        UI.teardown();
+        const techOk = !missing.length && shown.length >= 6;
         return [withOpener.length >= 50 && !bad.length && !partial.length && pairOk && openersShown === 4 && techOk,
-            `첫문장 요소 ${withOpener.length}, 기준 어긋남 ${bad.length} ${bad.slice(0, 3).join(' ')}, 첫문장 빠진 답변 ${partial.join(' ')}, 교통·휴일 ${pairOk}, 카드 첫 문장 ${openersShown}, 기술 목록 ${techOk} (${shown.join(' ')})`];
+            `첫문장 요소 ${withOpener.length}, 기준 어긋남 ${bad.length} ${bad.slice(0, 3).join(' ')}, 첫문장 빠진 답변 ${partial.join(' ')}, 교통·휴일 ${pairOk}, 카드 첫 문장 ${openersShown}, 주제별 목록 빠짐 ${missing.slice(0, 4).join(' ') || '없음'} (기술 ${shown.join(' ')})`];
+    });
+    await tryCheck('만능 답변을 주제마다 그 질문으로: 답변 화면 · 질문 바꾸기 · 콤보 궁전 · 답변 파일 · 드릴', async () => {
+        const tech = Data.el(Data.topic('기술'), '내기술'), net = Data.el(Data.topic('인터넷'), '어제');
+        const firstOf = el => { const t = el.querySelector('.answer-text .sentence'); return t ? t.textContent.slice(t.querySelector('.sentence-num').textContent.length).trim() : ''; };
+        const keep = Cards.mode; Cards.mode = 'full';
+        const a = document.createElement('div');
+        Cards.renderAnswer(a, 'Q108', '기술', '내기술');
+        const techFirst = firstOf(a) === tech.opener;
+        const btn = [...a.querySelectorAll('[data-act="pick"]')].find(b => b.textContent.includes('인터넷 · 어제'));
+        if (btn) btn.click();
+        const switched = firstOf(a) === net.opener && a.querySelector('.uses-sel') && /어제/.test(a.querySelector('.uses-sel').textContent);
+        const b2 = document.createElement('div');
+        Cards.renderAnswer(b2, 'Q156', '교통');
+        const trFirst = firstOf(b2) === Data.el(Data.topic('교통'), '문제').opener;
+        Cards.mode = keep; UI.teardown();
+        const hashOk = Cards.answerHash('Q108', '기술', '내기술') === '#/drill/cards/answer/Q108/' + encodeURIComponent('기술') + '/' + encodeURIComponent('내기술');
+        // 답변 파일: 주제 이름으로 찾기 + 쓰는 질문 목록
+        const lib = document.createElement('div');
+        const keepS = Lib.search; Lib.search = '기술';
+        Lib.fileId = Data.activeFileId; Lib.renderFiles(lib);
+        const libIds = [...lib.querySelectorAll('#libList [data-u]')].map(b => (Data.activeFile().scripts.find(s => s.uuid === b.dataset.u) || {}).id);
+        Lib.search = keepS;
+        const libOk = ['Q074', 'Q108', 'Q109', 'Q114', 'Q115', 'Q173'].every(q => libIds.includes(q));
+        // 콤보 궁전 '답변 연습': 그 주제·질문을 주소에 넣음
+        const cpTopic = Data.topics('공통형').map(t => t.name).find(n => ComboPalace.find(n));
+        const cp = document.createElement('div');
+        if (cpTopic) ComboPalace.render(cp, cpTopic, 1);
+        const cpBtns = [...cp.querySelectorAll('[data-act="answer"]')];
+        const cpOk = !!cpTopic && cpBtns.length > 0 && cpBtns.every(b => b.dataset.t === cpTopic && b.dataset.n);
+        UI.teardown();
+        const usesN = (Lib.usesHtml(Data.byKey.get('Q156')).match(/data-act="goUse"/g) || []).length;
+        // 드릴·궁전 게임: 그 질문의 첫 문장
+        const it = Drill.itemFromEl(Data.topic('기술'), '최신기술');
+        const drillOk = it.script && it.script.answer.startsWith(Data.el(Data.topic('기술'), '최신기술').opener);
+        return [techFirst && switched && trFirst && hashOk && libOk && usesN === 4 && drillOk && cpOk,
+            `기술 화면 ${techFirst}, 질문 바꾸기 ${!!switched}, 교통 화면 ${trFirst}, 주소 ${hashOk}, 답변 파일 검색 ${libOk} (${libIds.join(' ')}), 쓰는 질문 ${usesN}, 드릴 ${drillOk}, 콤보 궁전 ${cpOk} (${cpTopic} ${cpBtns.length}개)`];
     });
     await tryCheck('블록 카드: 만능 스크립트가 쓰이는 질문 표시 (목록 · 답변 화면, 재활용 Q072 → 3개)', () => {
         const el = document.createElement('div');

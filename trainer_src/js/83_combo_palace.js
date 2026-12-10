@@ -130,7 +130,7 @@ const ComboPalace = {
                     ${info && info.signal ? `<div class="text-sm flex items-center gap-1 flex-wrap">🎧 <span class="cp-sig">${U.esc(info.signal)}</span>
                         ${q.en ? `<button class="icon-btn" style="width:28px;height:28px" ${UI.say(q.en)} aria-label="질문 듣기"><i class="fas fa-volume-high"></i></button>` : ''}</div>` : ''}
                     ${info && info.answer.refs.length ? `<div class="text-xs muted mt-1">내 답변 ${U.esc(info.answerRaw)}${keys ? ' · ' + U.esc(keys) : ''}</div>
-                        <button class="btn btn-soft text-xs mt-1" style="padding:4px 10px" data-act="answer" data-q="${U.esc(info.answer.refs[0])}">답변 연습</button>`
+                        <button class="btn btn-soft text-xs mt-1" style="padding:4px 10px" data-act="answer" data-q="${U.esc(info.answer.refs[0])}" data-t="${U.esc(t.name)}" data-n="${U.esc(name)}">답변 연습</button>`
                         : '<div class="text-xs mt-1" style="color:#d9480f">내 답변 없음 · 스크립트 만들 차례</div>'}
                 </div></div>`;
             }).join('');
@@ -185,7 +185,7 @@ const ComboPalace = {
             quiz: () => { quiz = !quiz; shown = new Set(); draw(); },
             obj: b => { const i = Number(b.dataset.i); if (!quiz || !i) return; for (let k = 1; k <= i; k++) shown.add(k); draw(); },
             unveil: () => { if (!quiz) return; p.stations[si].combo.forEach((_, i) => i && shown.add(i)); draw(); },
-            answer: b => { location.hash = '#/drill/cards/answer/' + b.dataset.q; }
+            answer: b => { location.hash = Cards.answerHash(b.dataset.q, b.dataset.t, b.dataset.n); }
         });
         draw();
     }

@@ -14,7 +14,7 @@ const Stuck = {
 
 const Cards = {
     render(el, parts) {
-        if (parts[0] === 'answer') return Cards.renderAnswer(el, parts[1]);
+        if (parts[0] === 'answer') return Cards.renderAnswer(el, parts[1], parts[2], parts[3]);
         if (parts[0] === 'deck') return Cards.runDeck(el, parts[1]);
         UI.title('블록 카드', true);
         const exprKeys = Data.expressions.map(x => x.key), stuck = Stuck.list();
@@ -51,14 +51,15 @@ const Cards = {
                 const u = uses.get(s.id) || [];
                 const other = Parse.scriptTopic(s) !== t;
                 const sub = u.length ? `<span class="block text-xs muted wrap-text">${other ? `<b class="text-emerald-700">${U.esc(Parse.scriptTopic(s))} 답변</b> · ` : ''}${u.length > 1 ? `<b class="text-blue-600">만능 ${u.length}</b> · ` : ''}${u.map(x => (x.topic.name === t ? '' : U.esc(x.topic.name) + '·') + U.esc(x.name) + (Cards.is1415(x) ? '(14·15)' : '')).join(' · ')}</span>` : '';
-                return `<button class="row-item" data-act="answer" data-q="${U.esc(s.id)}"><span class="num">${U.esc(s.id.replace(/^Q0*/, ''))}</span>
+                const mine = u.find(x => x.topic.name === t);
+                return `<button class="row-item" data-act="answer" data-q="${U.esc(s.id)}" data-t="${U.esc(t)}" data-n="${U.esc(mine ? mine.name : '')}"><span class="num">${U.esc(s.id.replace(/^Q0*/, ''))}</span>
                 <span class="flex-1 min-w-0"><span class="block font-semibold wrap-text">${U.esc(s.title)}</span>${sub}</span><i class="fas fa-chevron-right text-gray-300"></i></button>`;
             }).join('') || '<p class="text-sm muted">이 주제에 연결된 답변이 없습니다</p>';
         };
         el.querySelector('#ansTopic').onchange = drawList; drawList();
         UI.bind(el, {
             deck: b => { location.hash = '#/drill/cards/deck/' + b.dataset.d; },
-            answer: b => { location.hash = '#/drill/cards/answer/' + b.dataset.q; },
+            answer: b => { location.hash = Cards.answerHash(b.dataset.q, b.dataset.t, b.dataset.n); },
             addStuck: () => {
                 const it = Stuck.add(el.querySelector('#stEn').value, el.querySelector('#stKo').value);
                 if (it) { UI.toast('추가했습니다'); Cards.render(el, []); }
@@ -77,13 +78,14 @@ const Cards = {
     },
     // 14·15번 문항으로 나오는 요소 (2문항 콤보에 들어 있음)
     is1415(info) { return info.topic.combos.some(c => c.length === 2 && c.includes(info.name)); },
-    usesBox(linked) {
+    usesBox(linked, sel) {
+        if (sel) linked = [sel, ...linked.filter(i => i !== sel)];
         const head = linked.length > 1
             ? `<span class="chip chip-blue">만능 스크립트</span> 이 답변 하나로 답하는 질문 ${linked.length}개${linked.some(i => i.opener) ? ' · 본문은 같고 첫 문장만 질문마다 바꿉니다' : ''}`
             : '이 답변이 쓰이는 질문';
         return `<div class="mb-3 uses-box"><div class="text-xs font-semibold mb-1">${head}</div>${linked.map(i => {
             const q = Data.question(i);
-            return `<div class="flex gap-2 items-start py-2" style="border-top:1px solid var(--line, #eee)">
+            return `<div class="flex gap-2 items-start py-2 ${i === sel ? 'uses-sel' : ''}" style="border-top:1px solid var(--line, #eee)${i === sel && linked.length > 1 ? ';background:#f0fdf4' : ''}">
                 ${q.en ? `<button class="icon-btn flex-shrink-0" style="width:28px;height:28px" ${UI.say(q.en)}><i class="fas fa-volume-high"></i></button>` : ''}
                 <div class="min-w-0"><div class="text-xs"><b>${U.esc(i.topic.name)} · ${U.esc(i.name)}</b>${this.is1415(i) ? ' <span class="chip">14·15번</span>' : ''}${i.symbol ? ' <span class="muted">🔹' + U.esc(i.symbol) + '</span>' : ''}</div>
                 ${q.en ? `<p class="text-sm">${U.esc(q.en)}</p>` : ''}<p class="text-xs muted">${U.esc(q.ko)}</p>
@@ -131,17 +133,30 @@ const Cards = {
         draw();
     },
 
+    // 답변 화면 주소: 어느 주제·질문에서 열었는지 같이 넣어, 그 질문의 첫 문장으로 보여 줍니다
+    answerHash(qid, topic, name) {
+        return '#/drill/cards/answer/' + [qid, topic, name].filter(Boolean).map(encodeURIComponent).join('/');
+    },
+
     // 답변 문장 암기: 읽기가 아니라 꺼내기(인출) 연습
-    renderAnswer(el, qid) {
-        const s = Data.byKey.get(qid);
-        UI.title(s ? s.title : '답변', true);
-        if (!s) { el.innerHTML = '<div class="wrap"><p class="missing">답변을 찾을 수 없습니다</p></div>'; return; }
+    // 만능 답변은 질문(요소)을 고르면 그 질문의 첫 문장으로 바꿔 보여 줍니다 (주제 → 질문 → 연 곳의 주제 → 머리줄 질문 순)
+    renderAnswer(el, qid, ctxTopic, ctxName) {
+        const base = Data.byKey.get(qid);
+        UI.title(base ? base.title : '답변', true);
+        if (!base) { el.innerHTML = '<div class="wrap"><p class="missing">답변을 찾을 수 없습니다</p></div>'; return; }
         const linked = [];
         Data.topics().forEach(t => t.chain.forEach(n => { const i = Data.el(t, n); if (i.answer.refs.includes(qid)) linked.push(i); }));
+        const first = U.sentences(base.answer)[0] || '';
+        let sel = linked.find(i => i.topic.name === ctxTopic && i.name === ctxName)
+            || linked.find(i => i.topic.name === ctxTopic)
+            || linked.find(i => i.topic.name === Cards.lastTopic)
+            || linked.find(i => i.opener === first) || linked[0] || null;
+        let s, info;
+        const pick = () => { s = sel && sel.opener ? Data.scriptFor(sel) : base; info = Kw.forScript(s); };
+        pick();
         let mode = Cards.mode || 'blank', seed = 0, focus = null;
         const STOP = new Set('the a an and or but so to of in on at for with is are was were be been it this that my your i you we they he she as by from have has had do did not very really just also there their then than'.split(' '));
         const tokenize = text => text.split(/(\s+)/);
-        const info = Kw.forScript(s);
         const draw = () => {
             UI.sayMap.clear();
             const sents = U.sentences(s.answer);
@@ -175,7 +190,9 @@ const Cards = {
             el.innerHTML = `<div class="wrap space-y-3">
                 <div class="seg">${[['blank', '빈칸'], ['first', '첫 글자'], ['sent', '문장 키워드'], ['keys', '키워드만'], ['map', '연결'], ['full', '전체']].map(([v, t]) => `<button data-act="mode" data-m="${v}" class="${mode === v ? 'on' : ''}">${t}</button>`).join('')}</div>
                 <div class="card">
-                    ${linked.length ? Cards.usesBox(linked) : Parse.hasQuestion(s) ? `<div class="flex gap-2 items-start mb-3"><button class="icon-btn flex-shrink-0" style="width:32px;height:32px" ${UI.say(s.question)}><i class="fas fa-volume-high"></i></button><p class="text-sm">${U.esc(s.question)}</p></div>` : ''}
+                    ${linked.some(i => i.opener) && linked.length > 1 ? `<div class="mb-3 pick-box"><div class="text-xs font-semibold mb-1">어느 질문으로 연습할까요? (첫 문장이 그 질문에 맞게 바뀝니다)</div>
+                        <div class="flex flex-wrap gap-1">${linked.map((i, x) => `<button class="chip ${i === sel ? 'chip-green on' : ''}" data-act="pick" data-i="${x}">${U.esc(i.topic.name)} · ${U.esc(i.name)}</button>`).join('')}</div></div>` : ''}
+                    ${linked.length ? Cards.usesBox(linked, sel) : Parse.hasQuestion(s) ? `<div class="flex gap-2 items-start mb-3"><button class="icon-btn flex-shrink-0" style="width:32px;height:32px" ${UI.say(s.question)}><i class="fas fa-volume-high"></i></button><p class="text-sm">${U.esc(s.question)}</p></div>` : ''}
                     ${main}
                 </div>
                 <div class="flex gap-2">
@@ -191,7 +208,8 @@ const Cards = {
             showAll: () => el.querySelectorAll('.blank').forEach(b => b.classList.add('shown')),
             hideSent: () => { Cards.hideSent = !Cards.hideSent; draw(); },
             peek: b => { if (Cards.hideSent) b.classList.toggle('hidden'); },
-            kw: b => { focus = focus === b.dataset.kw ? null : b.dataset.kw; draw(); }
+            kw: b => { focus = focus === b.dataset.kw ? null : b.dataset.kw; draw(); },
+            pick: b => { sel = linked[Number(b.dataset.i)]; TTS.stop(false); pick(); draw(); }
         });
         draw();
     },

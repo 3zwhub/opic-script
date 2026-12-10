@@ -19,6 +19,17 @@ Views.library = (el, parts) => {
     else Lib.renderFiles(body);
 };
 
+// 만능 답변: 이 답변을 쓰는 질문과 질문별 첫 문장 (주제마다 그 질문용으로 연습하러 가기)
+Lib.usesHtml = (s) => {
+    const linked = [];
+    Data.topics().forEach(t => t.chain.forEach(n => { const i = Data.el(t, n); if (i.answer.refs.includes(s.id)) linked.push(i); }));
+    if (linked.length < 2 && !linked.some(i => i.opener)) return '';
+    return `<div class="mb-3 lib-uses text-sm"><div class="text-xs font-semibold mb-1">이 답변을 쓰는 질문 ${linked.length}개${linked.some(i => i.opener) ? ' · 첫 문장만 질문마다 바뀜' : ''}</div>
+        ${linked.map(i => `<button class="row-item" data-act="goUse" data-q="${U.esc(s.id)}" data-t="${U.esc(i.topic.name)}" data-n="${U.esc(i.name)}"><span class="flex-1 min-w-0 text-left">
+            <span class="block text-xs"><b>${U.esc(i.topic.name)} · ${U.esc(i.name)}</b></span>${i.opener ? `<span class="block text-xs muted wrap-text">${U.esc(i.opener)}</span>` : ''}</span>
+            <i class="fas fa-chevron-right text-gray-300"></i></button>`).join('')}</div>`;
+};
+
 // ---------------- 답변 파일 ----------------
 Lib.currentFile = () => Data.file(Lib.fileId) || Data.activeFile();
 
@@ -27,7 +38,14 @@ Lib.renderFiles = (body) => {
     const f = Lib.currentFile(); Lib.fileId = f ? f.fileId : null;
     const originLabel = { builtin: '내장', local: '이 기기', cloud: '클라우드' };
     const q = Lib.search.toLowerCase();
-    const list = f ? f.scripts.filter(s => !q || [s.id, s.category, s.title, s.question, s.answer].some(v => (v || '').toLowerCase().includes(q))) : [];
+    // 이 답변을 쓰는 주제들 (주제를 넘는 만능 답변은 머리줄 주제 말고도 여러 주제에서 씀)
+    const usedBy = new Map();
+    Data.topics().forEach(t => t.chain.forEach(n => Data.el(t, n).answer.refs.forEach(r => {
+        if (!usedBy.has(r)) usedBy.set(r, []);
+        if (!usedBy.get(r).includes(t.name)) usedBy.get(r).push(t.name);
+    })));
+    const topicsOf = s => (usedBy.get(s.id) || []).filter(n => n !== Parse.scriptTopic(s));
+    const list = f ? f.scripts.filter(s => !q || [s.id, s.category, s.title, s.question, s.answer, ...(usedBy.get(s.id) || [])].some(v => (v || '').toLowerCase().includes(q))) : [];
     body.innerHTML = `
         <div class="card mb-3">
             <div class="field mb-2"><label>파일</label>
@@ -42,13 +60,13 @@ Lib.renderFiles = (body) => {
             </div>
             <p class="text-xs muted mt-2">훈련(궁전·드릴)은 ★훈련용 파일의 답변을 씁니다. 동기화 방에 연결하면 기존 앱의 파일도 여기에 나타납니다 (설정 ⚙).</p>
         </div>
-        <div class="field mb-3"><input id="libSearch" placeholder="검색 (제목·질문·답변)" value="${U.esc(Lib.search)}"></div>
+        <div class="field mb-3"><input id="libSearch" placeholder="검색 (주제·제목·질문·답변)" value="${U.esc(Lib.search)}"></div>
         <div class="text-xs muted mb-2">${list.length}개</div>
         <div class="space-y-2" id="libList">${list.map(s => `
             <button class="row-item" data-act="open" data-u="${U.esc(s.uuid)}">
                 <span class="num">${U.esc((s.id || '').replace(/^Q0*/, ''))}</span>
                 <span class="flex-1 min-w-0">
-                    <span class="block text-xs muted">${U.esc(s.category)} · ${U.esc(s.id)}</span>
+                    <span class="block text-xs muted">${U.esc(s.category)} · ${U.esc(s.id)}${topicsOf(s).length ? ` · <b class="text-emerald-700">${U.esc(topicsOf(s).join('·'))}에서도 씀</b>` : ''}</span>
                     <span class="block font-semibold truncate">${U.esc(s.title)}</span>
                 </span>
                 <i class="fas fa-chevron-right text-gray-300"></i>
@@ -137,6 +155,7 @@ Lib.renderScript = (el, fileId, uuid) => {
                     <button class="btn btn-gray text-xs" data-act="rTo">끝＝현재</button>
                     <button class="btn btn-gray text-xs" data-act="rAll">전체</button>
                 </div>
+                ${Lib.usesHtml(cur)}
                 ${UI.answerHtml(cur, { showQuestion: false })}
             </div>
             <div class="grid grid-cols-2 gap-2 mt-3">
@@ -186,6 +205,7 @@ Lib.renderScript = (el, fileId, uuid) => {
     });
 
     UI.bind(el, {
+        goUse: b => { TTS.stop(false); location.hash = Cards.answerHash(b.dataset.q, b.dataset.t, b.dataset.n); },
         nav: b => { TTS.stop(false); const j = file.scripts.indexOf(cur) + Number(b.dataset.d); if (file.scripts[j]) { cur = file.scripts[j]; draw(); el.scrollTop = 0; } },
         play: () => {
             const i = file.scripts.indexOf(cur);

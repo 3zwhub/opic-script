@@ -217,7 +217,7 @@
         <button id="backBtn" class="icon-btn hidden" aria-label="뒤로"><i class="fas fa-chevron-left"></i></button>
         <h1 id="pageTitle">OPIc 트레이너</h1>
         <button id="ttsStopTop" class="icon-btn hidden" aria-label="음성 정지"><i class="fas fa-stop text-red-500"></i></button>
-        <span id="buildStamp" class="build-stamp" title="이 버전을 빌드한 시각 (한국 시간, 빌드 직후 커밋)">v12.10 21:25</span>
+        <span id="buildStamp" class="build-stamp" title="이 버전을 빌드한 시각 (한국 시간, 빌드 직후 커밋)">v12.10 21:29</span>
         <button id="settingsBtn" class="icon-btn" aria-label="설정"><i class="fas fa-gear"></i></button>
     </header>
 
@@ -8690,6 +8690,17 @@ Views.library = (el, parts) => {
     else Lib.renderFiles(body);
 };
 
+// 만능 답변: 이 답변을 쓰는 질문과 질문별 첫 문장 (주제마다 그 질문용으로 연습하러 가기)
+Lib.usesHtml = (s) => {
+    const linked = [];
+    Data.topics().forEach(t => t.chain.forEach(n => { const i = Data.el(t, n); if (i.answer.refs.includes(s.id)) linked.push(i); }));
+    if (linked.length < 2 && !linked.some(i => i.opener)) return '';
+    return `<div class="mb-3 lib-uses text-sm"><div class="text-xs font-semibold mb-1">이 답변을 쓰는 질문 ${linked.length}개${linked.some(i => i.opener) ? ' · 첫 문장만 질문마다 바뀜' : ''}</div>
+        ${linked.map(i => `<button class="row-item" data-act="goUse" data-q="${U.esc(s.id)}" data-t="${U.esc(i.topic.name)}" data-n="${U.esc(i.name)}"><span class="flex-1 min-w-0 text-left">
+            <span class="block text-xs"><b>${U.esc(i.topic.name)} · ${U.esc(i.name)}</b></span>${i.opener ? `<span class="block text-xs muted wrap-text">${U.esc(i.opener)}</span>` : ''}</span>
+            <i class="fas fa-chevron-right text-gray-300"></i></button>`).join('')}</div>`;
+};
+
 // ---------------- 답변 파일 ----------------
 Lib.currentFile = () => Data.file(Lib.fileId) || Data.activeFile();
 
@@ -8698,7 +8709,14 @@ Lib.renderFiles = (body) => {
     const f = Lib.currentFile(); Lib.fileId = f ? f.fileId : null;
     const originLabel = { builtin: '내장', local: '이 기기', cloud: '클라우드' };
     const q = Lib.search.toLowerCase();
-    const list = f ? f.scripts.filter(s => !q || [s.id, s.category, s.title, s.question, s.answer].some(v => (v || '').toLowerCase().includes(q))) : [];
+    // 이 답변을 쓰는 주제들 (주제를 넘는 만능 답변은 머리줄 주제 말고도 여러 주제에서 씀)
+    const usedBy = new Map();
+    Data.topics().forEach(t => t.chain.forEach(n => Data.el(t, n).answer.refs.forEach(r => {
+        if (!usedBy.has(r)) usedBy.set(r, []);
+        if (!usedBy.get(r).includes(t.name)) usedBy.get(r).push(t.name);
+    })));
+    const topicsOf = s => (usedBy.get(s.id) || []).filter(n => n !== Parse.scriptTopic(s));
+    const list = f ? f.scripts.filter(s => !q || [s.id, s.category, s.title, s.question, s.answer, ...(usedBy.get(s.id) || [])].some(v => (v || '').toLowerCase().includes(q))) : [];
     body.innerHTML = `
         <div class="card mb-3">
             <div class="field mb-2"><label>파일</label>
@@ -8713,13 +8731,13 @@ Lib.renderFiles = (body) => {
             </div>
             <p class="text-xs muted mt-2">훈련(궁전·드릴)은 ★훈련용 파일의 답변을 씁니다. 동기화 방에 연결하면 기존 앱의 파일도 여기에 나타납니다 (설정 ⚙).</p>
         </div>
-        <div class="field mb-3"><input id="libSearch" placeholder="검색 (제목·질문·답변)" value="${U.esc(Lib.search)}"></div>
+        <div class="field mb-3"><input id="libSearch" placeholder="검색 (주제·제목·질문·답변)" value="${U.esc(Lib.search)}"></div>
         <div class="text-xs muted mb-2">${list.length}개</div>
         <div class="space-y-2" id="libList">${list.map(s => `
             <button class="row-item" data-act="open" data-u="${U.esc(s.uuid)}">
                 <span class="num">${U.esc((s.id || '').replace(/^Q0*/, ''))}</span>
                 <span class="flex-1 min-w-0">
-                    <span class="block text-xs muted">${U.esc(s.category)} · ${U.esc(s.id)}</span>
+                    <span class="block text-xs muted">${U.esc(s.category)} · ${U.esc(s.id)}${topicsOf(s).length ? ` · <b class="text-emerald-700">${U.esc(topicsOf(s).join('·'))}에서도 씀</b>` : ''}</span>
                     <span class="block font-semibold truncate">${U.esc(s.title)}</span>
                 </span>
                 <i class="fas fa-chevron-right text-gray-300"></i>
@@ -8808,6 +8826,7 @@ Lib.renderScript = (el, fileId, uuid) => {
                     <button class="btn btn-gray text-xs" data-act="rTo">끝＝현재</button>
                     <button class="btn btn-gray text-xs" data-act="rAll">전체</button>
                 </div>
+                ${Lib.usesHtml(cur)}
                 ${UI.answerHtml(cur, { showQuestion: false })}
             </div>
             <div class="grid grid-cols-2 gap-2 mt-3">
@@ -8857,6 +8876,7 @@ Lib.renderScript = (el, fileId, uuid) => {
     });
 
     UI.bind(el, {
+        goUse: b => { TTS.stop(false); location.hash = Cards.answerHash(b.dataset.q, b.dataset.t, b.dataset.n); },
         nav: b => { TTS.stop(false); const j = file.scripts.indexOf(cur) + Number(b.dataset.d); if (file.scripts[j]) { cur = file.scripts[j]; draw(); el.scrollTop = 0; } },
         play: () => {
             const i = file.scripts.indexOf(cur);
@@ -9912,7 +9932,7 @@ const Stuck = {
 
 const Cards = {
     render(el, parts) {
-        if (parts[0] === 'answer') return Cards.renderAnswer(el, parts[1]);
+        if (parts[0] === 'answer') return Cards.renderAnswer(el, parts[1], parts[2], parts[3]);
         if (parts[0] === 'deck') return Cards.runDeck(el, parts[1]);
         UI.title('블록 카드', true);
         const exprKeys = Data.expressions.map(x => x.key), stuck = Stuck.list();
@@ -9949,14 +9969,15 @@ const Cards = {
                 const u = uses.get(s.id) || [];
                 const other = Parse.scriptTopic(s) !== t;
                 const sub = u.length ? `<span class="block text-xs muted wrap-text">${other ? `<b class="text-emerald-700">${U.esc(Parse.scriptTopic(s))} 답변</b> · ` : ''}${u.length > 1 ? `<b class="text-blue-600">만능 ${u.length}</b> · ` : ''}${u.map(x => (x.topic.name === t ? '' : U.esc(x.topic.name) + '·') + U.esc(x.name) + (Cards.is1415(x) ? '(14·15)' : '')).join(' · ')}</span>` : '';
-                return `<button class="row-item" data-act="answer" data-q="${U.esc(s.id)}"><span class="num">${U.esc(s.id.replace(/^Q0*/, ''))}</span>
+                const mine = u.find(x => x.topic.name === t);
+                return `<button class="row-item" data-act="answer" data-q="${U.esc(s.id)}" data-t="${U.esc(t)}" data-n="${U.esc(mine ? mine.name : '')}"><span class="num">${U.esc(s.id.replace(/^Q0*/, ''))}</span>
                 <span class="flex-1 min-w-0"><span class="block font-semibold wrap-text">${U.esc(s.title)}</span>${sub}</span><i class="fas fa-chevron-right text-gray-300"></i></button>`;
             }).join('') || '<p class="text-sm muted">이 주제에 연결된 답변이 없습니다</p>';
         };
         el.querySelector('#ansTopic').onchange = drawList; drawList();
         UI.bind(el, {
             deck: b => { location.hash = '#/drill/cards/deck/' + b.dataset.d; },
-            answer: b => { location.hash = '#/drill/cards/answer/' + b.dataset.q; },
+            answer: b => { location.hash = Cards.answerHash(b.dataset.q, b.dataset.t, b.dataset.n); },
             addStuck: () => {
                 const it = Stuck.add(el.querySelector('#stEn').value, el.querySelector('#stKo').value);
                 if (it) { UI.toast('추가했습니다'); Cards.render(el, []); }
@@ -9975,13 +9996,14 @@ const Cards = {
     },
     // 14·15번 문항으로 나오는 요소 (2문항 콤보에 들어 있음)
     is1415(info) { return info.topic.combos.some(c => c.length === 2 && c.includes(info.name)); },
-    usesBox(linked) {
+    usesBox(linked, sel) {
+        if (sel) linked = [sel, ...linked.filter(i => i !== sel)];
         const head = linked.length > 1
             ? `<span class="chip chip-blue">만능 스크립트</span> 이 답변 하나로 답하는 질문 ${linked.length}개${linked.some(i => i.opener) ? ' · 본문은 같고 첫 문장만 질문마다 바꿉니다' : ''}`
             : '이 답변이 쓰이는 질문';
         return `<div class="mb-3 uses-box"><div class="text-xs font-semibold mb-1">${head}</div>${linked.map(i => {
             const q = Data.question(i);
-            return `<div class="flex gap-2 items-start py-2" style="border-top:1px solid var(--line, #eee)">
+            return `<div class="flex gap-2 items-start py-2 ${i === sel ? 'uses-sel' : ''}" style="border-top:1px solid var(--line, #eee)${i === sel && linked.length > 1 ? ';background:#f0fdf4' : ''}">
                 ${q.en ? `<button class="icon-btn flex-shrink-0" style="width:28px;height:28px" ${UI.say(q.en)}><i class="fas fa-volume-high"></i></button>` : ''}
                 <div class="min-w-0"><div class="text-xs"><b>${U.esc(i.topic.name)} · ${U.esc(i.name)}</b>${this.is1415(i) ? ' <span class="chip">14·15번</span>' : ''}${i.symbol ? ' <span class="muted">🔹' + U.esc(i.symbol) + '</span>' : ''}</div>
                 ${q.en ? `<p class="text-sm">${U.esc(q.en)}</p>` : ''}<p class="text-xs muted">${U.esc(q.ko)}</p>
@@ -10029,17 +10051,30 @@ const Cards = {
         draw();
     },
 
+    // 답변 화면 주소: 어느 주제·질문에서 열었는지 같이 넣어, 그 질문의 첫 문장으로 보여 줍니다
+    answerHash(qid, topic, name) {
+        return '#/drill/cards/answer/' + [qid, topic, name].filter(Boolean).map(encodeURIComponent).join('/');
+    },
+
     // 답변 문장 암기: 읽기가 아니라 꺼내기(인출) 연습
-    renderAnswer(el, qid) {
-        const s = Data.byKey.get(qid);
-        UI.title(s ? s.title : '답변', true);
-        if (!s) { el.innerHTML = '<div class="wrap"><p class="missing">답변을 찾을 수 없습니다</p></div>'; return; }
+    // 만능 답변은 질문(요소)을 고르면 그 질문의 첫 문장으로 바꿔 보여 줍니다 (주제 → 질문 → 연 곳의 주제 → 머리줄 질문 순)
+    renderAnswer(el, qid, ctxTopic, ctxName) {
+        const base = Data.byKey.get(qid);
+        UI.title(base ? base.title : '답변', true);
+        if (!base) { el.innerHTML = '<div class="wrap"><p class="missing">답변을 찾을 수 없습니다</p></div>'; return; }
         const linked = [];
         Data.topics().forEach(t => t.chain.forEach(n => { const i = Data.el(t, n); if (i.answer.refs.includes(qid)) linked.push(i); }));
+        const first = U.sentences(base.answer)[0] || '';
+        let sel = linked.find(i => i.topic.name === ctxTopic && i.name === ctxName)
+            || linked.find(i => i.topic.name === ctxTopic)
+            || linked.find(i => i.topic.name === Cards.lastTopic)
+            || linked.find(i => i.opener === first) || linked[0] || null;
+        let s, info;
+        const pick = () => { s = sel && sel.opener ? Data.scriptFor(sel) : base; info = Kw.forScript(s); };
+        pick();
         let mode = Cards.mode || 'blank', seed = 0, focus = null;
         const STOP = new Set('the a an and or but so to of in on at for with is are was were be been it this that my your i you we they he she as by from have has had do did not very really just also there their then than'.split(' '));
         const tokenize = text => text.split(/(\s+)/);
-        const info = Kw.forScript(s);
         const draw = () => {
             UI.sayMap.clear();
             const sents = U.sentences(s.answer);
@@ -10073,7 +10108,9 @@ const Cards = {
             el.innerHTML = `<div class="wrap space-y-3">
                 <div class="seg">${[['blank', '빈칸'], ['first', '첫 글자'], ['sent', '문장 키워드'], ['keys', '키워드만'], ['map', '연결'], ['full', '전체']].map(([v, t]) => `<button data-act="mode" data-m="${v}" class="${mode === v ? 'on' : ''}">${t}</button>`).join('')}</div>
                 <div class="card">
-                    ${linked.length ? Cards.usesBox(linked) : Parse.hasQuestion(s) ? `<div class="flex gap-2 items-start mb-3"><button class="icon-btn flex-shrink-0" style="width:32px;height:32px" ${UI.say(s.question)}><i class="fas fa-volume-high"></i></button><p class="text-sm">${U.esc(s.question)}</p></div>` : ''}
+                    ${linked.some(i => i.opener) && linked.length > 1 ? `<div class="mb-3 pick-box"><div class="text-xs font-semibold mb-1">어느 질문으로 연습할까요? (첫 문장이 그 질문에 맞게 바뀝니다)</div>
+                        <div class="flex flex-wrap gap-1">${linked.map((i, x) => `<button class="chip ${i === sel ? 'chip-green on' : ''}" data-act="pick" data-i="${x}">${U.esc(i.topic.name)} · ${U.esc(i.name)}</button>`).join('')}</div></div>` : ''}
+                    ${linked.length ? Cards.usesBox(linked, sel) : Parse.hasQuestion(s) ? `<div class="flex gap-2 items-start mb-3"><button class="icon-btn flex-shrink-0" style="width:32px;height:32px" ${UI.say(s.question)}><i class="fas fa-volume-high"></i></button><p class="text-sm">${U.esc(s.question)}</p></div>` : ''}
                     ${main}
                 </div>
                 <div class="flex gap-2">
@@ -10089,7 +10126,8 @@ const Cards = {
             showAll: () => el.querySelectorAll('.blank').forEach(b => b.classList.add('shown')),
             hideSent: () => { Cards.hideSent = !Cards.hideSent; draw(); },
             peek: b => { if (Cards.hideSent) b.classList.toggle('hidden'); },
-            kw: b => { focus = focus === b.dataset.kw ? null : b.dataset.kw; draw(); }
+            kw: b => { focus = focus === b.dataset.kw ? null : b.dataset.kw; draw(); },
+            pick: b => { sel = linked[Number(b.dataset.i)]; TTS.stop(false); pick(); draw(); }
         });
         draw();
     },
@@ -10287,7 +10325,7 @@ const ComboPalace = {
                     ${info && info.signal ? `<div class="text-sm flex items-center gap-1 flex-wrap">🎧 <span class="cp-sig">${U.esc(info.signal)}</span>
                         ${q.en ? `<button class="icon-btn" style="width:28px;height:28px" ${UI.say(q.en)} aria-label="질문 듣기"><i class="fas fa-volume-high"></i></button>` : ''}</div>` : ''}
                     ${info && info.answer.refs.length ? `<div class="text-xs muted mt-1">내 답변 ${U.esc(info.answerRaw)}${keys ? ' · ' + U.esc(keys) : ''}</div>
-                        <button class="btn btn-soft text-xs mt-1" style="padding:4px 10px" data-act="answer" data-q="${U.esc(info.answer.refs[0])}">답변 연습</button>`
+                        <button class="btn btn-soft text-xs mt-1" style="padding:4px 10px" data-act="answer" data-q="${U.esc(info.answer.refs[0])}" data-t="${U.esc(t.name)}" data-n="${U.esc(name)}">답변 연습</button>`
                         : '<div class="text-xs mt-1" style="color:#d9480f">내 답변 없음 · 스크립트 만들 차례</div>'}
                 </div></div>`;
             }).join('');
@@ -10342,7 +10380,7 @@ const ComboPalace = {
             quiz: () => { quiz = !quiz; shown = new Set(); draw(); },
             obj: b => { const i = Number(b.dataset.i); if (!quiz || !i) return; for (let k = 1; k <= i; k++) shown.add(k); draw(); },
             unveil: () => { if (!quiz) return; p.stations[si].combo.forEach((_, i) => i && shown.add(i)); draw(); },
-            answer: b => { location.hash = '#/drill/cards/answer/' + b.dataset.q; }
+            answer: b => { location.hash = Cards.answerHash(b.dataset.q, b.dataset.t, b.dataset.n); }
         });
         draw();
     }
@@ -11407,18 +11445,62 @@ SelfTest.extra = async (tryCheck) => {
         Cards.renderAnswer(el, 'Q156');
         const openersShown = el.querySelectorAll('.uses-box .opener').length;
         UI.teardown();
-        // 답변 문장 암기 목록: 답변이 모두 다른 주제로 옮겨 간 기술도 주제로 보이고, 기술 질문이 쓰는 답변이 다 나옴
-        const keep = Cards.lastTopic, el2 = document.createElement('div');
-        Cards.lastTopic = '기술';
-        Cards.render(el2, []);
-        const hasTopic = [...el2.querySelectorAll('#ansTopic option')].some(o => o.textContent === '기술');
-        const want = [...new Set(Data.topic('기술').chain.flatMap(n => Data.el(Data.topic('기술'), n).answer.refs))];
-        const shown = [...el2.querySelectorAll('#ansList [data-q]')].map(b => b.dataset.q);
-        const techOk = hasTopic && want.length >= 5 && want.every(q => shown.includes(q));
+        // 답변 문장 암기 목록: 모든 주제에서 그 주제 질문이 쓰는 답변이 빠짐없이 보임 (기술처럼 답변이 전부 다른 주제로 간 주제 포함)
+        const keep = Cards.lastTopic, missing = [];
+        let shown = [];
+        Data.topics().forEach(tp => {
+            const el2 = document.createElement('div');
+            Cards.lastTopic = tp.name;
+            Cards.render(el2, []);
+            const has = [...el2.querySelectorAll('#ansTopic option')].some(o => o.textContent === tp.name);
+            const rows = [...el2.querySelectorAll('#ansList [data-q]')];
+            const ids = rows.map(b => b.dataset.q);
+            if (tp.name === '기술') shown = ids;
+            const want = [...new Set(tp.chain.flatMap(n => Data.el(tp, n).answer.refs))].filter(q => Data.byKey.has(q));
+            want.forEach(q => { if (!has || !ids.includes(q)) missing.push(tp.name + ':' + q); });
+            if (rows.some(b => b.dataset.t !== tp.name)) missing.push(tp.name + ':주소');
+            UI.teardown();
+        });
         Cards.lastTopic = keep;
-        UI.teardown();
+        const techOk = !missing.length && shown.length >= 6;
         return [withOpener.length >= 50 && !bad.length && !partial.length && pairOk && openersShown === 4 && techOk,
-            `첫문장 요소 ${withOpener.length}, 기준 어긋남 ${bad.length} ${bad.slice(0, 3).join(' ')}, 첫문장 빠진 답변 ${partial.join(' ')}, 교통·휴일 ${pairOk}, 카드 첫 문장 ${openersShown}, 기술 목록 ${techOk} (${shown.join(' ')})`];
+            `첫문장 요소 ${withOpener.length}, 기준 어긋남 ${bad.length} ${bad.slice(0, 3).join(' ')}, 첫문장 빠진 답변 ${partial.join(' ')}, 교통·휴일 ${pairOk}, 카드 첫 문장 ${openersShown}, 주제별 목록 빠짐 ${missing.slice(0, 4).join(' ') || '없음'} (기술 ${shown.join(' ')})`];
+    });
+    await tryCheck('만능 답변을 주제마다 그 질문으로: 답변 화면 · 질문 바꾸기 · 콤보 궁전 · 답변 파일 · 드릴', async () => {
+        const tech = Data.el(Data.topic('기술'), '내기술'), net = Data.el(Data.topic('인터넷'), '어제');
+        const firstOf = el => { const t = el.querySelector('.answer-text .sentence'); return t ? t.textContent.slice(t.querySelector('.sentence-num').textContent.length).trim() : ''; };
+        const keep = Cards.mode; Cards.mode = 'full';
+        const a = document.createElement('div');
+        Cards.renderAnswer(a, 'Q108', '기술', '내기술');
+        const techFirst = firstOf(a) === tech.opener;
+        const btn = [...a.querySelectorAll('[data-act="pick"]')].find(b => b.textContent.includes('인터넷 · 어제'));
+        if (btn) btn.click();
+        const switched = firstOf(a) === net.opener && a.querySelector('.uses-sel') && /어제/.test(a.querySelector('.uses-sel').textContent);
+        const b2 = document.createElement('div');
+        Cards.renderAnswer(b2, 'Q156', '교통');
+        const trFirst = firstOf(b2) === Data.el(Data.topic('교통'), '문제').opener;
+        Cards.mode = keep; UI.teardown();
+        const hashOk = Cards.answerHash('Q108', '기술', '내기술') === '#/drill/cards/answer/Q108/' + encodeURIComponent('기술') + '/' + encodeURIComponent('내기술');
+        // 답변 파일: 주제 이름으로 찾기 + 쓰는 질문 목록
+        const lib = document.createElement('div');
+        const keepS = Lib.search; Lib.search = '기술';
+        Lib.fileId = Data.activeFileId; Lib.renderFiles(lib);
+        const libIds = [...lib.querySelectorAll('#libList [data-u]')].map(b => (Data.activeFile().scripts.find(s => s.uuid === b.dataset.u) || {}).id);
+        Lib.search = keepS;
+        const libOk = ['Q074', 'Q108', 'Q109', 'Q114', 'Q115', 'Q173'].every(q => libIds.includes(q));
+        // 콤보 궁전 '답변 연습': 그 주제·질문을 주소에 넣음
+        const cpTopic = Data.topics('공통형').map(t => t.name).find(n => ComboPalace.find(n));
+        const cp = document.createElement('div');
+        if (cpTopic) ComboPalace.render(cp, cpTopic, 1);
+        const cpBtns = [...cp.querySelectorAll('[data-act="answer"]')];
+        const cpOk = !!cpTopic && cpBtns.length > 0 && cpBtns.every(b => b.dataset.t === cpTopic && b.dataset.n);
+        UI.teardown();
+        const usesN = (Lib.usesHtml(Data.byKey.get('Q156')).match(/data-act="goUse"/g) || []).length;
+        // 드릴·궁전 게임: 그 질문의 첫 문장
+        const it = Drill.itemFromEl(Data.topic('기술'), '최신기술');
+        const drillOk = it.script && it.script.answer.startsWith(Data.el(Data.topic('기술'), '최신기술').opener);
+        return [techFirst && switched && trFirst && hashOk && libOk && usesN === 4 && drillOk && cpOk,
+            `기술 화면 ${techFirst}, 질문 바꾸기 ${!!switched}, 교통 화면 ${trFirst}, 주소 ${hashOk}, 답변 파일 검색 ${libOk} (${libIds.join(' ')}), 쓰는 질문 ${usesN}, 드릴 ${drillOk}, 콤보 궁전 ${cpOk} (${cpTopic} ${cpBtns.length}개)`];
     });
     await tryCheck('블록 카드: 만능 스크립트가 쓰이는 질문 표시 (목록 · 답변 화면, 재활용 Q072 → 3개)', () => {
         const el = document.createElement('div');
