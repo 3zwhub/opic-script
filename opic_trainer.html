@@ -217,7 +217,7 @@
         <button id="backBtn" class="icon-btn hidden" aria-label="뒤로"><i class="fas fa-chevron-left"></i></button>
         <h1 id="pageTitle">OPIc 트레이너</h1>
         <button id="ttsStopTop" class="icon-btn hidden" aria-label="음성 정지"><i class="fas fa-stop text-red-500"></i></button>
-        <span id="buildStamp" class="build-stamp" title="이 버전을 빌드한 시각 (한국 시간, 빌드 직후 커밋)">v12.10 21:15</span>
+        <span id="buildStamp" class="build-stamp" title="이 버전을 빌드한 시각 (한국 시간, 빌드 직후 커밋)">v12.10 21:25</span>
         <button id="settingsBtn" class="icon-btn" aria-label="설정"><i class="fas fa-gear"></i></button>
     </header>
 
@@ -9919,7 +9919,8 @@ const Cards = {
         const exprDue = SRS.dueKeys(exprKeys).length, exprNew = exprKeys.filter(k => !SRS.get(k)).length;
         const stuckDue = SRS.dueKeys(stuck.map(x => x.key)).length;
         const f = Data.activeFile();
-        const topics = [...new Set(f.scripts.map(Parse.scriptTopic))];
+        // 주제 목록: 답변 머리줄의 주제 + 콤보 주제 (다른 주제 답변만 쓰는 주제도 빠지지 않게)
+        const topics = [...new Set([...f.scripts.map(Parse.scriptTopic), ...Data.topics().map(t => t.name)])];
         el.innerHTML = `<div class="wrap">
             <div class="sec-title" style="margin-top:0">표현 카드 (한국어 → 영어로 말하기)</div>
             <div class="space-y-2">
@@ -9940,12 +9941,17 @@ const Cards = {
         const uses = Cards.usesByScript();
         const drawList = () => {
             const t = el.querySelector('#ansTopic').value; Cards.lastTopic = t;
-            el.querySelector('#ansList').innerHTML = f.scripts.filter(s => Parse.scriptTopic(s) === t).map(s => {
+            const own = f.scripts.filter(s => Parse.scriptTopic(s) === t);
+            // 이 주제의 질문이 다른 주제 답변을 쓰면 그 답변도 목록에 넣습니다 (주제를 넘는 만능 답변)
+            const tp = Data.topic(t);
+            const borrowed = tp ? f.scripts.filter(s => !own.includes(s) && (uses.get(s.id) || []).some(x => x.topic === tp)) : [];
+            el.querySelector('#ansList').innerHTML = [...own, ...borrowed].map(s => {
                 const u = uses.get(s.id) || [];
-                const sub = u.length ? `<span class="block text-xs muted wrap-text">${u.length > 1 ? `<b class="text-blue-600">만능 ${u.length}</b> · ` : ''}${u.map(x => U.esc(x.name) + (Cards.is1415(x) ? '(14·15)' : '')).join(' · ')}</span>` : '';
+                const other = Parse.scriptTopic(s) !== t;
+                const sub = u.length ? `<span class="block text-xs muted wrap-text">${other ? `<b class="text-emerald-700">${U.esc(Parse.scriptTopic(s))} 답변</b> · ` : ''}${u.length > 1 ? `<b class="text-blue-600">만능 ${u.length}</b> · ` : ''}${u.map(x => (x.topic.name === t ? '' : U.esc(x.topic.name) + '·') + U.esc(x.name) + (Cards.is1415(x) ? '(14·15)' : '')).join(' · ')}</span>` : '';
                 return `<button class="row-item" data-act="answer" data-q="${U.esc(s.id)}"><span class="num">${U.esc(s.id.replace(/^Q0*/, ''))}</span>
                 <span class="flex-1 min-w-0"><span class="block font-semibold wrap-text">${U.esc(s.title)}</span>${sub}</span><i class="fas fa-chevron-right text-gray-300"></i></button>`;
-            }).join('');
+            }).join('') || '<p class="text-sm muted">이 주제에 연결된 답변이 없습니다</p>';
         };
         el.querySelector('#ansTopic').onchange = drawList; drawList();
         UI.bind(el, {
@@ -11383,7 +11389,7 @@ SelfTest.extra = async (tryCheck) => {
         }).map(c => `${tp.name}:${c.join('/')}`));
         return [sameScript && distinct && !dup.length, `같은 답변 ${sameScript}, 질문 ${new Set(qs).size}개, 콤보 안 중복 ${dup.length} ${dup.slice(0, 3).join(' ')}`];
     });
-    await tryCheck('주제를 넘는 만능 답변: 질문마다 첫 문장만 다르고 본문이 80% 이상 · 약 40초 (교통 문제 → Q156 휴일)', () => {
+    await tryCheck('주제를 넘는 만능 답변: 질문마다 첫 문장만 다르고 본문이 80% 이상 · 약 40초 (교통 문제 → Q156 휴일) · 답변 목록에 기술 주제', () => {
         const all = Data.topics('공통형').flatMap(tp => tp.chain.map(n => Data.el(tp, n)));
         const withOpener = all.filter(i => i.opener);
         const bad = withOpener.filter(i => {
@@ -11401,8 +11407,18 @@ SelfTest.extra = async (tryCheck) => {
         Cards.renderAnswer(el, 'Q156');
         const openersShown = el.querySelectorAll('.uses-box .opener').length;
         UI.teardown();
-        return [withOpener.length >= 50 && !bad.length && !partial.length && pairOk && openersShown === 4,
-            `첫문장 요소 ${withOpener.length}, 기준 어긋남 ${bad.length} ${bad.slice(0, 3).join(' ')}, 첫문장 빠진 답변 ${partial.join(' ')}, 교통·휴일 ${pairOk}, 카드 첫 문장 ${openersShown}`];
+        // 답변 문장 암기 목록: 답변이 모두 다른 주제로 옮겨 간 기술도 주제로 보이고, 기술 질문이 쓰는 답변이 다 나옴
+        const keep = Cards.lastTopic, el2 = document.createElement('div');
+        Cards.lastTopic = '기술';
+        Cards.render(el2, []);
+        const hasTopic = [...el2.querySelectorAll('#ansTopic option')].some(o => o.textContent === '기술');
+        const want = [...new Set(Data.topic('기술').chain.flatMap(n => Data.el(Data.topic('기술'), n).answer.refs))];
+        const shown = [...el2.querySelectorAll('#ansList [data-q]')].map(b => b.dataset.q);
+        const techOk = hasTopic && want.length >= 5 && want.every(q => shown.includes(q));
+        Cards.lastTopic = keep;
+        UI.teardown();
+        return [withOpener.length >= 50 && !bad.length && !partial.length && pairOk && openersShown === 4 && techOk,
+            `첫문장 요소 ${withOpener.length}, 기준 어긋남 ${bad.length} ${bad.slice(0, 3).join(' ')}, 첫문장 빠진 답변 ${partial.join(' ')}, 교통·휴일 ${pairOk}, 카드 첫 문장 ${openersShown}, 기술 목록 ${techOk} (${shown.join(' ')})`];
     });
     await tryCheck('블록 카드: 만능 스크립트가 쓰이는 질문 표시 (목록 · 답변 화면, 재활용 Q072 → 3개)', () => {
         const el = document.createElement('div');

@@ -21,7 +21,8 @@ const Cards = {
         const exprDue = SRS.dueKeys(exprKeys).length, exprNew = exprKeys.filter(k => !SRS.get(k)).length;
         const stuckDue = SRS.dueKeys(stuck.map(x => x.key)).length;
         const f = Data.activeFile();
-        const topics = [...new Set(f.scripts.map(Parse.scriptTopic))];
+        // 주제 목록: 답변 머리줄의 주제 + 콤보 주제 (다른 주제 답변만 쓰는 주제도 빠지지 않게)
+        const topics = [...new Set([...f.scripts.map(Parse.scriptTopic), ...Data.topics().map(t => t.name)])];
         el.innerHTML = `<div class="wrap">
             <div class="sec-title" style="margin-top:0">표현 카드 (한국어 → 영어로 말하기)</div>
             <div class="space-y-2">
@@ -42,12 +43,17 @@ const Cards = {
         const uses = Cards.usesByScript();
         const drawList = () => {
             const t = el.querySelector('#ansTopic').value; Cards.lastTopic = t;
-            el.querySelector('#ansList').innerHTML = f.scripts.filter(s => Parse.scriptTopic(s) === t).map(s => {
+            const own = f.scripts.filter(s => Parse.scriptTopic(s) === t);
+            // 이 주제의 질문이 다른 주제 답변을 쓰면 그 답변도 목록에 넣습니다 (주제를 넘는 만능 답변)
+            const tp = Data.topic(t);
+            const borrowed = tp ? f.scripts.filter(s => !own.includes(s) && (uses.get(s.id) || []).some(x => x.topic === tp)) : [];
+            el.querySelector('#ansList').innerHTML = [...own, ...borrowed].map(s => {
                 const u = uses.get(s.id) || [];
-                const sub = u.length ? `<span class="block text-xs muted wrap-text">${u.length > 1 ? `<b class="text-blue-600">만능 ${u.length}</b> · ` : ''}${u.map(x => U.esc(x.name) + (Cards.is1415(x) ? '(14·15)' : '')).join(' · ')}</span>` : '';
+                const other = Parse.scriptTopic(s) !== t;
+                const sub = u.length ? `<span class="block text-xs muted wrap-text">${other ? `<b class="text-emerald-700">${U.esc(Parse.scriptTopic(s))} 답변</b> · ` : ''}${u.length > 1 ? `<b class="text-blue-600">만능 ${u.length}</b> · ` : ''}${u.map(x => (x.topic.name === t ? '' : U.esc(x.topic.name) + '·') + U.esc(x.name) + (Cards.is1415(x) ? '(14·15)' : '')).join(' · ')}</span>` : '';
                 return `<button class="row-item" data-act="answer" data-q="${U.esc(s.id)}"><span class="num">${U.esc(s.id.replace(/^Q0*/, ''))}</span>
                 <span class="flex-1 min-w-0"><span class="block font-semibold wrap-text">${U.esc(s.title)}</span>${sub}</span><i class="fas fa-chevron-right text-gray-300"></i></button>`;
-            }).join('');
+            }).join('') || '<p class="text-sm muted">이 주제에 연결된 답변이 없습니다</p>';
         };
         el.querySelector('#ansTopic').onchange = drawList; drawList();
         UI.bind(el, {

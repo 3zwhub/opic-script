@@ -146,7 +146,7 @@ SelfTest.extra = async (tryCheck) => {
         }).map(c => `${tp.name}:${c.join('/')}`));
         return [sameScript && distinct && !dup.length, `같은 답변 ${sameScript}, 질문 ${new Set(qs).size}개, 콤보 안 중복 ${dup.length} ${dup.slice(0, 3).join(' ')}`];
     });
-    await tryCheck('주제를 넘는 만능 답변: 질문마다 첫 문장만 다르고 본문이 80% 이상 · 약 40초 (교통 문제 → Q156 휴일)', () => {
+    await tryCheck('주제를 넘는 만능 답변: 질문마다 첫 문장만 다르고 본문이 80% 이상 · 약 40초 (교통 문제 → Q156 휴일) · 답변 목록에 기술 주제', () => {
         const all = Data.topics('공통형').flatMap(tp => tp.chain.map(n => Data.el(tp, n)));
         const withOpener = all.filter(i => i.opener);
         const bad = withOpener.filter(i => {
@@ -164,8 +164,18 @@ SelfTest.extra = async (tryCheck) => {
         Cards.renderAnswer(el, 'Q156');
         const openersShown = el.querySelectorAll('.uses-box .opener').length;
         UI.teardown();
-        return [withOpener.length >= 50 && !bad.length && !partial.length && pairOk && openersShown === 4,
-            `첫문장 요소 ${withOpener.length}, 기준 어긋남 ${bad.length} ${bad.slice(0, 3).join(' ')}, 첫문장 빠진 답변 ${partial.join(' ')}, 교통·휴일 ${pairOk}, 카드 첫 문장 ${openersShown}`];
+        // 답변 문장 암기 목록: 답변이 모두 다른 주제로 옮겨 간 기술도 주제로 보이고, 기술 질문이 쓰는 답변이 다 나옴
+        const keep = Cards.lastTopic, el2 = document.createElement('div');
+        Cards.lastTopic = '기술';
+        Cards.render(el2, []);
+        const hasTopic = [...el2.querySelectorAll('#ansTopic option')].some(o => o.textContent === '기술');
+        const want = [...new Set(Data.topic('기술').chain.flatMap(n => Data.el(Data.topic('기술'), n).answer.refs))];
+        const shown = [...el2.querySelectorAll('#ansList [data-q]')].map(b => b.dataset.q);
+        const techOk = hasTopic && want.length >= 5 && want.every(q => shown.includes(q));
+        Cards.lastTopic = keep;
+        UI.teardown();
+        return [withOpener.length >= 50 && !bad.length && !partial.length && pairOk && openersShown === 4 && techOk,
+            `첫문장 요소 ${withOpener.length}, 기준 어긋남 ${bad.length} ${bad.slice(0, 3).join(' ')}, 첫문장 빠진 답변 ${partial.join(' ')}, 교통·휴일 ${pairOk}, 카드 첫 문장 ${openersShown}, 기술 목록 ${techOk} (${shown.join(' ')})`];
     });
     await tryCheck('블록 카드: 만능 스크립트가 쓰이는 질문 표시 (목록 · 답변 화면, 재활용 Q072 → 3개)', () => {
         const el = document.createElement('div');
