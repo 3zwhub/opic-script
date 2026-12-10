@@ -167,11 +167,14 @@ SelfTest.extra = async (tryCheck) => {
         // 답변 문장 암기 목록: 모든 주제에서 그 주제 질문이 쓰는 답변이 빠짐없이 보임 (기술처럼 답변이 전부 다른 주제로 간 주제 포함)
         const keep = Cards.lastTopic, missing = [];
         let shown = [];
+        let order = [];
         Data.topics().forEach(tp => {
             const el2 = document.createElement('div');
-            Cards.lastTopic = tp.name;
+            const label = Cards.topicList(Data.activeFile()).find(n => Cards.comboTopicOf(n) === tp);
+            Cards.lastTopic = label;
             Cards.render(el2, []);
-            const has = [...el2.querySelectorAll('#ansTopic option')].some(o => o.textContent === tp.name);
+            order = [...el2.querySelectorAll('#ansTopic option')].map(o => o.textContent);
+            const has = !!label && order.includes(label);
             const rows = [...el2.querySelectorAll('#ansList [data-q]')];
             const ids = rows.map(b => b.dataset.q);
             if (tp.name === '기술') shown = ids;
@@ -181,6 +184,11 @@ SelfTest.extra = async (tryCheck) => {
             UI.teardown();
         });
         Cards.lastTopic = keep;
+        // 주제 순서: 답변 파일 순서 그대로, 기술은 전화기 바로 다음, 같은 주제가 두 번 나오지 않음
+        const fileOrder = [...new Set(Data.activeFile().scripts.map(Parse.scriptTopic))];
+        const orderOk = order.filter(n => n !== '기술').join() === fileOrder.join() && order.indexOf('기술') === order.indexOf('전화기') + 1
+            && new Set(order.map(n => Cards.comboTopicOf(n) || n)).size === order.length;
+        if (!orderOk) missing.push('순서 ' + order.join(','));
         const techOk = !missing.length && shown.length >= 6;
         return [withOpener.length >= 50 && !bad.length && !partial.length && pairOk && openersShown === 4 && techOk,
             `첫문장 요소 ${withOpener.length}, 기준 어긋남 ${bad.length} ${bad.slice(0, 3).join(' ')}, 첫문장 빠진 답변 ${partial.join(' ')}, 교통·휴일 ${pairOk}, 카드 첫 문장 ${openersShown}, 주제별 목록 빠짐 ${missing.slice(0, 4).join(' ') || '없음'} (기술 ${shown.join(' ')})`];

@@ -21,8 +21,7 @@ const Cards = {
         const exprDue = SRS.dueKeys(exprKeys).length, exprNew = exprKeys.filter(k => !SRS.get(k)).length;
         const stuckDue = SRS.dueKeys(stuck.map(x => x.key)).length;
         const f = Data.activeFile();
-        // 주제 목록: 답변 머리줄의 주제 + 콤보 주제 (다른 주제 답변만 쓰는 주제도 빠지지 않게)
-        const topics = [...new Set([...f.scripts.map(Parse.scriptTopic), ...Data.topics().map(t => t.name)])];
+        const topics = Cards.topicList(f);
         el.innerHTML = `<div class="wrap">
             <div class="sec-title" style="margin-top:0">표현 카드 (한국어 → 영어로 말하기)</div>
             <div class="space-y-2">
@@ -45,14 +44,15 @@ const Cards = {
             const t = el.querySelector('#ansTopic').value; Cards.lastTopic = t;
             const own = f.scripts.filter(s => Parse.scriptTopic(s) === t);
             // 이 주제의 질문이 다른 주제 답변을 쓰면 그 답변도 목록에 넣습니다 (주제를 넘는 만능 답변)
-            const tp = Data.topic(t);
+            const tp = Cards.comboTopicOf(t);
             const borrowed = tp ? f.scripts.filter(s => !own.includes(s) && (uses.get(s.id) || []).some(x => x.topic === tp)) : [];
             el.querySelector('#ansList').innerHTML = [...own, ...borrowed].map(s => {
                 const u = uses.get(s.id) || [];
                 const other = Parse.scriptTopic(s) !== t;
-                const sub = u.length ? `<span class="block text-xs muted wrap-text">${other ? `<b class="text-emerald-700">${U.esc(Parse.scriptTopic(s))} 답변</b> · ` : ''}${u.length > 1 ? `<b class="text-blue-600">만능 ${u.length}</b> · ` : ''}${u.map(x => (x.topic.name === t ? '' : U.esc(x.topic.name) + '·') + U.esc(x.name) + (Cards.is1415(x) ? '(14·15)' : '')).join(' · ')}</span>` : '';
-                const mine = u.find(x => x.topic.name === t);
-                return `<button class="row-item" data-act="answer" data-q="${U.esc(s.id)}" data-t="${U.esc(t)}" data-n="${U.esc(mine ? mine.name : '')}"><span class="num">${U.esc(s.id.replace(/^Q0*/, ''))}</span>
+                const tn = tp ? tp.name : t;
+                const sub = u.length ? `<span class="block text-xs muted wrap-text">${other ? `<b class="text-emerald-700">${U.esc(Parse.scriptTopic(s))} 답변</b> · ` : ''}${u.length > 1 ? `<b class="text-blue-600">만능 ${u.length}</b> · ` : ''}${u.map(x => (x.topic.name === tn ? '' : U.esc(x.topic.name) + '·') + U.esc(x.name) + (Cards.is1415(x) ? '(14·15)' : '')).join(' · ')}</span>` : '';
+                const mine = u.find(x => x.topic.name === tn);
+                return `<button class="row-item" data-act="answer" data-q="${U.esc(s.id)}" data-t="${U.esc(tn)}" data-n="${U.esc(mine ? mine.name : '')}"><span class="num">${U.esc(s.id.replace(/^Q0*/, ''))}</span>
                 <span class="flex-1 min-w-0"><span class="block font-semibold wrap-text">${U.esc(s.title)}</span>${sub}</span><i class="fas fa-chevron-right text-gray-300"></i></button>`;
             }).join('') || '<p class="text-sm muted">이 주제에 연결된 답변이 없습니다</p>';
         };
@@ -133,6 +133,25 @@ const Cards = {
         draw();
     },
 
+    // 답변 머리줄 주제 이름 ↔ 콤보 주제 이름 (표기만 다른 것)
+    TOPIC_ALIAS: { '집에서 보내는 휴가': '집휴가', '텔레비전': 'TV', '서비스 예약': '예약', '가족/친구': '가족친구' },
+    comboTopicOf(name) { return Data.topic(this.TOPIC_ALIAS[name] || name) || null; },
+    // 주제 목록: 답변 파일 순서 그대로. 답변이 모두 다른 주제로 간 콤보 주제(예: 기술)는 콤보 순서상 바로 앞 주제 다음에 끼움
+    topicList(f) {
+        const list = [...new Set(f.scripts.map(Parse.scriptTopic))];
+        const covered = new Set(list.map(n => this.comboTopicOf(n)).filter(Boolean));
+        let prev = null;
+        Data.topics().forEach(tp => {
+            if (!covered.has(tp)) {
+                const at = prev ? list.findIndex(n => this.comboTopicOf(n) === prev) : -1;
+                list.splice(at < 0 ? list.length : at + 1, 0, tp.name);
+                covered.add(tp);
+            }
+            prev = tp;
+        });
+        return list;
+    },
+
     // 답변 화면 주소: 어느 주제·질문에서 열었는지 같이 넣어, 그 질문의 첫 문장으로 보여 줍니다
     answerHash(qid, topic, name) {
         return '#/drill/cards/answer/' + [qid, topic, name].filter(Boolean).map(encodeURIComponent).join('/');
@@ -149,7 +168,7 @@ const Cards = {
         const first = U.sentences(base.answer)[0] || '';
         let sel = linked.find(i => i.topic.name === ctxTopic && i.name === ctxName)
             || linked.find(i => i.topic.name === ctxTopic)
-            || linked.find(i => i.topic.name === Cards.lastTopic)
+            || linked.find(i => i.topic === Cards.comboTopicOf(Cards.lastTopic))
             || linked.find(i => i.opener === first) || linked[0] || null;
         let s, info;
         const pick = () => { s = sel && sel.opener ? Data.scriptFor(sel) : base; info = Kw.forScript(s); };
