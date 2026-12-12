@@ -46,6 +46,8 @@ const TTS_SAMPLE = "I live in a three-bedroom apartment, and my room has a fanta
 
 // 훈련 설계값 (설계안 문서 기준)
 const SRS_INTERVALS = [0, 1, 2, 4, 7, 14];          // 레벨별 다음 복습까지 일수
+// 돌발 답변 복습 (86_review.js): 하루 복습 상한 · 5분 점검 개수 · 평소 새 답변 수 · 레벨별 간격(일)
+const REVIEW = { cap: 15, quick: 10, newPerDay: 2, intervals: [0, 1, 2, 4, 7, 14, 30] };
 const ANSWER_TARGET = { min: 90, max: 150 };        // 문항당 목표 답변 시간(초)
 const RECORDING_KEEP_DAYS = 30;
 const RECORDING_MAX = 300;

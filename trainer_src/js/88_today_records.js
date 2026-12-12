@@ -100,6 +100,14 @@ Views.today = async (el, parts) => {
             <div class="card" style="padding:12px"><div class="text-2xl font-bold">${Progress.minutes(p, 7)}</div><div class="text-xs muted">7일 분</div></div>
         </div>
 
+        ${(() => { const due = AnsReview.dueToday().length, bl = AnsReview.backlog(), nw = AnsReview.nextNew().length, sameN = AnsReview.day().learned.filter(x => x.step < 2).length; return `<div class="card">
+            <div class="flex items-center justify-between mb-1"><span class="font-bold">돌발 답변 복습</span><span class="text-xs muted">답변 ${AnsReview.answers().filter(a => AnsReview.card(a)).length}/${AnsReview.answers().length}</span></div>
+            <p class="text-sm mb-3">오늘 복습 ${due}개${bl ? ` · <b class="text-amber-700">밀린 것 ${bl}개는 내일로</b>` : ''}${nw ? ` · 새 답변 ${nw}개` : ''}${sameN ? ` · 같은 날 재점검 ${sameN}개` : ''}</p>
+            <div class="grid grid-cols-2 gap-2">
+                <button class="btn btn-primary" data-act="review" ${due ? '' : 'disabled'}><i class="fas fa-stopwatch"></i> 15초 점검</button>
+                <button class="btn btn-soft" data-act="reviewHome">복습 화면</button>
+            </div></div>`; })()}
+
         <div class="card">
             <div class="font-bold mb-2">복습할 것</div>
             <div class="grid grid-cols-2 gap-2">
@@ -129,6 +137,8 @@ Views.today = async (el, parts) => {
         routine: b => { TTS.unlock(); location.hash = '#/today/routine/' + b.dataset.m; },
         mock: () => { location.hash = '#/drill/mock'; },
         palaceDue: () => { TTS.unlock(); location.hash = '#/palace/predict/*due/cards'; },
+        review: () => { TTS.unlock(); location.hash = '#/review/check/due'; },
+        reviewHome: () => { location.hash = '#/review'; },
         cards: () => { location.hash = '#/drill/cards'; },
         data: () => { location.hash = '#/library/combos'; }
     });
@@ -238,7 +248,7 @@ Views.records = async (el) => {
     if (UI.parseHash().tab !== 'records') return;
     const types = Progress.byType(p);
     const keys = Progress.surveyKeys(), mastered = keys.filter(k => SRS.mastered(k)).length;
-    const modeLabel = { palace: '궁전 산책', cards: '블록 카드', combo: '콤보 점프', improv: '즉흥', mock: '모의고사', routine: '루틴 말하기', routine25: '25분 루틴', routine10: '10분 루틴' };
+    const modeLabel = { palace: '궁전 산책', cards: '블록 카드', combo: '콤보 점프', improv: '즉흥', mock: '모의고사', routine: '루틴 말하기', routine25: '25분 루틴', routine10: '10분 루틴', review: '돌발 복습 점검', reviewLearn: '돌발 답변 외우기' };
     const shown = recs.slice(0, 40);
     el.innerHTML = `<div class="wrap space-y-3">
         <div class="grid grid-cols-2 gap-2 text-center">

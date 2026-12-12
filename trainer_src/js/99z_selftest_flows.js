@@ -285,4 +285,104 @@ SelfTest.extra = async (tryCheck) => {
         UI.teardown();
         return [!errs.length, errs.join(' || ')];
     });
+
+    // ---------------- 돌발 답변 복습 (86_review.js) ----------------
+    // 진도 카드(ans/*)와 그날의 진행을 잠시 비우고 점검한 뒤 원래대로 돌려 놓습니다
+    const rvBackup = () => ({ cards: [...SRS.cards.entries()].filter(([k]) => k.startsWith('ans/')), day: localStorage.getItem(AnsReview.DAY_KEY) });
+    const rvClear = () => { [...SRS.cards.keys()].filter(k => k.startsWith('ans/')).forEach(k => SRS.cards.delete(k)); localStorage.removeItem(AnsReview.DAY_KEY); };
+    const rvRestore = async b => {
+        for (const k of [...SRS.cards.keys()].filter(k => k.startsWith('ans/'))) { SRS.cards.delete(k); await DB.del('cards', k); }
+        for (const [k, c] of b.cards) { SRS.cards.set(k, c); await DB.put('cards', c); }
+        if (b.day === null) localStorage.removeItem(AnsReview.DAY_KEY); else localStorage.setItem(AnsReview.DAY_KEY, b.day);
+    };
+    const rvSet = (a, c) => SRS.cards.set(AnsReview.key(a), Object.assign({ key: AnsReview.key(a), level: 1, streak: 0, history: [] }, c));
+
+    await tryCheck('돌발 복습 데이터: 주제 20 · 질문 163 · 답변 71, 질문마다 영어 질문·첫 문장 · 기술은 다른 주제 답변', () => {
+        const qs = AnsReview.questions(), ans = AnsReview.answers(), ts = Data.topics('공통형');
+        const noQ = qs.filter(q => !q.q).map(q => q.key), noFirst = qs.filter(q => !q.first).map(q => q.key);
+        const tech = Data.topic('기술'), techOwn = AnsReview.ansIn(tech).filter(a => AnsReview.homeT(a) === tech).length;
+        const swapped = qs.filter(q => !q.own).length;
+        return [ts.length === 20 && qs.length === 163 && ans.length === 71 && !noQ.length && !noFirst.length && AnsReview.ansIn(tech).length === 6 && techOwn === 0 && swapped === 53,
+            `주제 ${ts.length}, 질문 ${qs.length}, 답변 ${ans.length}, 영어 질문 없음 ${noQ.slice(0, 3)}, 첫 문장 없음 ${noFirst.slice(0, 3)}, 기술 답변 ${AnsReview.ansIn(tech).length}(자기 것 ${techOwn}), 첫 문장 바꾸는 질문 ${swapped}`];
+    });
+
+    await tryCheck('돌발 복습 계산: 기억남 → 내일 · 늦게 맞히면 한 단계 더 · 하루 상한 15 · 밀리면 새 답변 쉼 · 여유 있는 날 주제 섞기', async () => {
+        const b = rvBackup(), errs = [];
+        try {
+            rvClear();
+            const c1 = await AnsReview.grade('Q074', 'good');
+            if (c1.level !== 1 || c1.due !== U.today(1)) errs.push(`새 답변 기억남 ${c1.level}/${c1.due}`);
+            rvSet('Q074', { level: 2, due: U.today(-3), last: U.today(-7) });
+            const c2 = await AnsReview.grade('Q074', 'good');
+            if (c2.level !== 5 || c2.due !== U.today(14)) errs.push(`7일 만에 맞힘 → 레벨 ${c2.level}, ${c2.due} (5, 14일 뒤 기대)`);
+            const c3 = await AnsReview.grade('Q074', 'again');
+            if (c3.level !== 0 || c3.due !== U.today()) errs.push('모름 → 오늘');
+            rvClear();
+            const first = AnsReview.nextNew(4), t0 = AnsReview.homeT(first[0]), t1 = AnsReview.homeT(first[1]);
+            if (first.length !== 4 || t0 === t1 || AnsReview.homeT(first[2]) !== t0) errs.push(`여유 있는 날 새 답변 ${first.join(',')} (${t0 && t0.name}/${t1 && t1.name})`);
+            if (AnsReview.nextNew().length !== REVIEW.newPerDay) errs.push('평소 새 답변 수');
+            AnsReview.answers().slice(0, 20).forEach((a, i) => rvSet(a, { level: 1 + (i % 3), due: U.today(-1 - (i % 4)), last: U.today(-5) }));
+            const due = AnsReview.dueToday(), bl = AnsReview.backlog();
+            if (due.length !== 15 || bl !== 5 || AnsReview.newCount() !== 0) errs.push(`상한: 오늘 ${due.length}, 내일로 ${bl}, 새 답변 ${AnsReview.newCount()}`);
+            const lv = due.map(a => AnsReview.card(a).level);
+            if (lv.some((x, i) => i && x < lv[i - 1])) errs.push('급한 순서(레벨 낮은 것 먼저)가 아님');
+            const d = AnsReview.day(); due.slice(0, 15).forEach(a => { d.done[a] = 'good'; }); AnsReview.saveDay(d);
+            if (AnsReview.dueToday().length !== 0 || AnsReview.backlog() !== 5) errs.push(`상한 채운 뒤 오늘 ${AnsReview.dueToday().length}, 내일로 ${AnsReview.backlog()}`);
+            d.extra = 10; AnsReview.saveDay(d);
+            if (AnsReview.dueToday().length !== 5) errs.push(`10개 더 → ${AnsReview.dueToday().length}`);
+            const pr = AnsReview.projection(4);
+            if (pr.length !== 7 || pr[0][1] !== 4 || pr[2][1] !== 4 || pr[6][1] !== 4) errs.push('7일 예측: 새 답변이 1·3·7일 뒤에 들어가지 않음 ' + JSON.stringify(pr));
+        } finally { await rvRestore(b); }
+        return [!errs.length, errs.join(' || ')];
+    });
+
+    await tryCheck('돌발 복습 화면: 첫 화면 · 15초 점검(답 보기 → 기억남) · Q109 외우기 끝까지 → 같은 날 재점검 · 주제 진도 · 오늘 카드', async () => {
+        const b = rvBackup(), errs = [];
+        const go = async h => { history.replaceState(null, '', h); await UI.render(); await wait(30); return UI.el; };
+        try {
+            rvClear();
+            rvSet('Q074', { level: 2, due: U.today(), last: U.today(-2) });
+            let v = await go('#/review');
+            if (!/15초 점검 \(1\)/.test(v.textContent)) errs.push('첫 화면에 오늘 복습 1개가 안 보임');
+            v = await go('#/review/check/due');
+            await click(v, 'show');
+            const q = AnsReview.qOf('Q074').find(x => v.textContent.includes(x.q.slice(0, 40)));
+            if (!q || !v.querySelector('.reveal') || !v.querySelector('.reveal').textContent.includes(q.first)) errs.push('답 보기에 그 질문의 첫 문장이 없음');
+            if (v.querySelectorAll('.reveal .chip-blue, .reveal .chip-amber').length < 5) errs.push('본문 뼈대 키워드가 부족');
+            await click(v, 'g', '[data-g="good"]'); await waitFor(() => /점검 끝/.test(UI.el.textContent), 400);
+            if (AnsReview.card('Q074').due !== U.today(4) || AnsReview.day().done.Q074 !== 'good') errs.push(`기억남 뒤 ${AnsReview.card('Q074').due}`);
+            if (!/점검 끝/.test(v.textContent)) errs.push('점검 끝 화면 없음');
+            v = await go('#/review/learn/Q109');
+            let n = 0, swapSeen = false;
+            while (n++ < 300) {
+                if (v.querySelector('[data-act="home"]')) break;
+                if (/첫 문장 바꾸기 \d/.test(v.textContent)) swapSeen = true;
+                const act = ['fluent', 'ok', 'chainok', 'final', 'qok', 'play'].find(a => { const x = v.querySelector(`[data-act="${a}"]`); return x && !x.disabled; });
+                if (!act) { errs.push('외우기 흐름이 멈춤: ' + v.textContent.replace(/\s+/g, ' ').slice(0, 150)); break; }
+                if (act === 'final') await click(v, 'stuck', '[data-n="2"]');
+                await click(v, act); if (act === 'play') TTS.stop(false);
+            }
+            if (n > 300) errs.push('외우기 흐름이 끝나지 않음');
+            await waitFor(() => AnsReview.card('Q109') && UI.el.querySelector('[data-act="home"]'), 400);
+            const c = AnsReview.card('Q109');
+            if (!c || c.level !== 1 || c.due !== U.today(1) || !(c.stuck || []).includes(2)) errs.push('Q109 저장: ' + JSON.stringify(c && { l: c.level, d: c.due, s: c.stuck }));
+            if (!swapSeen) errs.push('만능 답변인데 첫 문장 바꾸기 단계가 없음');
+            if (!AnsReview.day().learned.some(x => x.a === 'Q109' && x.step === 0)) errs.push('같은 날 재점검 목록에 안 들어감');
+            v = await go('#/review/check/same');
+            if (!v.querySelector('[data-act="show"]')) throw new Error('같은 날 재점검 문제가 없음 · 앞의 문제: ' + errs.join(' | ') + ' · 그날 진행: ' + JSON.stringify(AnsReview.day()));
+            await click(v, 'show'); await click(v, 'g', '[data-g="good"]'); await waitFor(() => /점검 끝/.test(UI.el.textContent), 400);
+            if ((AnsReview.day().learned.find(x => x.a === 'Q109') || {}).step !== 1 || AnsReview.card('Q109').due !== U.today(1)) errs.push('같은 날 재점검 뒤 단계·날짜');
+            v = await go('#/review/topics/' + encodeURIComponent('기술'));
+            const t = Data.topic('기술');
+            if (!v.querySelector('#rvDetail') || v.querySelectorAll('.rv-trow').length !== 20 || !v.querySelector('#rvDetail').textContent.includes('질문 ' + t.chain.length + '개')) errs.push('주제 진도 화면');
+            const d = AnsReview.day(); d.free = true; AnsReview.saveDay(d);
+            v = await go('#/review');
+            if (v.querySelectorAll('.rv-proj > div').length !== 7 || v.querySelectorAll('.rv-blk').length !== 7) errs.push('여유 있는 날 예측·블록');
+            v = await go('#/today');
+            await waitFor(() => /돌발 답변 복습/.test(UI.el.textContent));
+            if (!/돌발 답변 복습/.test(UI.el.textContent)) errs.push('오늘 화면에 돌발 복습 카드 없음');
+            for (const r of ['#/review/learn', '#/review/check/combo', '#/review/check/quick', '#/drill']) { v = await go(r); if (/화면을 그리지 못했습니다/.test(v.textContent)) errs.push(r + ' 오류'); }
+        } finally { UI.teardown(); await rvRestore(b); }
+        return [!errs.length, errs.join(' || ')];
+    });
 };

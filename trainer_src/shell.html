@@ -210,6 +210,25 @@
         .tkids { margin-left: 14px; padding-left: 12px; border-left: 2px solid #e5e7eb; }
         .check-row { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f3f4f6; }
         .check-row input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; }
+        /* 돌발 답변 복습 (86_review.js) */
+        .rv-stat { background: #f9fafb; border-radius: 12px; padding: 10px 6px; }
+        .rv-li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #f3f4f6; }
+        .rv-li:first-of-type { border-top: 0; }
+        .rv-dots { display: inline-flex; gap: 3px; vertical-align: middle; margin-right: 4px; } .rv-dots i { width: 8px; height: 8px; border-radius: 50%; background: #e5e7eb; } .rv-dots i.f { background: #2563eb; }
+        .rv-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+        .rv-proj { position: relative; display: flex; gap: 6px; align-items: flex-end; height: 156px; margin: 6px 0; }
+        .rv-proj > div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+        .rv-pb { width: 100%; max-width: 56px; background: #93c5fd; border-radius: 6px 6px 0 0; display: flex; flex-direction: column; overflow: hidden; }
+        .rv-pb i { display: block; background: #db2777; width: 100%; }
+        .rv-pl { white-space: nowrap; height: 22px; line-height: 22px; }
+        .rv-cap { position: absolute; left: 0; right: 0; border-top: 2px dashed #ef4444; pointer-events: none; }
+        .rv-blk { display: grid; grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr); gap: 4px 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: #f9fafb; font-size: .88rem; }
+        .rv-blk > span:last-child { grid-column: 1 / -1; } .rv-blk > span:last-child:empty { display: none; }
+        @media (min-width: 620px) { .rv-blk { grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr) auto; } .rv-blk > span:last-child { grid-column: auto; } }
+        .rv-trow { display: grid; grid-template-columns: minmax(0, 6.5em) minmax(0, 1fr) 4.5em; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 4px 8px; border-radius: 8px; font-size: .88rem; text-align: left; }
+        .rv-trow:hover, .rv-trow.on { background: #f3f4f6; }
+        .rv-tb { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: #e5e7eb; } .rv-tb i { display: block; height: 100%; }
+        .rv-due { background: #f59e0b; color: #1f2937; border-radius: 6px; padding: 0 5px; font-size: .75rem; }
     </style>
 </head>
 <body>

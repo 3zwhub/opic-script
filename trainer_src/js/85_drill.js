@@ -82,6 +82,7 @@ Views.drill = (el, parts) => {
         ['combo', 'fa-route', '콤보 점프', '시험처럼 콤보 2~3문항을 이어서 답하기', 2],
         ['improv', 'fa-bolt', '즉흥', '무작위 질문을 듣고 바로 조립하기 (돌발은 4칸 틀)', 3],
         ['cards', 'fa-layer-group', '블록 카드', '필수 표현 · 막힌 표현 · 답변 빈칸 암기', 1],
+        ['#/review', 'fa-stopwatch', '돌발 답변 복습', '15초 점검 · 덩어리로 외우기 · 주제 진도 (간격 반복)', 0],
         ['mock', 'fa-stopwatch', '모의고사 15문항', '5-5 배치, 40분, 끝나고 몰아서 자기평가', 4]
     ];
     el.innerHTML = `<div class="wrap space-y-2">
@@ -92,7 +93,7 @@ Views.drill = (el, parts) => {
             <i class="fas fa-chevron-right text-gray-300"></i></button>`).join('')}
         ${Rec.supported() ? '' : '<p class="text-xs text-amber-700 mt-3">이 브라우저는 녹음을 지원하지 않아 타이머만 씁니다.</p>'}
     </div>`;
-    UI.bind(el, { go: b => { location.hash = '#/drill/' + b.dataset.k; } });
+    UI.bind(el, { go: b => { location.hash = b.dataset.k.startsWith('#') ? b.dataset.k : '#/drill/' + b.dataset.k; } });
 };
 
 const DrillViews = {
