@@ -1391,29 +1391,19 @@
 연결: double-check everything > avoid such problems | 이유
 
 == Q138
-1: dress shoes
-2: a pair of shoes
-3: NOT have my size in stock | sold-out
-4: another store
-5: sweater online
-6: tried it on at home | NOT fit well
-7: too tight and too short
-8: sent it back | exchange
-9: bought a coat
-10: NOT look good on me
-11: get a refund
-12: problems I have had while shopping
-연결: dress shoes > a pair of shoes | 같은
-연결: NOT have my size in stock > sold-out | 이유
-연결: NOT have my size in stock > another store | 결과
-연결: sweater online > NOT fit well | 구체화
-연결: NOT fit well > too tight and too short | 구체화
-연결: NOT fit well > sent it back | 결과
-연결: sent it back > exchange | 구체화
-연결: bought a coat > NOT look good on me | 구체화
-연결: NOT look good on me > get a refund | 결과
-연결: exchange > get a refund | 대조
-연결: problems I have had while shopping > dress shoes | 구체화
+1: last thing I bought | dress shoes | cousin's wedding
+2: worn out | needed a new pair
+3: department store | spotted the perfect ones | didn't have my size in stock
+4: offered to order them | two weeks | cutting it way too close
+5: hunted them down online | two days before the wedding
+6: To make matters worse | a little tight | break them in
+7: Lesson learned | until the last minute
+연결: worn out > needed a new pair | 결과
+연결: spotted the perfect ones > didn't have my size in stock | 대조
+연결: two weeks > cutting it way too close | 이유
+연결: cutting it way too close > hunted them down online | 결과
+연결: a little tight > break them in | 결과
+연결: didn't have my size in stock > until the last minute | 이유
 
 == Q167
 1: new grocery store | old-school way
@@ -2478,24 +2468,23 @@
 연결: couldn't sleep the night before > happiest kid in the world | 같은
 
 == Q159
-1: see most often | my parents | similar in a lot of ways | total opposites
+1: see most often | my parents | fascinating mix | similarities and differences
 2: family-oriented
-3: having everyone over | spoiling their grandkids
-4: really active for their age
-5: go hiking together | golf swing on the balcony
-6: big differences
-7: huge animal lover | her little dog | runs the house | isn't really into pets
-8: enjoys a drink with dinner | never drinks
-9: taste in food
-10: loves meat | prefers seafood
-11: balance each other out
-연결: my parents > similar in a lot of ways | 구체화
-연결: similar in a lot of ways > total opposites | 대조
-연결: family-oriented > spoiling their grandkids | 구체화
-연결: really active for their age > go hiking together | 구체화
-연결: huge animal lover > isn't really into pets | 대조
-연결: enjoys a drink with dinner > never drinks | 대조
-연결: loves meat > prefers seafood | 대조
+3: having everyone over | spoiling their grandkids rotten
+4: remarkably active for their age
+5: go hiking every weekend | golf swing on the balcony
+6: That said | couldn't be more different
+7: huge animal lover | little dog runs the house | could take or leave pets
+8: enjoys a drink with dinner | never touches alcohol
+9: meat lover | prefers seafood
+10: balance each other out
+연결: my parents > similarities and differences | 구체화
+연결: family-oriented > spoiling their grandkids rotten | 구체화
+연결: remarkably active for their age > go hiking every weekend | 구체화
+연결: huge animal lover > could take or leave pets | 대조
+연결: enjoys a drink with dinner > never touches alcohol | 대조
+연결: meat lover > prefers seafood | 대조
+연결: couldn't be more different > balance each other out | 대조
 
 == Q161
 1: special event | beach trip
