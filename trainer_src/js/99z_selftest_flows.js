@@ -302,7 +302,7 @@ SelfTest.extra = async (tryCheck) => {
         const noQ = qs.filter(q => !q.q).map(q => q.key), noFirst = qs.filter(q => !q.first).map(q => q.key);
         const tech = Data.topic('기술'), techOwn = AnsReview.ansIn(tech).filter(a => AnsReview.homeT(a) === tech).length;
         const swapped = qs.filter(q => !q.own).length;
-        return [ts.length === 20 && qs.length === 163 && ans.length === 71 && !noQ.length && !noFirst.length && AnsReview.ansIn(tech).length === 6 && techOwn === 0 && swapped === 55,
+        return [ts.length === 20 && qs.length === 163 && ans.length === 71 && !noQ.length && !noFirst.length && AnsReview.ansIn(tech).length === 6 && techOwn === 0 && swapped === 64,
             `주제 ${ts.length}, 질문 ${qs.length}, 답변 ${ans.length}, 영어 질문 없음 ${noQ.slice(0, 3)}, 첫 문장 없음 ${noFirst.slice(0, 3)}, 기술 답변 ${AnsReview.ansIn(tech).length}(자기 것 ${techOwn}), 첫 문장 바꾸는 질문 ${swapped}`];
     });
 

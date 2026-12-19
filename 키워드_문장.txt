@@ -1745,14 +1745,14 @@
 6: Compared to twenty years ago | changed completely
 7: go to the market | order groceries at night | delivered by dawn
 8: yesterday at lunch
-9: salad box | grilled chicken, quinoa, and avocado | surprisingly filling
+9: My coworkers and I | salad boxes | grilled chicken, quinoa, and avocado | surprisingly filling
 연결: pretty simple > triangle kimbap | 구체화
 연결: keep it healthy > fresh vegetables and fish | 구체화
 연결: keep it healthy > check the expiration dates | 구체화
 연결: changed completely > go to the market | 구체화
 연결: go to the market > order groceries at night | 대조
 연결: order groceries at night > delivered by dawn | 결과
-연결: salad box > surprisingly filling | 구체화
+연결: salad boxes > surprisingly filling | 구체화
 
 == Q093
 1: memorable food experience | pretty painful
@@ -1783,7 +1783,7 @@
 1: few habits
 2: go jogging in the park | three times a week | work out at the gym
 3: big local supermarket | across from the park
-4: cheap and fresh | vegetables to seafood
+4: bright and spacious | organic section | vegetables to seafood
 5: tried something new | riverside walking meditation class
 6: intense workouts | stress was wearing me down | calmer approach | sleep better
 7: gym has changed a lot
@@ -1792,7 +1792,7 @@
 연결: few habits > go jogging in the park | 구체화
 연결: few habits > work out at the gym | 구체화
 연결: big local supermarket > across from the park | 위치
-연결: big local supermarket > cheap and fresh | 구체화
+연결: big local supermarket > bright and spacious | 구체화
 연결: stress was wearing me down > riverside walking meditation class | 이유
 연결: calmer approach > sleep better | 결과
 연결: paper sign-in sheet > scan a QR code | 대조

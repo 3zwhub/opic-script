@@ -921,6 +921,7 @@
 - 외국음식점
   유형: 묘사
   답변: Q082
+  첫문장: My favorite foreign restaurant is honestly Burger King.
   위치: 2. 인도 식당 문 앞
   기호: 향신료 카레 냄비
   연결: 옆 가게 인도 식당 문 앞에 향신료 카레 냄비가 김을 내뿜고 있다. (카레 냄비 = 외국 메뉴 → 좋아하는 외국 음식점)
@@ -974,7 +975,8 @@
   난이도: Adv
 - 배달음식점
   유형: 묘사
-  답변: Q080
+  답변: Q082
+  첫문장: My favorite take-out place is honestly Burger King.
   위치: 7. 중국집 오토바이 거치대
   기호: 배달 오토바이 헬멧
   연결: 중국집 앞 오토바이 거치대에 배달 오토바이 헬멧이 걸려 있다. (헬멧 = 배달 → 좋아하는 배달 음식점)
@@ -1134,6 +1136,7 @@
 - 지역모임
   유형: 묘사
   답변: Q086
+  첫문장: In my area, most gatherings happen at bars and restaurants.
   위치: 1. 동네 사거리 가로등
   기호: 동네 축제 현수막
   연결: 동네 사거리 가로등 사이에 동네 축제 현수막이 걸려 있다. (축제 현수막 = 동네 모임 → 지역 모임 묘사)
@@ -1168,6 +1171,7 @@
 - 파티장소
   유형: 묘사
   답변: Q086
+  첫문장: In my area, most gatherings happen at bars and restaurants.
   위치: 4. 상가 2층 창문
   기호: 파티룸 미러볼
   연결: 상가 2층 파티룸 창문 너머로 미러볼이 돌며 빛을 쏜다. (미러볼 = 파티하는 곳 → 파티 장소)
@@ -1202,6 +1206,7 @@
 - 과거현재
   유형: 비교
   답변: Q086
+  첫문장: In my area, most gatherings happen at bars and restaurants.
   위치: 7. 사진관 쇼윈도
   기호: 흑백 돌잔치 사진
   연결: 사진관 쇼윈도에 흑백 돌잔치 사진이 걸려 있다. (돌잔치 사진 = 어릴 때 잔치 → 예전과 지금 비교)
@@ -1226,6 +1231,7 @@
 - 마을도시비교
   유형: 비교
   답변: Q086
+  첫문장: Small towns and big cities differ, but in both, people love to eat and drink together.
   위치: 9. 마을회관 지붕
   기호: 마을회관 확성기
   연결: 마을회관 지붕 위에 마을회관 확성기가 달려 있다. (확성기 = 시골 마을 → 마을과 도시 비교)
@@ -1270,6 +1276,7 @@
 - 구매조리
   유형: 루틴
   답변: Q191
+  첫문장: On a typical day, my meals are pretty simple.
   위치: 2. 유기농 마트 입구
   기호: 유기농 마트 카트
   연결: 유기농 마트 입구에 카트가 줄지어 있고, 첫 카트에 채소가 담겨 있다. (마트 카트 = 사고 요리하는 과정 → 장보기와 조리)
@@ -1293,6 +1300,7 @@
 - 최근
   유형: 경험
   답변: Q191
+  첫문장: My last healthy meal was just yesterday, and it's typical of how I eat.
   위치: 4. 공원 벤치
   기호: 샐러드 도시락통
   연결: 공원 벤치 위에 샐러드 도시락통이 반쯤 먹다 남아 있다. (샐러드 도시락 = 최근 건강식 → 최근 건강하게 먹은 일)
@@ -1315,6 +1323,7 @@
 - 일상음식
   유형: 묘사
   답변: Q191
+  첫문장: On a typical day, my meals are pretty simple.
   위치: 6. 편의점 진열대
   기호: 편의점 삼각김밥
   연결: 편의점 진열대 맨 앞에 삼각김밥이 줄지어 있다. 매일 사 먹는 자리다. (삼각김밥 = 매일 먹는 음식 → 일상 음식)
@@ -1337,6 +1346,7 @@
 - 구매변화
   유형: 비교
   답변: Q191
+  첫문장: Food shopping has changed completely, and you can see it in my everyday meals.
   위치: 8. 택배 보관함
   기호: 신선식품 택배 상자
   연결: 아파트 택배 보관함에 신선식품 택배 상자가 꽉 차 있다. (신선식품 택배 = 온라인 장보기 → 장보기 변화)
@@ -1406,7 +1416,7 @@
 - 식료품점
   유형: 묘사
   답변: Q096
-  첫문장: I have a few habits that keep me healthy.
+  첫문장: The store I go to for healthy food is a big supermarket across from the park.
   위치: 4. 건강식품점 문
   기호: 유기농 장바구니
   연결: 건강식품점 문고리에 유기농 장바구니가 걸려 있다. (유기농 장바구니 = 건강식품점 → 동네 건강식품점)
@@ -1523,7 +1533,7 @@
 - 헬스클럽비교
   유형: 비교
   답변: Q096
-  첫문장: I have a few habits that keep me healthy.
+  첫문장: My gym has changed a lot since I joined, and it's part of my healthy routine.
   위치: 14. 동네 헬스장 유리문
   기호: 녹슨 바벨과 새 러닝머신
   연결: 동네 헬스장 유리문 너머로 녹슨 바벨과 번쩍이는 새 러닝머신이 나란히 서 있다. (옛 기구와 새 기구 = 헬스장의 예전과 지금 → 헬스클럽 비교)
@@ -1543,6 +1553,7 @@
 - 지형
   유형: 묘사
   답변: Q102
+  첫문장: Korea is a peninsula, so it's surrounded by the sea on three sides, and about seventy percent of the country is mountains.
   위치: 1. 등산로 입구 안내판
   기호: 입체 산맥 지도
   연결: 등산로 입구 안내판이 입체 산맥 지도라 산과 강이 솟아 보인다. (산맥 지도 = 지형 → 우리나라 지형 묘사)
@@ -1598,6 +1609,7 @@
 - 이웃국가
   유형: 묘사
   답변: Q102
+  첫문장: To talk about our neighbors, I should start with geography: Korea is a peninsula surrounded by the sea on three sides.
   위치: 6. 기념품 가게 진열장
   기호: 이웃나라 전통 인형
   연결: 기념품 가게 진열장에 이웃나라 전통 인형이 서 있다. (전통 인형 = 이웃 나라 문화 → 이웃 국가 사람과 전통)
@@ -1643,6 +1655,7 @@
 - 역사사건
   유형: 이슈
   답변: Q102
+  첫문장: Korea's history with its neighbors starts with geography, since it's a peninsula surrounded by the sea on three sides.
   위치: 10. 박물관 입구
   기호: 낡은 조약 두루마리
   연결: 박물관 입구 진열장에 낡은 조약 두루마리가 펼쳐져 있다. (조약 두루마리 = 역사적 사건 → 역사 사건)
@@ -1898,6 +1911,7 @@
 - 통화습관
   유형: 루틴
   답변: Q119
+  첫문장: Besides making calls, I use my phone for basically everything, from paying with a quick tap to managing my schedule and messaging.
   위치: 6. 공중전화 부스
   기호: 꼬인 이어폰 줄
   연결: 낡은 공중전화 부스 수화기 줄에 꼬인 이어폰 줄이 감겨 있다. (꼬인 이어폰 줄 = 늘 하는 통화 → 통화 습관)
@@ -1944,6 +1958,7 @@
 - 과다사용
   유형: 이슈
   답변: Q119
+  첫문장: Honestly, I'm a good example of how much young people use their phones.
   위치: 10. 공원 분수대
   기호: 고개 숙인 청소년 동상
   연결: 공원 분수대 가운데에 고개 숙인 청소년 동상이 서 있다. (고개 숙인 동상 = 휴대폰 중독 → 과다 사용 문제)
@@ -2281,7 +2296,7 @@
 - 기억
   유형: 경험
   답변: Q128
-  첫문장: The most memorable hotel I've stayed at was on Jeju Island, and not just because of the view.
+  첫문장: The most memorable hotel I've stayed at was a beachside hotel on Jeju Island with ocean-view rooms.
   위치: 3. 여행사 창문
   기호: 바닷가 리조트 엽서
   연결: 여행사 창문에 바닷가 리조트 엽서가 붙어 있다. (리조트 엽서 = 기억에 남는 호텔 → 기억에 남는 호텔)
