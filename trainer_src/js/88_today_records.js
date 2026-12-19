@@ -251,6 +251,7 @@ Views.records = async (el) => {
     const modeLabel = { palace: '궁전 산책', cards: '블록 카드', combo: '콤보 점프', improv: '즉흥', mock: '모의고사', routine: '루틴 말하기', routine25: '25분 루틴', routine10: '10분 루틴', review: '돌발 복습 점검', reviewLearn: '돌발 답변 외우기' };
     const shown = recs.slice(0, 40);
     el.innerHTML = `<div class="wrap space-y-3">
+        ${Glance.html(p)}
         <div class="grid grid-cols-2 gap-2 text-center">
             <div class="card" style="padding:12px"><div class="text-2xl font-bold">${Progress.streak(p)}일</div><div class="text-xs muted">연속 훈련</div></div>
             <div class="card" style="padding:12px"><div class="text-2xl font-bold">${Progress.minutes(p, 7)}분</div><div class="text-xs muted">최근 7일</div></div>
