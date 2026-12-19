@@ -5,7 +5,7 @@
 //  - 하루 상한(REVIEW.cap)을 넘으면 급한 것부터 내고 나머지는 내일로. 밀린 게 있으면 새 답변은 쉼
 //  - 늦게 맞히면 실제로 버틴 날수만큼 레벨을 더 올림
 //  - 그날의 진행(점검한 답변, 새로 외운 답변, 여유 있는 날)은 localStorage 에 날짜와 함께 둠
-//  주소: #/review · #/review/check/<due|quick|combo|same> · #/review/learn[/Q번호] · #/review/topics[/주제]
+//  주소: #/review · #/review/frames (뼈대, 86b_frames.js) · #/review/check/<due|quick|combo|same> · #/review/learn[/Q번호] · #/review/topics[/주제]
 // =========================================================================
 const AnsReview = {
     DAY_KEY: 'opicTrainer.reviewDay',
@@ -145,6 +145,7 @@ const AnsReview = {
                     <button class="btn ${d.free ? 'btn-primary' : 'btn-gray'}" data-act="free" ${bl ? 'disabled' : ''}>${d.free ? '여유 있는 날 끄기' : '오늘은 여유 있는 날'}</button>
                     <button class="btn btn-gray" data-act="learnPick">외울 답변 고르기</button>
                     <button class="btn btn-gray" data-act="topics">주제 진도</button>
+                    <button class="btn btn-gray" data-act="frames">뼈대 30문장${Frames.due().length ? ` (${Frames.due().length})` : ''}</button>
                 </div>
                 <p class="text-xs muted mt-3">답변 ${learnedA.length}/${ans.length}개로 돌발 질문 ${qs.filter(q => this.card(q.ans)).length}/${qs.length}개에 답할 수 있습니다. 만능 답변은 점검 때마다 그 답변을 쓰는 질문 중 하나가 나와서 첫 문장 바꾸기도 함께 연습됩니다.</p>
             </div>
@@ -161,6 +162,7 @@ const AnsReview = {
             learn: b => { location.hash = '#/review/learn/' + b.dataset.a; },
             learnPick: () => { location.hash = '#/review/learn'; },
             topics: () => { location.hash = '#/review/topics'; },
+            frames: () => { location.hash = '#/review/frames'; },
             more: () => { const x = this.day(); x.extra += REVIEW.quick; this.saveDay(x); this.home(el); },
             free: () => { const x = this.day(); x.free = !x.free; this.saveDay(x); this.home(el); }
         });
