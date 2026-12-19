@@ -22,7 +22,7 @@ const AnsReview = {
             const info = Data.el(t, n), s = info.scripts[0];
             if (!s) return;
             const q = Data.question(info);
-            out.push({ key: t.name + '/' + n, t, n, info, ans: s.id, script: s, q: q.en, ko: q.ko, first: info.opener || U.sentences(s.answer)[0] || '', own: !info.opener, type: Data.guessType(info), signal: info.signal });
+            out.push({ key: t.name + '/' + n, t, n, info, ans: s.id, script: s, q: q.en, ko: q.ko, first: info.opener || U.sentences(s.answer)[0] || '', own: !info.opener || info.opener === U.sentences(s.answer)[0], type: Data.guessType(info), signal: info.signal });
         }));
         this._qc = out; this._qcSig = sig;
         return out;
