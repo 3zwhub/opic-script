@@ -163,6 +163,8 @@ const TTS = {
     },
 
     play(text, mode = 'once', ctx = {}) {
+        // 무음 모드(위쪽 바): 아무것도 읽지 않고 바로 끝난 것으로 칩니다
+        if (Settings.v.mute) { this.stop(true); if (this.ctx && this.ctx.onDone) { const old = this.ctx; this.ctx = null; old.onDone(); } if (ctx.onDone) ctx.onDone(); return; }
         this.unlock();
         this.stop(true);
         if (this.ctx && this.ctx !== ctx && this.ctx.onDone) { const old = this.ctx; this.ctx = null; old.onDone(); }
@@ -423,12 +425,13 @@ const TtsStatic = {
         U.lsSet(this.MISSING_KEY, list.slice(-3000));
     },
 
-    // 앱이 읽을 수 있는 모든 문장 (답변 파일 전부 + 표현 + 막힌 표현 + 재생하다 빠졌던 문장)
+    // 앱이 읽을 수 있는 모든 문장 (답변 파일 전부 + 표현 + 돌발 뼈대 문장 + 막힌 표현 + 재생하다 빠졌던 문장)
     allSentences() {
         const texts = [INTRO_QUESTION, TTS_SAMPLE];
         Data.allFiles().forEach(f => (f.scripts || []).forEach(s => { if (Parse.hasQuestion(s)) texts.push(s.question); texts.push(s.answer); }));
         Data.topics().forEach(t => t.chain.forEach(n => { const e = Data.el(t, n); if (e.questionEn) texts.push(e.questionEn); if (e.opener) texts.push(e.opener); }));
         Data.expressions.forEach(x => texts.push(x.en));
+        DOLBAL_FRAMES.forEach(g => g.items.forEach(f => texts.push(f.en.replace(/[[\]]/g, ''))));   // 돌발 뼈대 문장 (86_review.js 가 [ ] 를 빼고 읽음)
         Stuck.list().forEach(x => texts.push(x.en));
         texts.push(...U.lsGet(this.MISSING_KEY, []));
         const seen = new Set();

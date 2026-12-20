@@ -212,29 +212,35 @@
         .check-row input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; }
         /* 돌발 답변 복습 (86_review.js) */
         .rv-stat { background: #f9fafb; border-radius: 12px; padding: 10px 6px; }
-        .rv-li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #f3f4f6; }
-        .rv-li:first-of-type { border-top: 0; }
-        .rv-dots { display: inline-flex; gap: 3px; vertical-align: middle; margin-right: 4px; } .rv-dots i { width: 8px; height: 8px; border-radius: 50%; background: #e5e7eb; } .rv-dots i.f { background: #2563eb; }
-        .rv-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
-        .rv-proj { position: relative; display: flex; gap: 6px; align-items: flex-end; height: 156px; margin: 6px 0; }
-        .rv-proj > div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
-        .rv-pb { width: 100%; max-width: 56px; background: #93c5fd; border-radius: 6px 6px 0 0; display: flex; flex-direction: column; overflow: hidden; }
-        .rv-pb i { display: block; background: #db2777; width: 100%; }
-        .rv-pl { white-space: nowrap; height: 22px; line-height: 22px; }
-        .rv-cap { position: absolute; left: 0; right: 0; border-top: 2px dashed #ef4444; pointer-events: none; }
-        .rv-blk { display: grid; grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr); gap: 4px 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: #f9fafb; font-size: .88rem; }
-        .rv-blk > span:last-child { grid-column: 1 / -1; } .rv-blk > span:last-child:empty { display: none; }
-        @media (min-width: 620px) { .rv-blk { grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr) auto; } .rv-blk > span:last-child { grid-column: auto; } }
-        .rv-trow { display: grid; grid-template-columns: minmax(0, 6.5em) minmax(0, 1fr) 4.5em; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 4px 8px; border-radius: 8px; font-size: .88rem; text-align: left; }
-        .rv-trow:hover, .rv-trow.on { background: #f3f4f6; }
-        .rv-tb { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: #e5e7eb; } .rv-tb i { display: block; height: 100%; }
-        .rv-due { background: #f59e0b; color: #1f2937; border-radius: 6px; padding: 0 5px; font-size: .75rem; }
+        .rv-next { background: #eff6ff; border-color: #bfdbfe; }
+        .rv-next .nt { font-size: 1.3rem; font-weight: 700; line-height: 1.3; margin-top: 2px; }
+        .rv-go { min-height: 52px; font-size: 1.05rem; }
+        .rv-task { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 11px 0; border-top: 1px solid #f3f4f6; }
+        .rv-task .n { font-size: 1.2rem; font-weight: 700; text-align: center; }
+        .rv-task.done .n { color: #16a34a; }
+        .rv-levels { display: flex; gap: 4px; } .rv-levels span { flex: 1; height: 5px; border-radius: 3px; background: #e5e7eb; } .rv-levels span.on { background: #2563eb; }
+        .rv-sents { list-style: none; margin: 8px 0; padding: 0; }
+        .rv-sents li { display: grid; grid-template-columns: 1.8rem minmax(0, 1fr); gap: 4px; padding: 7px 4px; border-top: 1px solid #f3f4f6; line-height: 1.6; border-radius: 6px; }
+        .rv-sents li:first-child { border-top: 0; }
+        .rv-sents li.pick { cursor: pointer; } .rv-sents li.pick:hover { background: #f9fafb; }
+        .rv-sents li.on { background: #fee2e2; } .rv-sents li.on .sentence-num { color: #dc2626; }
+        .rv-ini { font-family: Consolas, ui-monospace, monospace; color: #6b7280; overflow-wrap: anywhere; }
+        .rv-road { display: grid; grid-template-columns: 1.4rem 5rem minmax(0, 1fr) 3rem; gap: 8px; align-items: center; padding: 6px 0; font-size: .9rem; }
+        .rv-road.now { font-weight: 700; }
+        .rv-slot { color: #1d4ed8; font-weight: 700; }
+        /* 무음 모드: 소리 버튼을 숨기고 말하기 안내를 '속으로'로 */
+        .mute-t { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 10px; border-radius: 999px; border: 1px solid #e5e7eb; font-size: .8rem; font-weight: 700; color: #4b5563; cursor: pointer; flex-shrink: 0; white-space: nowrap; }
+        .mute-t input { width: 16px; height: 16px; accent-color: #2563eb; }
+        .mute-t.on { background: #1f2937; border-color: #1f2937; color: #fff; }
+        body.mute .snd, body.mute .btn[data-say], body.mute .icon-btn[data-say] { display: none !important; }
+        .mute-note { background: #f3f4f6; border-radius: 10px; padding: 8px 10px; font-size: .82rem; color: #374151; }
     </style>
 </head>
 <body>
     <header class="topbar">
         <button id="backBtn" class="icon-btn hidden" aria-label="뒤로"><i class="fas fa-chevron-left"></i></button>
         <h1 id="pageTitle">OPIc 트레이너</h1>
+        <label class="mute-t" id="muteT" title="소리를 끄고, 말하기는 속으로 합니다 (밖에서 쓸 때)"><input type="checkbox" id="muteChk"><i class="fas fa-volume-xmark"></i>무음</label>
         <button id="ttsStopTop" class="icon-btn hidden" aria-label="음성 정지"><i class="fas fa-stop text-red-500"></i></button>
         <span id="buildStamp" class="build-stamp" title="이 버전을 빌드한 시각 (한국 시간, 빌드 직후 커밋)">__BUILD_STAMP__</span>
         <button id="settingsBtn" class="icon-btn" aria-label="설정"><i class="fas fa-gear"></i></button>

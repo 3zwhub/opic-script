@@ -357,7 +357,7 @@ const SRS = {
 const Settings = {
     v: null,
     load() {
-        this.v = Object.assign({ engine: 'edge', rate: '1', voices: {}, stage: 1, autoQuestion: true }, U.lsGet(LS.settings, {}));
+        this.v = Object.assign({ engine: 'edge', rate: '1', voices: {}, stage: 1, autoQuestion: true, mute: false }, U.lsGet(LS.settings, {}));
         // 기존 앱에서 고른 엔진·성우를 이어받습니다
         if (!localStorage.getItem(LS.settings)) {
             const oldEngine = localStorage.getItem('scriptBrowserEngine');

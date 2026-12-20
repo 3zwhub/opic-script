@@ -20,6 +20,16 @@ const UI = {
         };
         document.getElementById('settingsBtn').onclick = () => UI.openSettings();
         document.getElementById('ttsStopTop').onclick = () => TTS.stop(false);
+        // 무음 모드: 밖에서 쓸 때. 소리 버튼을 숨기고 TTS 가 읽지 않습니다
+        const muteChk = document.getElementById('muteChk'), muteT = document.getElementById('muteT');
+        const applyMute = () => { const m = !!Settings.v.mute; muteChk.checked = m; muteT.classList.toggle('on', m); document.body.classList.toggle('mute', m); };
+        applyMute();
+        muteChk.onchange = () => {
+            Settings.set('mute', muteChk.checked); applyMute();
+            if (Settings.v.mute) TTS.stop(false);
+            UI.toast(Settings.v.mute ? '무음 모드: 소리를 내지 않아요' : '무음 모드를 껐어요');
+            window.dispatchEvent(new Event('mutechange'));
+        };
         window.addEventListener('hashchange', () => this.render());
 
         // 전역: [data-say] 버튼은 등록된 문장을 읽습니다 (같은 버튼을 다시 누르면 정지)

@@ -82,7 +82,7 @@ Views.drill = (el, parts) => {
         ['combo', 'fa-route', '콤보 점프', '시험처럼 콤보 2~3문항을 이어서 답하기', 2],
         ['improv', 'fa-bolt', '즉흥', '무작위 질문을 듣고 바로 조립하기 (돌발은 4칸 틀)', 3],
         ['cards', 'fa-layer-group', '블록 카드', '필수 표현 · 막힌 표현 · 답변 빈칸 암기', 1],
-        ['#/review', 'fa-stopwatch', '돌발 답변 복습', '15초 점검 · 덩어리로 외우기 · 주제 진도 (간격 반복)', 0],
+        ['#/review', 'fa-stopwatch', '돌발 답변 복습', '다음 할 것 하나씩: 통암송 · 15초 점검 · 뼈대 문장 · 덩어리로 외우기', 0],
         ['mock', 'fa-stopwatch', '모의고사 15문항', '5-5 배치, 40분, 끝나고 몰아서 자기평가', 4]
     ];
     el.innerHTML = `<div class="wrap space-y-2">

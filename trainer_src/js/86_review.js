@@ -1,19 +1,25 @@
 // =========================================================================
-//  돌발 답변 복습: 답변 단위 간격 반복 · 15초 점검 · 외우기 안내 · 주제 진도
-//  - 카드 하나 = 답변 하나 ('ans/Q074'). 만능 답변 하나를 외우면 그 답변을 쓰는 질문이 모두 올라갑니다
-//  - 점검 문제는 질문 하나: 만능 답변은 그 답변을 쓰는 질문 중 하나가 나와 첫 문장 바꾸기도 함께 연습됩니다
-//  - 하루 상한(REVIEW.cap)을 넘으면 급한 것부터 내고 나머지는 내일로. 밀린 게 있으면 새 답변은 쉼
-//  - 늦게 맞히면 실제로 버틴 날수만큼 레벨을 더 올림
-//  - 그날의 진행(점검한 답변, 새로 외운 답변, 여유 있는 날)은 localStorage 에 날짜와 함께 둠
-//  주소: #/review · #/review/check/<due|quick|combo|same> · #/review/learn[/Q번호] · #/review/topics[/주제]
+//  돌발 답변 복습: 다음 할 것 하나씩 · 언제 멈춰도 이어서
+//  - 카드 하나 = 답변 하나. 만능 답변은 그 답변을 쓰는 질문 중 하나가 나와 첫 문장 바꾸기도 함께 연습됩니다
+//  - 새 답변 → 2·4·7일째 통암송 → 그 뒤 15초 점검(7·14·30일). 15초에서 '모름'이면 다시 통암송으로
+//  - 시험 7일 전부터 새 답변을 쉬고, 3일 전부터 외운 답변 전체를 3일에 나눠 통암송
+//  - 오늘 할 일은 매번 새로 계산합니다. 끝낸 것은 다음 날짜로 넘어가 빠지고,
+//    외우던 답변은 part 에 덩어리·단계까지 남아서 다음에 '이어서 하기'를 누르면 그 자리부터 나옵니다
+//  - 상태는 localStorage(KEY) 하나에 둡니다 (이 기기에만)
+//  주소: #/review · #/review/run · #/review/progress · #/review/combo
 // =========================================================================
 const AnsReview = {
-    DAY_KEY: 'opicTrainer.reviewDay',
-    key: a => 'ans/' + a,
+    KEY: 'opicTrainer.dolbal',
+    // 새 답변이 나오는 주제 순서: 새로 외울 단어가 적은 주제부터
+    ROAD: ['호텔', '날씨', '자유시간', '가구', '휴일', '교통', '식품', '은행', '예약', '모임', '건강', '가족친구', '지형', '패션', '재활용', '산업', '기술', '전화기', '인터넷', '음식점'],
+    NEW_PER_DAY: 2, CHECK_CAP: 15, FRAME_NEW: 5,
+    FULL_DAYS: [2, 4, 7],              // 외운 날로부터 통암송하는 날
+    CHECK_IV: [7, 14, 30],             // 그 뒤 15초 점검 간격
+    FRAME_IV: [1, 2, 4, 7, 14, 30],
+    LVS: ['전체 읽기', '키워드', '첫 글자', '단서 없이'],
 
     // ---------------- 데이터 (combos.txt 공통형 + 답변 파일) ----------------
     // 질문 하나 = { key, t, n, info, ans, script, q(영어 질문), ko, first(이 질문용 첫 문장), own(첫 문장을 안 바꿈), type, signal }
-    // 화면마다 여러 번 부르므로 콤보·답변 파일이 그대로면 한 번 만든 목록을 씁니다
     questions() {
         const sig = [Data.model, Data.byKey, Data.combosUpdatedAt];
         if (this._qc && this._qcSig.every((x, i) => x === sig[i])) return this._qc;
@@ -24,7 +30,7 @@ const AnsReview = {
             const q = Data.question(info);
             out.push({ key: t.name + '/' + n, t, n, info, ans: s.id, script: s, q: q.en, ko: q.ko, first: info.opener || U.sentences(s.answer)[0] || '', own: !info.opener, type: Data.guessType(info), signal: info.signal });
         }));
-        this._qc = out; this._qcSig = sig;
+        this._qc = out; this._qcSig = sig; this._ord = null; this._sc = new Map();
         return out;
     },
     answers() { return [...new Set(this.questions().map(q => q.ans))]; },
@@ -32,451 +38,396 @@ const AnsReview = {
     // 답변이 '자기 질문'으로 들어 있는 주제 (첫 문장을 안 바꾸는 질문의 주제)
     homeT(a) { const qs = this.qOf(a); return ((qs.find(q => q.own) || qs[0]) || {}).t; },
     ansIn(t) { return [...new Set(this.questions().filter(q => q.t === t).map(q => q.ans))]; },
+    roadTopics() { return this.ROAD.map(n => Data.topic(n)).filter(Boolean); },
+    // 새 답변 순서: 주제 순서대로, 여러 주제에 걸친 만능 답변은 처음 나온 주제에서
+    order() {
+        this.questions();
+        if (this._ord) return this._ord;
+        const seen = new Set(), out = [];
+        [...this.roadTopics(), ...Data.topics('공통형')].forEach(t => this.ansIn(t).forEach(a => { if (!seen.has(a)) { seen.add(a); out.push(a); } }));
+        return (this._ord = out);
+    },
+    script(a) { return Data.byKey.get(a); },
+    title(a) { const s = this.script(a); return s ? s.title : ''; },
+    // 답변 문장과 문장 키워드: [[문장, [키워드]]]
+    base(a) {
+        this.questions();
+        if (!this._sc.has(a)) { const s = this.script(a), kws = Kw.forScript(s).sents; this._sc.set(a, U.sentences(s.answer).map((x, i) => [x, (kws[i] && kws[i].kws) || []])); }
+        return this._sc.get(a);
+    },
+    // 이 질문으로 들을 때의 문장: 만능 답변이면 첫 문장만 바뀜
+    sents(a, q) { const s = this.base(a).map(x => [x[0], x[1]]); if (q && !q.own && q.first) s[0] = [q.first, []]; return s; },
+    words(a) { return this.base(a).reduce((n, x) => n + x[0].split(/\s+/).filter(Boolean).length, 0); },
+    frames() { return DOLBAL_FRAMES.flatMap(g => g.items.map(f => ({ ...f, type: g.type }))); },
 
-    // ---------------- 카드 ----------------
-    card(a) { return SRS.get(this.key(a)); },
-    late(c) { return c ? U.daysBetween(c.due, U.today()) : 0; },   // 복습 날짜에서 며칠 지났나 (0 = 오늘)
-    // 늦게 맞히면 실제로 버틴 날수만큼 레벨을 더 올림
-    nextLevel(c) {
-        const iv = REVIEW.intervals, held = c.last ? U.daysBetween(c.last, U.today()) : 0;
-        let n = (c.level || 0) + 1;
-        while (n < iv.length - 1 && iv[n] <= held) n++;
-        return Math.min(n, iv.length - 1);
+    // ---------------- 상태 ----------------
+    S() {
+        if (!this._s) this._s = Object.assign({ cards: {}, frames: {}, exam: '', day: null, part: null }, U.lsGet(this.KEY, {}));
+        return this._s;
     },
-    async grade(a, g, stuck) {
-        const k = this.key(a), today = U.today();
-        const c = SRS.get(k) || { key: k, level: 0, streak: 0, due: today, history: [] };
-        if (g === 'good') { c.level = this.nextLevel(c); c.streak = (c.streak || 0) + 1; c.due = U.today(REVIEW.intervals[c.level]); }
-        else if (g === 'hard') { c.level = Math.max(1, c.level || 0); c.streak = 0; c.due = U.today(1); }
-        else { c.level = 0; c.streak = 0; c.due = today; }
-        if (stuck) c.stuck = stuck;
-        c.last = today;
-        c.history = [...(c.history || []), { d: today, g }].slice(-30);
-        SRS.cards.set(k, c); await DB.put('cards', c);
-        return c;
-    },
-    async learned(a, stuck) {
-        const k = this.key(a), today = U.today(), old = SRS.get(k);
-        const c = { key: k, level: 1, streak: 0, due: U.today(1), last: today, stuck, history: [...((old && old.history) || []), { d: today, g: 'learn' }].slice(-30) };
-        SRS.cards.set(k, c); await DB.put('cards', c);
-        const d = this.day(); d.learned = d.learned.filter(x => x.a !== a); d.learned.push({ a, step: 0, at: Date.now() }); this.saveDay(d);
-        return c;
-    },
+    save() { U.lsSet(this.KEY, this._s); },
+    add(s, n) { return U.today(U.daysBetween(U.today(), s) + n); },
+    md(s) { const [, m, d] = s.split('-').map(Number); return `${m}월 ${d}일`; },
+    dToExam() { const e = this.S().exam; return e ? U.daysBetween(U.today(), e) : null; },
+    card(a) { return this.S().cards[a]; },
 
-    // ---------------- 오늘의 진행 ----------------
-    day() {
-        const d = U.lsGet(this.DAY_KEY, null);
-        if (d && d.date === U.today()) return Object.assign({ done: {}, learned: [], extra: 0, free: false, freeN: 4 }, d);
-        return { date: U.today(), done: {}, learned: [], extra: 0, free: false, freeN: (d && d.freeN) || 4 };
+    // ---------------- 오늘 할 일 ----------------
+    plan() {
+        const S = this.S(), t = U.today(), C = S.cards, dx = this.dToExam();
+        if (!S.day || S.day.d !== t) S.day = { d: t, cnt: {} };
+        const cnt = S.day.cnt, learned = Object.keys(C).filter(a => this.script(a));
+        const full = learned.filter(a => C[a].st < 3 && C[a].learn !== t && C[a].due <= t).sort((a, b) => C[a].due < C[b].due ? -1 : 1);
+        let check = learned.filter(a => C[a].st >= 3 && C[a].due <= t).sort((a, b) => C[a].lv - C[b].lv || (C[a].due < C[b].due ? -1 : 1)).slice(0, Math.max(0, this.CHECK_CAP - (cnt.check || 0)));
+        let sweep = [];
+        if (dx !== null && dx >= 1 && dx <= 3) {   // 시험 3일 전부터: 외운 답변 전체를 3일에 나눠 통암송
+            const all = learned.filter(a => !full.includes(a)).sort(), k = 3 - dx, size = Math.ceil(all.length / 3);
+            sweep = all.slice(k * size, (k + 1) * size).filter(a => C[a].sweep !== t); check = [];
+        }
+        const F = S.frames, fr = this.frames();
+        const fDue = fr.filter(f => F[f.id] && F[f.id].due <= t);
+        const fNew = fr.filter(f => !F[f.id]).slice(0, Math.max(0, this.FRAME_NEW - fr.filter(f => F[f.id] && F[f.id].start === t).length));
+        const learnedToday = learned.filter(a => C[a].learn === t), noNew = dx !== null && dx >= 0 && dx <= 7;
+        const part = S.part && !C[S.part.a] && this.script(S.part.a) ? S.part.a : null;
+        const room = Math.max(0, this.NEW_PER_DAY - learnedToday.length);
+        const fresh = noNew ? [] : this.order().filter(a => !C[a] && a !== part).slice(0, Math.max(0, room - (part ? 1 : 0)));
+        const night = learnedToday.filter(a => C[a].night !== t);
+        return { part, full, check, sweep, frames: [...fDue, ...fNew], fresh, night, noNew, dx };
     },
-    saveDay(d) { U.lsSet(this.DAY_KEY, d); },
+    // 하던 외우기 → 통암송 → 시험 전 통암송 → 15초 점검 → 뼈대 → 새 답변 → 자기 전
+    queue(p) {
+        return [...(p.part ? [{ k: 'fresh', x: p.part }] : []), ...p.full.map(x => ({ k: 'full', x })), ...p.sweep.map(x => ({ k: 'sweep', x })),
+            ...p.check.map(x => ({ k: 'check', x })), ...p.frames.map(x => ({ k: 'frames', x })), ...p.fresh.map(x => ({ k: 'fresh', x })), ...p.night.map(x => ({ k: 'night', x }))];
+    },
+    counts() {
+        const p = this.plan(), Q = this.queue(p), doneN = Object.values(this.S().day.cnt).reduce((n, x) => n + x, 0);
+        return { p, Q, doneN, total: doneN + Q.length };
+    },
+    describe(it) {
+        const a = it.x, T = () => `${a} ${this.title(a)}`, S = this.S();
+        if (it.k === 'fresh') {
+            const P = S.part && S.part.a === a ? S.part : null;
+            if (!P) return ['새 답변 시작', T()];
+            return ['새 답변 이어서', `${T()} · ` + (P.ph === 'c' ? `덩어리 ${P.j + 1}/${this.chunks(this.base(a).length).length} · ${this.LVS[P.lv]} 단계부터` : P.ph === 'f' ? '막힌 덩어리 다시' : '마지막 통으로 말하기')];
+        }
+        if (it.k === 'full') return [`통암송 · ${this.FULL_DAYS[S.cards[a].st] || 7}일차`, T()];
+        if (it.k === 'sweep') return ['시험 전 통암송', T()];
+        if (it.k === 'check') return ['15초 점검', '질문 하나에 30초'];
+        if (it.k === 'frames') return ['뼈대 문장', it.x.ko];
+        return ['자기 전 한 번 더', T()];
+    },
+    GROUPS: [['full', '통암송', '외운 지 2·4·7일째'], ['sweep', '시험 전 통암송', '외운 답변 전체를 3일에 나눠서'], ['check', '15초 점검', '첫 문장과 이야기 순서'], ['frames', '뼈대 문장', '뜻을 보고 영어로'], ['fresh', '새 답변', '하루 2개, 주제 순서대로'], ['night', '자기 전 한 번 더', '오늘 외운 답변을 통으로']],
+    bar(doneN, total) { return `<div class="bar flex-1"><span style="width:${total ? Math.round(doneN / total * 100) : 100}%"></span></div>`; },
 
-    // 복습 날짜가 된 답변: 레벨 낮은 것 먼저, 같으면 오래 밀린 것 먼저
-    dueAll() {
-        const t = U.today(), done = this.day().done;
-        return this.answers().filter(a => { const c = this.card(a); return c && c.due <= t && !done[a]; })
-            .sort((p, q) => (this.card(p).level || 0) - (this.card(q).level || 0) || this.late(this.card(q)) - this.late(this.card(p)));
-    },
-    // 오늘 남은 몫: 오늘 점검한 것까지 합쳐 상한
-    dueToday() { const d = this.day(); return this.dueAll().slice(0, Math.max(0, REVIEW.cap + d.extra - Object.keys(d.done).length)); },
-    backlog() { return this.dueAll().length - this.dueToday().length; },
-    newCount() { const d = this.day(); return this.backlog() > 0 ? 0 : d.free ? d.freeN : REVIEW.newPerDay; },
-    // 새 답변 추천: 시작한 주제부터. 3개 이상이면 두 주제를 번갈아 골라 비슷한 이야기가 연달아 오지 않게 함
-    nextNew(n = this.newCount()) {
-        const ts = Data.topics('공통형');
-        const started = ts.filter(t => this.ansIn(t).some(a => this.card(a)) && this.ansIn(t).some(a => !this.card(a)));
-        const seen = new Set();   // 여러 주제에 걸친 만능 답변은 처음 나온 주제에만
-        const order = [...new Set([...started, ...ts])].map(t => this.ansIn(t).filter(a => !this.card(a) && !seen.has(a) && seen.add(a))).filter(l => l.length);
-        const out = [];
-        if (n <= REVIEW.newPerDay) { order.flat().forEach(a => { if (out.length < n) out.push(a); }); return out; }
-        const lanes = order.slice(0, 2).map(l => l.slice()); let i = 0;
-        while (out.length < n && lanes.some(l => l.length)) { const l = lanes[i % lanes.length]; if (l.length) out.push(l.shift()); i++; }
-        order.slice(2).flat().forEach(a => { if (out.length < n && !out.includes(a)) out.push(a); });
-        return out;
-    },
-    // 앞으로 7일 복습량: 모두 '기억남'이라고 보고, 상한을 넘는 건 다음 날로
-    projection(addNew) {
-        const iv = REVIEW.intervals, ev = [];
-        this.answers().forEach(a => {
-            const c = this.card(a); if (!c) return;
-            let lv = c.level || 0, d = Math.max(U.daysBetween(U.today(), c.due), this.day().done[a] ? 1 : 0);
-            while (d <= 7) { ev.push([d, 0]); lv = Math.min(lv + 1, iv.length - 1); d += iv[lv]; }
-        });
-        for (let i = 0; i < addNew; i++) [1, 3, 7].forEach(d => ev.push([d, 1]));
-        const out = Array.from({ length: 8 }, () => [0, 0]);
-        ev.forEach(([d, k]) => { if (d >= 0 && d <= 7) out[d][k]++; });
-        return out.slice(1);
-    },
-
-    dots(lv) { return `<span class="rv-dots" aria-label="레벨 ${lv}">${[1, 2, 3, 4, 5, 6].map(i => `<i class="${i <= lv ? 'f' : ''}"></i>`).join('')}</span>`; },
-    whenText(due) { const n = U.daysBetween(U.today(), due); return n <= 0 ? '오늘' : n === 1 ? '내일' : n + '일 뒤'; },
-    manChip(a) { const n = this.qOf(a).length; return n > 1 ? `<span class="chip chip-green">만능 · 질문 ${n}개</span>` : ''; },
-    row(a, right = '') {
-        const c = this.card(a), s = Data.byKey.get(a), t = this.homeT(a);
-        return `<div class="rv-li"><div class="flex-1 min-w-0"><b>${U.esc(a)}</b> <span class="wrap-text">${U.esc(s ? s.title : '')}</span> ${this.manChip(a)}
-            <div class="text-xs muted">${t ? U.esc(t.name) + ' · ' : ''}${c ? this.dots(c.level || 0) : '아직 안 외움'}${c && c.stuck && c.stuck.length ? ' · 막힌 문장 ' + c.stuck.map(U.circled).join(' ') : ''}</div></div>${right}</div>`;
-    },
-
-    // ---------------- 첫 화면 ----------------
+    // ---------------- 복습 화면 ----------------
     home(el) {
         UI.title('돌발 답변 복습', true);
-        const d = this.day(), due = this.dueToday(), bl = this.backlog(), nw = this.nextNew(), doneN = Object.keys(d.done).length;
-        const qs = this.questions(), ans = this.answers(), learnedA = ans.filter(a => this.card(a));
-        const lateN = due.filter(a => this.late(this.card(a)) > 0).length;
-        const sameLeft = d.learned.filter(x => x.step < 2);
+        const { p, Q, doneN, total } = this.counts(), cnt = this.S().day.cnt, nx = Q.length ? this.describe(Q[0]) : null;
+        const left = { full: p.full.length, sweep: p.sweep.length, check: p.check.length, frames: p.frames.length, fresh: p.fresh.length + (p.part ? 1 : 0), night: p.night.length };
         el.innerHTML = `<div class="wrap space-y-3">
-            ${bl ? `<div class="card" style="border-color:#fbbf24;background:#fffbeb"><div class="font-bold mb-1">밀린 복습 ${this.dueAll().length}개</div>
-                <p class="text-sm">하루 상한 ${REVIEW.cap}개만 오늘 냅니다. 막 외운 것과 오래 밀린 것부터 내고, 나머지 ${bl}개는 내일로 넘깁니다. 밀린 게 남아 있는 동안 새 답변은 쉽니다. 바쁘면 5분 점검만 해도 됩니다.</p></div>` : ''}
+            <div class="card rv-next">${nx ? `<div class="text-xs muted">다음${p.dx !== null && p.dx >= 0 ? ` · 시험 D-${p.dx}` : ''}</div><div class="nt">${U.esc(nx[0])}</div><div class="text-sm muted wrap-text">${U.esc(nx[1])}</div>
+                <button class="btn btn-primary w-full mt-3 rv-go" data-act="go"><i class="fas fa-play"></i> ${doneN || p.part ? '이어서 하기' : '시작'}</button>`
+                : `<div class="nt">오늘 할 일 끝</div><div class="text-sm muted">${p.noNew ? '시험 7일 전이라 새 답변은 쉬어요.' : '내일 또 이어서 해요.'}</div>`}</div>
             <div class="card">
-                <div class="grid grid-cols-3 gap-2 text-center mb-3">
-                    <div class="rv-stat"><div class="text-2xl font-bold">${due.length}</div><div class="text-xs muted">오늘 복습${lateN ? ` · 밀린 것 ${lateN}` : ''}</div></div>
-                    <div class="rv-stat"><div class="text-2xl font-bold">${nw.length}</div><div class="text-xs muted">${bl ? '새 답변 (밀린 복습 먼저)' : d.free ? '새 답변 (여유 있는 날)' : '새 답변'}</div></div>
-                    <div class="rv-stat"><div class="text-2xl font-bold">${Math.round(due.length * 0.5 + nw.length * 9)}분</div><div class="text-xs muted">예상 시간</div></div>
-                </div>
-                ${doneN ? `<p class="text-sm mb-2">오늘 점검 ${doneN}개 했습니다.${!due.length && bl ? ` 하루 상한을 채웠습니다. 남은 ${bl}개는 내일로 넘어갑니다.` : ''}</p>` : ''}
-                <div class="grid grid-cols-2 gap-2">
-                    <button class="btn btn-primary" data-act="check" data-m="due" ${due.length ? '' : 'disabled'}><i class="fas fa-stopwatch"></i> 15초 점검 (${due.length})</button>
-                    <button class="btn btn-soft" data-act="check" data-m="quick" ${due.length ? '' : 'disabled'}>바쁜 날: 5분 점검 (${Math.min(REVIEW.quick, due.length)})</button>
-                    <button class="btn btn-gray" data-act="check" data-m="combo">콤보 순서로 점검</button>
-                    ${!due.length && bl ? `<button class="btn btn-gray" data-act="more">여유가 있으면 ${Math.min(REVIEW.quick, bl)}개 더</button>` : `<button class="btn btn-gray" data-act="check" data-m="same" ${sameLeft.length ? '' : 'disabled'}>같은 날 재점검 (${sameLeft.length})</button>`}
-                </div>
-                ${nw.length && !d.free ? `<div class="flex flex-wrap gap-2 mt-2">${nw.map(a => `<button class="btn btn-soft" data-act="learn" data-a="${U.esc(a)}">저녁: ${U.esc(a)} 외우기</button>`).join('')}</div>` : ''}
-                <div class="flex flex-wrap gap-2 mt-2">
-                    <button class="btn ${d.free ? 'btn-primary' : 'btn-gray'}" data-act="free" ${bl ? 'disabled' : ''}>${d.free ? '여유 있는 날 끄기' : '오늘은 여유 있는 날'}</button>
-                    <button class="btn btn-gray" data-act="learnPick">외울 답변 고르기</button>
-                    <button class="btn btn-gray" data-act="topics">주제 진도</button>
-                </div>
-                <p class="text-xs muted mt-3">답변 ${learnedA.length}/${ans.length}개로 돌발 질문 ${qs.filter(q => this.card(q.ans)).length}/${qs.length}개에 답할 수 있습니다. 만능 답변은 점검 때마다 그 답변을 쓰는 질문 중 하나가 나와서 첫 문장 바꾸기도 함께 연습됩니다.</p>
+                <div class="flex items-center gap-2 mb-1"><span class="font-bold">오늘 ${doneN} / ${total}</span>${this.bar(doneN, total)}</div>
+                ${this.GROUPS.map(([k, t, d]) => { const c = cnt[k] || 0, n = left[k]; if (!c && !n && k !== 'fresh') return '';
+                    return `<div class="rv-task ${n ? '' : 'done'}"><span class="n">${n || '✓'}</span><span><b>${t}</b><br><span class="text-xs muted">${k === 'fresh' && p.noNew && !n ? '시험 7일 전이라 쉼' : d}</span></span><span class="text-xs muted">${c ? c + '개 함' : ''}</span></div>`; }).join('')}
+                <p class="text-xs muted mt-2">언제 멈춰도 돼요. 끝낸 건 저장되고, 외우던 답변은 그 덩어리·단계부터 이어집니다. 한 개에 통암송 1~2분, 15초 점검 30초, 뼈대 15초, 외우기 한 단계 1분 안팎.</p>
             </div>
-            ${d.free && !bl ? this.plan(d) : ''}
-            ${d.learned.length && !d.free ? this.sameList(d) : ''}
-            <div class="card"><div class="font-bold mb-1">오늘 복습할 답변 (급한 순서)</div>
-                ${due.map(a => { const c = this.card(a), l = this.late(c); return this.row(a, `<span class="chip ${l > 0 ? 'chip-amber' : ''}">${l > 0 ? l + '일 밀림' : '오늘'}</span>`); }).join('') || '<p class="text-sm muted">오늘 남은 복습이 없습니다.</p>'}
-                ${bl ? `<p class="text-xs muted mt-2">이 밖에 ${bl}개는 내일로 넘어갑니다.</p>` : ''}
-                ${doneN ? `<div class="text-xs font-bold muted mt-3">오늘 점검한 답변</div>${Object.entries(d.done).map(([a, g]) => this.row(a, `<span class="chip ${g === 'good' ? 'chip-green' : 'chip-amber'}">${{ good: '기억남', hard: '헷갈림', again: '모름' }[g]} → ${this.whenText(this.card(a).due)}</span>`)).join('')}` : ''}
-            </div>
+            <button class="row-item" data-act="progress"><span class="num"><i class="fas fa-chart-simple"></i></span><span class="flex-1"><b>진도와 시험일</b><br><span class="text-xs muted">주제 순서, 외운 답변, 다음 시험 날짜, 콤보 순서 점검</span></span><i class="fas fa-chevron-right text-gray-300"></i></button>
         </div>`;
         UI.bind(el, {
-            check: b => { TTS.unlock(); location.hash = '#/review/check/' + b.dataset.m; },
-            learn: b => { location.hash = '#/review/learn/' + b.dataset.a; },
-            learnPick: () => { location.hash = '#/review/learn'; },
-            topics: () => { location.hash = '#/review/topics'; },
-            more: () => { const x = this.day(); x.extra += REVIEW.quick; this.saveDay(x); this.home(el); },
-            free: () => { const x = this.day(); x.free = !x.free; this.saveDay(x); this.home(el); }
+            go: () => { TTS.unlock(); location.hash = '#/review/run'; },
+            progress: () => { location.hash = '#/review/progress'; }
         });
-        const r = el.querySelector('#rvFreeN');
-        if (r) {
-            r.oninput = () => { el.querySelector('#rvFreeOut').textContent = r.value + '개'; };
-            r.onchange = () => { const x = this.day(); x.freeN = Number(r.value); this.saveDay(x); this.home(el); const r2 = el.querySelector('#rvFreeN'); if (r2) r2.focus(); };
-        }
     },
 
-    sameList(d) {
-        const label = x => {
-            if (x.step >= 2) return ['오늘 끝', 'chip-green'];
-            if (x.step === 1) return ['자기 전 점검 남음', 'chip-amber'];
-            const m = Math.ceil((x.at + 3600e3 - Date.now()) / 60000);
-            return [m > 0 ? `${m}분 뒤 재점검` : '지금 재점검', m > 0 ? '' : 'chip-amber'];
-        };
-        return `<div class="card"><div class="font-bold mb-1">같은 날 재점검</div>
-            <p class="text-xs muted mb-1">오늘 외운 답변을 1시간쯤 뒤에 한 번, 자기 전에 한 번 15초 점검합니다. 복습 날짜(내일)는 그대로입니다.</p>
-            ${d.learned.map(x => { const [t, c] = label(x); return this.row(x.a, `<span class="chip ${c}">${t}</span>`); }).join('')}</div>`;
-    },
-
-    plan(d) {
-        const pr = this.projection(d.freeN), pr0 = this.projection(0), cap = REVIEW.cap;
-        const tot = o => o[0] + o[1], mx = Math.max(cap + 3, ...pr.map(tot)), H = 110;
-        const over = pr.findIndex(o => tot(o) > cap);
-        const nw = this.nextNew(d.freeN), h1 = Math.ceil(d.freeN / 2);
-        const sameN = d.learned.filter(x => x.step < 2).length;
-        const btn = (act, label, extra = '', dis = false) => `<button class="btn btn-gray text-sm" data-act="${act}" ${extra} ${dis ? 'disabled' : ''}>${label}</button>`;
-        const blocks = [
-            ['아침', '복습 15초 점검', btn('check', '점검', 'data-m="due"', !this.dueToday().length)],
-            ['블록 1 · 40분', `새 답변 ${h1}개 (주제를 섞어서)`, nw.slice(0, h1).map(a => btn('learn', U.esc(a), `data-a="${U.esc(a)}"`)).join('')],
-            ['쉬기 · 10~15분', '휴대폰·영상 없이 산책이나 멍하니', ''],
-            ['블록 2 · 40분', `블록 1 답변 재점검 → 새 답변 ${d.freeN - h1}개`, btn('check', '재점검', 'data-m="same"', !sameN) + nw.slice(h1).map(a => btn('learn', U.esc(a), `data-a="${U.esc(a)}"`)).join('')],
-            ['쉬기', '위와 같음', ''],
-            ['블록 3 · 40분', '재점검 → 콤보 순서 모의 말하기 → 막힌 문장 고치기', btn('check', '콤보 점검', 'data-m="combo"')],
-            ['자기 전', '오늘 외운 답변 전부 15초 점검', btn('check', '재점검', 'data-m="same"', !sameN)]
-        ];
-        return `<div class="card"><div class="font-bold mb-2">여유 있는 날</div>
-            <label for="rvFreeN" class="text-sm">오늘 새로 외울 답변 <b id="rvFreeOut">${d.freeN}개</b></label>
-            <input type="range" id="rvFreeN" min="2" max="6" value="${d.freeN}" class="w-full" style="height:32px">
-            <div class="text-xs muted mt-1">앞으로 7일 복습량 (모두 '기억남'이라고 가정, 빨간 점선 = 하루 상한 ${cap}개)</div>
-            <div class="rv-proj">${pr.map((o, i) => `<div><span class="text-xs font-bold">${tot(o)}</span><div class="rv-pb" style="height:${Math.max(2, tot(o) / mx * H)}px"><i style="height:${tot(o) ? o[1] / tot(o) * 100 : 0}%"></i></div><span class="text-xs muted rv-pl">${i === 0 ? '내일' : (i + 1) + '일 뒤'}</span></div>`).join('')}<b class="rv-cap" style="bottom:${22 + cap / mx * H}px"></b></div>
-            <div class="flex flex-wrap gap-3 text-xs muted mb-2"><span><i class="rv-sw" style="background:#93c5fd"></i>원래 잡힌 복습</span><span><i class="rv-sw" style="background:#db2777"></i>오늘 새 답변 때문에 늘어나는 복습</span></div>
-            <p class="text-sm">${over >= 0 ? `<b>${over + 1}일 뒤에 상한을 넘습니다.</b> 그 주에 바쁜 날이 있으면 새 답변을 줄이세요.` : `새 답변 ${d.freeN}개를 넣어도 7일 동안 하루 상한 안에 들어옵니다.`} 새 답변 하나는 1·3·7일 뒤 복습으로 돌아옵니다. (넣지 않으면 7일 합계 ${pr0.reduce((s, o) => s + tot(o), 0)}개, 넣으면 ${pr.reduce((s, o) => s + tot(o), 0)}개)</p>
-            <div class="text-xs font-bold muted mt-3 mb-1">블록 순서</div>
-            <div class="space-y-1">${blocks.map(([t, desc, b]) => `<div class="rv-blk"><b>${t}</b><span>${desc}</span><span class="flex flex-wrap gap-1">${b}</span></div>`).join('')}</div>
-            ${d.learned.length ? `<div class="mt-3">${this.sameList(d).replace(/^<div class="card">/, '<div>')}` : ''}
+    // ---------------- 진도 ----------------
+    progress(el) {
+        UI.title('돌발 진도', true);
+        const S = this.S(), C = S.cards, all = this.answers(), got = all.filter(a => C[a]), qs = this.questions(), dx = this.dToExam();
+        const W = all.reduce((n, a) => n + this.words(a), 0), w = got.reduce((n, a) => n + this.words(a), 0);
+        const ts = this.roadTopics(), nowT = ts.find(t => this.ansIn(t).some(a => !C[a])), fr = this.frames();
+        const comboN = this.comboPool().length;
+        el.innerHTML = `<div class="wrap space-y-3">
+            <div class="card"><div class="grid grid-cols-2 gap-2 text-center">
+                <div class="rv-stat"><div class="text-2xl font-bold">${got.length}/${all.length}</div><div class="text-xs muted">외운 답변 (굳은 것 ${got.filter(a => C[a].st >= 3 && C[a].lv >= 1).length})</div></div>
+                <div class="rv-stat"><div class="text-2xl font-bold">${W ? Math.round(w / W * 100) : 0}%</div><div class="text-xs muted">${w.toLocaleString()} / ${W.toLocaleString()}단어</div></div>
+                <div class="rv-stat"><div class="text-2xl font-bold">${qs.filter(q => C[q.ans]).length}/${qs.length}</div><div class="text-xs muted">답할 수 있는 질문</div></div>
+                <div class="rv-stat"><div class="text-2xl font-bold">${fr.filter(f => S.frames[f.id]).length}/${fr.length}</div><div class="text-xs muted">시작한 뼈대 문장</div></div></div></div>
+            <div class="card"><div class="field"><label for="rvExam">다음 시험</label><input type="date" id="rvExam" value="${U.esc(S.exam || '')}"></div>
+                <p class="text-xs muted mt-2">${dx === null ? '날짜를 정하면 7일 전부터 새 답변을 쉬고, 3일 전부터 전체 통암송을 냅니다.' : dx < 0 ? '지난 날짜예요.' : `D-${dx} · ${dx <= 3 ? '전체 통암송 기간' : dx <= 7 ? '새 답변 쉬는 기간' : '평소대로'}`}</p></div>
+            <div class="card"><div class="font-bold">주제 순서</div><p class="text-xs muted mb-2">새로 외울 단어가 적은 주제부터. 새 답변은 이 순서로 나옵니다.</p>
+                ${ts.map((t, i) => { const L = this.ansIn(t), g = L.filter(a => C[a]).length; return `<div class="rv-road ${t === nowT ? 'now' : ''}"><span class="muted text-xs">${i + 1}</span><span>${U.esc(t.name)}</span><span class="bar"><span style="width:${L.length ? g / L.length * 100 : 0}%"></span></span><span class="text-xs muted text-right">${g}/${L.length}</span></div>`; }).join('')}</div>
+            <div class="card"><div class="font-bold">콤보 순서 점검</div>
+                <p class="text-xs muted mb-2">답변을 다 외운 콤보 3개를 시험처럼 이어서 15초 점검합니다. 연습만 하고 복습 날짜는 바꾸지 않아요. 지금 할 수 있는 콤보 ${comboN}개.</p>
+                <button class="btn btn-soft" data-act="combo" ${comboN ? '' : 'disabled'}><i class="fas fa-route"></i> 콤보 순서로 점검</button></div>
         </div>`;
+        el.querySelector('#rvExam').onchange = e => { S.exam = e.target.value; this.save(); this.progress(el); };
+        UI.bind(el, { combo: () => { TTS.unlock(); location.hash = '#/review/combo'; } });
+    },
+    comboPool() {
+        const pool = [];
+        Data.topics('공통형').forEach(t => t.combos.forEach(c => {
+            const qs = c.map(n => this.questions().find(q => q.t === t && q.n === n));
+            if (qs.every(q => q && this.card(q.ans))) pool.push({ t, qs });
+        }));
+        return pool;
     },
 
-    // ---------------- 15초 점검 ----------------
-    startItems(mode) {
-        const d = this.day();
-        if (mode === 'combo') {
-            const pool = [];
-            Data.topics('공통형').forEach(t => t.combos.forEach(c => {
-                const qs = c.map(n => this.questions().find(q => q.t === t && q.n === n));
-                if (qs.every(q => q && this.card(q.ans))) pool.push({ t, qs });
-            }));
-            return U.shuffle(pool).slice(0, 3).flatMap((p, pi) => p.qs.map((q, i) => ({ q, label: `${p.t.name} 콤보 ${pi + 1} · ${i + 1}/${p.qs.length}번째` })));
-        }
-        const src = mode === 'same' ? d.learned.filter(x => x.step < 2).map(x => x.a) : this.dueToday();
-        const list = mode === 'quick' ? src.slice(0, REVIEW.quick) : mode === 'same' ? src : U.shuffle(src);
-        return list.map(a => ({ q: U.pick(this.qOf(a)) })).filter(x => x.q);
+    // ---------------- 실행 공통 ----------------
+    aloud() { return Settings.v.mute ? '속으로(입 모양으로)' : '소리 내'; },
+    muteNote() { return Settings.v.mute ? '<p class="mute-note mb-2"><i class="fas fa-volume-xmark"></i> 무음 모드: 소리는 나오지 않아요. 입 모양이나 속으로 말하고, 판정은 평소처럼 해요.</p>' : ''; },
+    // 실행 화면 한 장: 위에 그만·오늘 진행, 아래 카드
+    frame_(inner, kind) {
+        const el = this.el, { doneN, total } = this.counts();
+        UI.sayMap.clear();
+        UI.title(kind, true);
+        el.innerHTML = `<div class="wrap space-y-3">
+            <div class="flex items-center gap-2"><button class="btn btn-gray text-sm" data-act="stop">그만</button>${this.bar(doneN, total)}<span class="text-xs muted">오늘 ${doneN} / ${total}</span></div>
+            <div class="card" id="rvCard">${this.muteNote()}${inner}</div></div>`;
+        el.scrollTop = 0; UI.el.scrollTop = 0;
+    },
+    $(id) { return this.el.querySelector('#' + id); },
+    hearBtn(text, cls = 'btn btn-gray flex-1') { return `<button class="${cls} snd" ${UI.say(text)}><i class="fas fa-volume-high"></i> 듣기</button>`; },
+    qHead(q) {
+        return `<div class="flex justify-between items-center gap-2 text-xs muted"><span>${U.esc(q.t.name)} · ${U.esc(q.n)}</span>${U.typeChip(q.type)}</div>
+            <div class="flex gap-2 items-start mt-1"><button class="icon-btn flex-shrink-0 snd" ${UI.say(q.q)} aria-label="질문 듣기"><i class="fas fa-volume-high"></i></button><p class="font-medium">${U.esc(q.q)}</p></div>
+            <p class="text-xs muted">${U.esc(q.ko)}</p>`;
+    },
+    autoAsk(q) { if (Settings.v.autoQuestion) TTS.play(q.q, 'once'); },
+    pickList(s, hint) {
+        return `<ul class="rv-sents" id="rvSs">${s.map((x, i) => `<li class="pick" data-i="${i + 1}"><span class="sentence-num">${U.circled(i + 1)}</span><span>${U.esc(x[0])}</span></li>`).join('')}</ul><p class="text-xs muted">${hint}</p>`;
+    },
+    bindPick(picked) {
+        this.$('rvSs').onclick = e => {
+            const li = e.target.closest('li'); if (!li) return;
+            const i = +li.dataset.i; picked.has(i) ? picked.delete(i) : picked.add(i); li.classList.toggle('on');
+            this.$('rvOk').disabled = !!picked.size; this.$('rvNg').disabled = !picked.size;
+        };
+    },
+    on(id, fn) { const b = this.$(id); if (b) b.onclick = fn; },
+
+    run(el) {
+        this.el = el; this.cur = null;
+        const started = Date.now(), n0 = this.counts().doneN;
+        UI.bind(el, { stop: () => { location.hash = '#/review'; } });
+        UI.onTeardown(() => {
+            clearInterval(this.timer); this.cur = null;
+            const n = this.counts().doneN - n0;
+            if (n > 0) DB.put('sessions', { date: U.today(), startedAt: started, mode: 'review', minutes: Math.round((Date.now() - started) / 6000) / 10, count: n }).catch(() => {});
+        });
+        this.step();
+    },
+    step() {
+        clearInterval(this.timer);
+        const Q = this.queue(this.plan());
+        if (!Q.length) { this.cur = null; this.home(this.el); return; }
+        const it = this.cur = Q[0];
+        ({ full: () => this.full(it.x, it.k), sweep: () => this.full(it.x, it.k), night: () => this.full(it.x, it.k), check: () => this.check(it.x), frames: () => this.frame(it.x), fresh: () => this.learn(it.x) })[it.k]();
+    },
+    next() {
+        clearInterval(this.timer); TTS.stop(false);
+        const S = this.S();
+        if (this.cur) { S.day.cnt[this.cur.k] = (S.day.cnt[this.cur.k] || 0) + 1; this.save(); }
+        this.cur = null; this.step();
     },
 
-    check(el, mode) {
-        const names = { due: '오늘 복습', quick: '5분 점검', combo: '콤보 순서', same: '같은 날 재점검' };
-        UI.title('15초 점검 · ' + (names[mode] || ''), true);
-        const items = this.startItems(mode);
-        if (!items.length) {
-            el.innerHTML = `<div class="wrap"><div class="card"><p class="mb-3">${mode === 'combo' ? '답변을 다 외운 콤보가 아직 없습니다.' : mode === 'same' ? '오늘 새로 외운 답변이 없거나 재점검을 다 했습니다.' : '오늘 점검할 답변이 남아 있지 않습니다.'}</p><button class="btn btn-primary" data-act="home">돌아가기</button></div></div>`;
-            UI.bind(el, { home: () => { location.hash = '#/review'; } });
-            return;
-        }
-        UI.busy = true;
-        const started = Date.now(), res = {};
-        let i = 0, left = 15, shown = false, timer = null;
-        const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
-        UI.onTeardown(stop);
+    // 통암송: 질문 → 통으로 말하기 → 답 보기 → 첫 시도로 판정 (막히면 그 덩어리만 다시, 내일 다시 통암송)
+    full(a, k) {
+        const q = U.pick(this.qOf(a)), c = this.card(a), picked = new Set();
+        const kind = k === 'night' ? '자기 전 한 번 더' : k === 'sweep' ? '시험 전 통암송' : `통암송 · ${c.st + 1}회째 (${this.FULL_DAYS[c.st] || 7}일차)`;
+        this.frame_(`${this.qHead(q)}<p class="text-sm mt-3">처음부터 끝까지 <b>통으로</b> 말한 다음 답을 여세요. 판정은 첫 시도로만 합니다.</p>
+            <button class="btn btn-primary w-full mt-3" id="rvOpen">말했어요, 답 보기</button>`, kind);
+        this.autoAsk(q);
+        this.on('rvOpen', () => {
+            TTS.stop(false);
+            this.frame_(`${this.qHead(q)}${this.pickList(this.sents(a, q), '막힌 문장이 있으면 눌러서 표시하세요.' + (c.stuck && c.stuck.length ? ` 지난번 막힌 문장: ${c.stuck.map(U.circled).join(' ')}` : ''))}
+                <div class="grid grid-cols-2 gap-2 mt-2"><button class="btn btn-green" id="rvOk">틀림없이 했어요</button><button class="btn btn-red" id="rvNg" disabled>막힌 문장 다시</button></div>`, kind);
+            this.bindPick(picked);
+            this.on('rvOk', () => { this.grade(a, k, true, []); this.next(); });
+            this.on('rvNg', () => { const st = [...picked].sort((x, y) => x - y); this.grade(a, k, false, st); this.relearn(a, q, st, () => this.next(), kind); });
+        });
+    },
+    grade(a, k, ok, stuck) {
+        const c = this.card(a), t = U.today();
+        c.hist = [...(c.hist || []), { d: t, k, ok }].slice(-20); c.stuck = stuck;
+        if (k === 'night') { c.night = t; return this.save(); }
+        if (k === 'sweep') { c.sweep = t; return this.save(); }
+        if (!ok) { c.due = U.today(1); return this.save(); }
+        if (c.st < 3) {
+            c.st++;
+            c.due = c.st < 3 ? this.add(c.learn, this.FULL_DAYS[c.st]) : U.today(this.CHECK_IV[0]);
+            if (c.due <= t) c.due = U.today(1);
+            if (c.st >= 3) c.lv = 0;
+        } else c.due = U.today(this.CHECK_IV[c.lv]);   // 15초에서 '모름'으로 돌아온 통암송
+        this.save();
+    },
+
+    // 덩어리: 3문장씩, 끝에 1문장만 남으면 앞 덩어리에 붙임
+    chunks(n) { const out = []; for (let i = 0; i < n; i += 3) out.push([...Array(Math.min(3, n - i)).keys()].map(j => i + j)); if (out.length > 1 && out[out.length - 1].length === 1) out[out.length - 2].push(...out.pop()); return out; },
+    initials(s) { return s.replace(/\p{L}[\p{L}'’]*/gu, w => w[0] + '_'.repeat(Math.min(w.length - 1, 5))); },
+    cue(x, lv) {
+        if (lv === 0) return U.esc(x[0]);
+        if (lv === 1) return x[1].length ? x[1].map(k => `<span class="chip chip-blue" style="margin:2px">${U.esc(k)}</span>`).join(' … ') : `<span class="chip chip-blue">${U.esc(x[0].split(/\s+/).slice(0, 3).join(' '))}</span> …`;
+        if (lv === 2) return `<span class="rv-ini">${U.esc(this.initials(x[0]))}</span>`;
+        return '<span class="missing">— 단서 없이 —</span>';
+    },
+    lvName(lv) { return [`전체 보고 ${this.aloud()} 읽기 (두 번)`, '키워드만 보고 말하기', '첫 글자만 보고 말하기', '단서 없이 말하기'][lv]; },
+    // 덩어리 하나를 단서 줄이며 (from 단계부터). onLv 는 단계마다 불려서 이어 하기 자리를 저장
+    drill(a, q, idx, sub, kind, done, from = 0, onLv) {
+        const s = this.sents(a, q); let lv = from;
         const draw = () => {
-            UI.sayMap.clear();
-            if (i >= items.length) return done();
-            const it = items[i], q = it.q, a = q.ans, c = this.card(a) || { level: 0 };
-            const info = Kw.forScript(q.script);
-            const stuck = c.stuck || [];
-            const skel = info.sents.slice(1).map((x, k) => `<span class="chip ${stuck.includes(k + 2) ? 'chip-amber' : 'chip-blue'}" style="margin:2px">${U.circled(k + 2)} ${U.esc(x.kws[0] || '…')}</span>`).join('');
-            const nextLv = mode === 'same' ? 0 : this.nextLevel(Object.assign({ level: 0 }, c));
-            const held = c.last ? U.daysBetween(c.last, U.today()) : 0;
-            el.innerHTML = `<div class="wrap space-y-3">
-                <div class="bar"><span style="width:${Math.round(i / items.length * 100)}%"></span></div>
-                <div class="card">
-                    <div class="flex justify-between items-center gap-2 text-xs muted"><span>${i + 1}/${items.length} · ${U.esc(it.label || q.t.name)} · ${U.esc(q.n)} ${U.typeChip(q.type)}</span>${this.dots(c.level || 0)}</div>
-                    <div class="flex gap-3 items-start mt-3">
-                        <p class="flex-1 font-medium">${U.esc(q.q)}</p>
-                        <div class="text-center" style="min-width:72px"><div class="timer ${left <= 5 ? 'over' : 'under'}" id="rvSec">${left}</div><div class="text-xs muted">초</div></div>
-                    </div>
-                    <div class="flex flex-wrap gap-2 mt-2">
-                        <button class="btn btn-gray text-sm" ${UI.say(q.q)}><i class="fas fa-volume-high"></i> 질문 듣기</button>
-                        <button class="btn btn-primary text-sm" data-act="start">${timer ? '다시 시작' : '15초 시작'}</button>
-                        <button class="btn btn-gray text-sm" data-act="show">답 보기</button>
-                    </div>
-                    ${shown ? `<div class="reveal mt-3">
-                        <div class="text-xs muted">답변 ${U.esc(a)} · ${U.esc(q.script.title)} ${this.manChip(a)}</div>
-                        <div class="text-xs muted mt-2">첫 문장${q.own ? '' : ' (이 질문용으로 바뀐 문장)'}</div>
-                        <p class="sentence" ${UI.say(q.first, '')}>${U.esc(q.first)}</p>
-                        <div class="text-xs muted">본문 뼈대 (문장마다 첫 키워드${stuck.length ? ', 주황 = 지난번 막힌 문장' : ''})</div>
-                        <div>${skel || '<span class="missing">문장 키워드 없음</span>'}</div>
-                        <button class="btn btn-soft text-sm mt-2" ${UI.say(U.sentences(q.script.answer).slice(1).join(' '), 'fas fa-play')}><i class="fas fa-play"></i> 본문 듣기</button>
-                    </div>
-                    <div class="grid grid-cols-3 gap-2 mt-3"><button class="btn btn-green" data-act="g" data-g="good">기억남</button><button class="btn btn-soft" data-act="g" data-g="hard">헷갈림</button><button class="btn btn-gray" data-act="g" data-g="again">모름</button></div>
-                    <p class="text-xs muted mt-2">${mode === 'same' ? '같은 날 재점검: 기억남이면 다음 재점검으로, 모름이면 다시 익히기. 복습 날짜(내일)는 그대로입니다.' : `기억남: 다음 ${this.whenText(U.today(REVIEW.intervals[nextLv]))}${held > REVIEW.intervals[c.level || 0] && c.last ? ` (${held}일 만에 꺼냈으니 한 단계 더 올림)` : ''} · 헷갈림: 내일 · 모름: 오늘 다시 익히기`}</p>`
-                    : '<p class="text-xs muted mt-3">시작을 누르고 첫 문장과 이야기 순서를 소리 내 말하세요. 15초가 지나면 답이 열립니다.</p>'}
-                </div></div>`;
+            if (onLv) onLv(lv);
+            this.frame_(`<div class="rv-levels mb-2">${[0, 1, 2, 3].map(i => `<span class="${i <= lv ? 'on' : ''}"></span>`).join('')}</div>
+                <div class="text-xs muted">${U.esc(sub)}</div><div class="font-bold text-lg">${this.lvName(lv)}</div>
+                <ul class="rv-sents answer-text">${idx.map(i => `<li><span class="sentence-num">${U.circled(i + 1)}</span><span class="rv-cue">${this.cue(s[i], lv)}</span></li>`).join('')}</ul>
+                <div class="flex gap-2">${this.hearBtn(idx.map(i => s[i][0]).join(' '))}${lv ? '<button class="btn btn-gray flex-1" id="rvPeek">잠깐 보기</button>' : ''}</div>
+                <button class="btn btn-primary w-full mt-2" id="rvNx">${lv < 3 ? '다음 단계' : '이 덩어리 끝'}</button>`, kind);
+            this.on('rvPeek', () => { this.el.querySelectorAll('.rv-cue').forEach((e, j) => { e.textContent = s[idx[j]][0]; }); this.$('rvPeek').disabled = true; });
+            this.on('rvNx', () => { TTS.stop(false); if (lv < 3) { lv++; draw(); } else done(); });
         };
-        const done = async () => {
-            stop(); UI.busy = false;
-            const ids = Object.keys(res);
-            await DB.put('sessions', { date: U.today(), startedAt: started, mode: 'review', minutes: Math.round((Date.now() - started) / 6000) / 10, count: items.length });
-            el.innerHTML = `<div class="wrap"><div class="card">
-                <div class="font-bold text-lg mb-2">점검 끝 · 질문 ${items.length}개</div>
-                <div class="grid grid-cols-3 gap-2 text-center mb-3">${[['기억남', 'good'], ['헷갈림', 'hard'], ['모름', 'again']].map(([t, g]) => `<div class="rv-stat"><div class="text-2xl font-bold">${ids.filter(k => res[k] === g).length}</div><div class="text-xs muted">${t}</div></div>`).join('')}</div>
-                ${ids.map(a => this.row(a, `${mode === 'same' ? '' : `<span class="chip">${this.whenText(this.card(a).due)}</span>`}${res[a] === 'again' ? `<button class="btn btn-red text-sm" data-act="learn" data-a="${U.esc(a)}">다시 익히기</button>` : ''}`)).join('')}
-                <p class="text-xs muted mt-2">걸린 시간 약 ${Math.max(1, Math.round((Date.now() - started) / 60000))}분. 전체 40초 말하기는 '모름'이 나온 답변만 합니다.</p>
-                <button class="btn btn-primary mt-3" data-act="home">복습 화면으로</button></div></div>`;
+        draw();
+    },
+    // 막힌 문장이 든 덩어리만 첫 글자 단계부터 다시
+    relearn(a, q, stuck, done, kind) {
+        const cs = this.chunks(this.sents(a, q).length).filter(c => c.some(i => stuck.includes(i + 1)));
+        let j = 0;
+        const go = () => j < cs.length ? this.drill(a, q, cs[j], `막힌 덩어리 다시 ${j + 1}/${cs.length} · 내일 다시 통암송`, kind, () => { j++; go(); }, 2) : done();
+        go();
+    },
+
+    // 새 답변 외우기: 덩어리마다 단서 줄이기 → 질문 듣고 통으로 1회
+    // 단계를 넘길 때마다 part 에 저장해서, 중간에 멈추면 다음에 그 덩어리·단계부터 이어집니다
+    learn(a) {
+        const S = this.S(), qs = this.qOf(a), q = qs.find(x => x.own) || qs[0], n = this.base(a).length, cs = this.chunks(n);
+        const kind = `새 답변 · ${a}`, P = S.part && S.part.a === a ? S.part : null, picked = new Set();
+        const setP = o => { S.part = { a, ...o }; this.save(); };
+        const intro = () => {
+            this.frame_(`<div class="font-bold">${U.esc(a)} ${U.esc(this.title(a))}</div>${this.qHead(q)}<p class="text-xs muted">${n}문장 · ${this.words(a)}단어${qs.length > 1 ? ` · 이 답변으로 답하는 질문 ${qs.length}개` : ''}</p>
+                <p class="text-sm mt-3">${cs.length}덩어리로 나눠 외웁니다. 덩어리마다 전체 → 키워드 → 첫 글자 → 단서 없이. 마지막에 질문을 듣고 통으로 한 번 말하면 끝이에요. 중간에 멈춰도 그 단계부터 이어집니다.</p>
+                <button class="btn btn-primary w-full mt-3" id="rvGo2">외우기 시작</button>`, kind);
+            this.on('rvGo2', () => runChunk(0, 0));
         };
-        UI.bind(el, {
-            start: () => {
-                stop(); left = 15; shown = false;
-                if (Settings.v.autoQuestion) TTS.play(items[i].q.q, 'once');
-                timer = setInterval(() => { left--; const e = el.querySelector('#rvSec'); if (e) { e.textContent = left; e.className = 'timer ' + (left <= 5 ? 'over' : 'under'); } if (left <= 0) { stop(); shown = true; draw(); } }, 1000);
-                draw();
-            },
-            show: () => { stop(); shown = true; draw(); },
-            g: async b => {
-                const g = b.dataset.g, a = items[i].q.ans;
-                stop(); TTS.stop(false);
-                if (mode === 'same') {
-                    const d = this.day(), x = d.learned.find(y => y.a === a);
-                    if (x) { x.step = g === 'again' ? 0 : x.step + 1; if (g === 'again') x.at = Date.now(); this.saveDay(d); }
-                } else {
-                    await this.grade(a, g);
-                    const d = this.day(); d.done[a] = g; this.saveDay(d);
-                }
-                if (!res[a] || g !== 'good') res[a] = g;
-                i++; left = 15; shown = false; draw();
-            },
-            learn: b => { location.hash = '#/review/learn/' + b.dataset.a; },
-            home: () => { location.hash = '#/review'; }
-        });
+        const runChunk = (j, lv) => j >= cs.length ? whole() : this.drill(a, q, cs[j], `${a} · 덩어리 ${j + 1}/${cs.length}`, kind, () => runChunk(j + 1, 0), lv, l => setP({ ph: 'c', j, lv: l }));
+        const runFix = (fx, j, lv) => j >= fx.length ? whole() : this.drill(a, q, cs[fx[j]], `막힌 덩어리 다시 ${j + 1}/${fx.length}`, kind, () => runFix(fx, j + 1, 2), lv, l => setP({ ph: 'f', fx, j, lv: l }));
+        const whole = () => {
+            setP({ ph: 'w' });
+            this.frame_(`<div class="font-bold text-lg">질문을 듣고 통으로</div>${this.qHead(q)}<p class="text-sm mt-2">단서 없이 처음부터 끝까지. 말한 다음 확인하세요.</p>
+                <button class="btn btn-primary w-full mt-3" id="rvOpen">말했어요, 확인</button>`, kind);
+            this.autoAsk(q);
+            this.on('rvOpen', () => {
+                TTS.stop(false); picked.clear();
+                this.frame_(`${this.pickList(this.sents(a, q), '막힌 문장을 누르면 그 덩어리만 다시 하고 한 번 더 통으로 말합니다.')}
+                    <div class="grid grid-cols-2 gap-2 mt-2"><button class="btn btn-green" id="rvOk">틀림없이 했어요</button><button class="btn btn-red" id="rvNg" disabled>막힌 곳 다시</button></div>`, kind);
+                this.bindPick(picked);
+                this.on('rvOk', finishLearn);
+                this.on('rvNg', () => runFix(cs.map((c, ci) => c.some(i => picked.has(i + 1)) ? ci : -1).filter(ci => ci >= 0), 0, 2));
+            });
+        };
+        const finishLearn = () => {
+            const t = U.today();
+            S.cards[a] = { learn: t, st: 0, lv: 0, due: U.today(this.FULL_DAYS[0]), stuck: [], hist: [{ d: t, k: 'learn', ok: true }] };
+            S.part = null; this.save();
+            const others = qs.filter(x => x !== q);
+            this.frame_(`<div class="text-center"><div class="text-4xl font-bold text-green-600">✓</div><div class="font-bold text-lg">${U.esc(a)} 외웠어요</div>
+                <p class="text-sm muted">자기 전에 한 번 더, 그다음은 ${this.md(U.today(2))} 통암송이에요.</p></div>
+                ${others.length ? `<div class="reveal mt-3"><b>이 답변으로 답하는 질문 ${qs.length}개</b><p class="text-xs muted">본문은 같고 첫 문장만 바뀝니다. 통암송과 15초 점검에서 섞여 나와요.</p>
+                    ${others.map(x => `<p class="text-sm mt-2"><span class="muted text-xs">${U.esc(x.t.name)} · ${U.esc(x.n)}</span><br>${U.esc(x.own ? '(첫 문장 그대로)' : x.first)}</p>`).join('')}</div>` : ''}
+                <button class="btn btn-primary w-full mt-3" id="rvNx">다음</button>`, kind);
+            this.on('rvNx', () => this.next());
+        };
+        if (!P) intro(); else if (P.ph === 'c') runChunk(P.j, P.lv); else if (P.ph === 'f') runFix(P.fx, P.j, P.lv); else whole();
+    },
+
+    // 15초 점검: 질문 → 15초 동안 첫 문장 + 이야기 순서 → 답 보기 → 기억남·헷갈림·모름
+    // grade 가 없으면 연습만 (콤보 순서 점검)
+    check(a, opt = {}) {
+        const q = opt.q || U.pick(this.qOf(a)), s = this.sents(a, q), c = this.card(a), kind = opt.kind || '15초 점검';
+        let left = 15;
+        this.frame_(`${opt.label ? `<div class="text-xs font-bold text-blue-700 mb-1">${U.esc(opt.label)}</div>` : ''}${this.qHead(q)}
+            <div class="timer under text-center mt-3" id="rvTm">15</div><p class="text-sm text-center muted">첫 문장과 이야기 순서만 ${this.aloud()} 말하세요.</p>
+            <button class="btn btn-primary w-full mt-3" id="rvOpen">답 보기</button>`, kind);
+        this.autoAsk(q);
+        const reveal = () => {
+            clearInterval(this.timer); TTS.stop(false);
+            const nx = this.CHECK_IV[Math.min((c.lv || 0) + 1, this.CHECK_IV.length - 1)];
+            this.frame_(`${opt.label ? `<div class="text-xs font-bold text-blue-700 mb-1">${U.esc(opt.label)}</div>` : ''}${this.qHead(q)}
+                <div class="reveal mt-3"><div class="text-xs muted">답변 ${U.esc(a)} · 첫 문장${q.own ? '' : ' (이 질문용)'}</div><p class="font-medium">${U.esc(s[0][0])}</p>
+                <div class="text-xs muted mt-2">이야기 순서${c.stuck && c.stuck.length ? ' (빨강 = 지난번 막힌 문장)' : ''}</div>
+                <ul class="rv-sents">${s.slice(1).map((x, i) => `<li class="${c.stuck && c.stuck.includes(i + 2) ? 'on' : ''}"><span class="sentence-num">${U.circled(i + 2)}</span><span>${this.cue(x, 1)}</span></li>`).join('')}</ul>
+                ${this.hearBtn(s.map(x => x[0]).join(' '), 'btn btn-soft text-sm')}</div>
+                ${opt.practice ? '<button class="btn btn-primary w-full mt-3" id="rvNx">다음</button>'
+                : `<div class="grid grid-cols-3 gap-2 mt-3"><button class="btn btn-green" data-g="good">기억남</button><button class="btn btn-soft" data-g="hard">헷갈림</button><button class="btn btn-gray" data-g="again">모름</button></div>
+                <p class="text-xs muted mt-2">기억남: ${nx}일 뒤 · 헷갈림: 2일 뒤 · 모름: 내일 통암송으로</p>`}`, kind);
+            if (opt.practice) return this.on('rvNx', opt.done);
+            this.el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => {
+                const t = U.today(), g = b.dataset.g;
+                if (g === 'good') { c.lv = Math.min((c.lv || 0) + 1, this.CHECK_IV.length - 1); c.due = U.today(this.CHECK_IV[c.lv]); }
+                else if (g === 'hard') c.due = U.today(2);
+                else { c.st = 2; c.due = U.today(1); }   // 모름: 내일 통암송으로
+                c.hist = [...(c.hist || []), { d: t, k: 'check', g }].slice(-20); this.save(); this.next();
+            });
+        };
+        this.on('rvOpen', reveal);
+        clearInterval(this.timer);
+        this.timer = setInterval(() => { left--; const e = this.$('rvTm'); if (e) { e.textContent = left; e.className = 'timer text-center mt-3 ' + (left <= 5 ? 'over' : 'under'); } if (left <= 0) reveal(); }, 1000);
+    },
+
+    // 뼈대: 뜻 → (첫 글자) → 영어 → 기억남·헷갈림·모름
+    frame(f) {
+        let h = 0;
+        const mark = s => U.esc(s).replace(/\[([^\]]*)\]/g, '<span class="rv-slot">$1</span>'), plain = f.en.replace(/[[\]]/g, '');
+        const draw = () => {
+            this.frame_(`<div class="text-xs muted">${U.esc(f.type)} · ${U.esc(f.label)}</div><div class="text-xl font-bold mt-1 wrap-text">${U.esc(f.ko)}</div>
+                ${h >= 1 ? `<p class="rv-ini mt-3">${U.esc(this.initials(f.en))}</p>` : ''}
+                ${h >= 2 ? `<p class="text-lg font-medium mt-3">${mark(f.en)}</p>${f.ex ? `<p class="text-xs muted mt-1">예: ${U.esc(f.ex)}</p>` : ''}
+                    <div class="grid grid-cols-3 gap-2 mt-3"><button class="btn btn-green" data-g="good">기억남</button><button class="btn btn-soft" data-g="hard">헷갈림</button><button class="btn btn-gray" data-g="again">모름</button></div>
+                    <div class="mt-2">${this.hearBtn(plain, 'btn btn-gray text-sm')}</div>`
+                : `<div class="grid grid-cols-2 gap-2 mt-3">${h ? '<span></span>' : '<button class="btn btn-gray" id="rvHint">첫 글자</button>'}<button class="btn btn-primary" id="rvShow">영어 보기</button></div>`}`, '뼈대 문장');
+            this.on('rvHint', () => { h = 1; draw(); });
+            this.on('rvShow', () => { h = 2; draw(); });
+            this.el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => {
+                const S = this.S(), t = U.today(), c = S.frames[f.id] || { lv: -1, start: t }, g = b.dataset.g;
+                if (g === 'good') { c.lv = Math.min(c.lv + 1, this.FRAME_IV.length - 1); c.due = U.today(this.FRAME_IV[c.lv]); }
+                else { c.lv = g === 'hard' ? Math.max(c.lv, 0) : 0; c.due = U.today(1); }
+                S.frames[f.id] = c; this.save(); this.next();
+            });
+        };
         draw();
     },
 
-    // ---------------- 외우기 ----------------
-    chunks(n) { const o = []; let i = 0; while (i < n) { const k = n - i <= 4 ? n - i : 3; o.push([i, i + k]); i += k; } return o; },
-    firstLetters(s) { return s.replace(/\b([A-Za-z])([A-Za-z']*)/g, (m, a, b) => a + b.replace(/[A-Za-z]/g, '_')); },
-
-    pick(el, topicName) {
-        UI.title('외울 답변 고르기', true);
-        const ts = Data.topics('공통형');
-        const t = Data.topic(topicName || AnsReview.lastTopic) || ts[0];
-        AnsReview.lastTopic = t.name;
-        el.innerHTML = `<div class="wrap space-y-3"><div class="card">
-            <p class="text-sm muted mb-2">3~4문장 덩어리로 나눠 섀도잉 → 단서 줄이며 말하기 → 덩어리 끝에서 이어 말하기 → 40초로 한 번에 순서로 안내합니다. 만능 답변은 마지막에 질문별 첫 문장 바꾸기가 붙습니다.</p>
-            <div class="field mb-2"><select id="rvTopic">${ts.map(x => `<option ${x === t ? 'selected' : ''}>${U.esc(x.name)}</option>`).join('')}</select></div>
-            ${this.ansIn(t).map(a => {
-                const s = Data.byKey.get(a), n = U.sentences(s.answer).length, qs = this.qOf(a);
-                return this.row(a, `<button class="btn ${this.card(a) ? 'btn-gray' : 'btn-primary'} text-sm" data-act="learn" data-a="${U.esc(a)}">${this.card(a) ? '다시 익히기' : '외우기'}</button>`)
-                    .replace('</div></div>', `</div><div class="text-xs muted">${n}문장 · ${this.chunks(n).map(([p, q]) => `${p + 1}~${q}`).join(' / ')} · ${qs.map(q => U.esc(q.t === t ? q.n : q.t.name + ' ' + q.n)).join(' · ')}</div></div>`);
-            }).join('')}
-        </div></div>`;
-        el.querySelector('#rvTopic').onchange = e => { AnsReview.lastTopic = e.target.value; this.pick(el, e.target.value); };
-        UI.bind(el, { learn: b => { location.hash = '#/review/learn/' + b.dataset.a; } });
-    },
-
-    learn(el, a) {
-        const s = Data.byKey.get(a);
-        if (!s || !this.qOf(a).length) { el.innerHTML = '<div class="wrap"><p class="missing">돌발 질문에 쓰는 답변이 아닙니다</p></div>'; return; }
-        UI.title(`${a} 외우기`, true);
-        UI.busy = true;
-        const sents = U.sentences(s.answer), kws = Kw.forScript(s).sents.map(x => x.kws);
-        const ch = this.chunks(sents.length), qs = this.qOf(a);
-        const swapList = qs.filter(q => !q.own || q.first !== sents[0]);
-        const swap = qs.length > 1;
-        const st = { ci: 0, si: 0, phase: 'shadow', sh: 0, cue: 0, stuck: new Set(), sec: 0, qi: 0, qcue: 0, rec: false };
-        let timer = null;
-        const stopT = () => { if (timer) { clearInterval(timer); timer = null; } };
-        UI.onTeardown(stopT);
-        const names = ['섀도잉', '단서 줄이며 말하기', '이어 말하기', '40초', ...(swap ? ['첫 문장 바꾸기'] : [])];
-        const draw = () => {
-            UI.sayMap.clear();
-            const [p, b] = ch[st.ci], n = sents.length;
-            const cur = { shadow: 0, cue: 1, chain: 2, final: 3, swap: 4, done: names.length - 1 }[st.phase];
-            const doneN = ['final', 'swap', 'done'].includes(st.phase) ? n : st.phase === 'chain' ? b : st.si;
-            const head = `<div class="text-xs muted mb-1">${U.esc(s.title)}${['final', 'swap', 'done'].includes(st.phase) ? '' : ` · 덩어리 ${st.ci + 1}/${ch.length} (${p + 1}~${b}번)`}</div>
-                <div class="bar mb-2"><span style="width:${Math.round(doneN / n * 100)}%"></span></div>
-                <div class="seg mb-3">${names.map((x, k) => `<button class="${k === cur ? 'on' : ''}" tabindex="-1">${x}</button>`).join('')}</div>`;
-            const sent = sents[st.si], kw = kws[st.si] || [];
-            let body = '';
-            if (st.phase === 'shadow') body = `
-                <p class="answer-text"><span class="sentence-num">${U.circled(st.si + 1)}</span>${U.esc(sent)}</p>
-                <div class="flex flex-wrap gap-2 mt-2"><button class="btn btn-primary" data-act="play">들으며 따라 말하기 (${st.sh}회)</button><button class="btn btn-green" data-act="fluent" ${st.sh ? '' : 'disabled'}>속도 맞음 → 다음</button></div>
-                <p class="text-xs muted mt-3">0.5초 늦게 그림자처럼 따라 말합니다. 속도와 억양이 맞으면 넘어가세요. 보통 2~3회면 충분합니다.</p>`;
-            else if (st.phase === 'cue') body = `
-                <div class="seg mb-2">${['문장 키워드', '첫 글자', '단서 없음'].map((x, k) => `<button class="${k === st.cue ? 'on' : ''}" tabindex="-1">${x}</button>`).join('')}</div>
-                <p class="answer-text"><span class="sentence-num">${U.circled(st.si + 1)}</span>${st.cue === 0 && kw.length ? kw.map(w => `<span class="chip chip-blue" style="margin:2px">${U.esc(w)}</span>`).join('') : st.cue <= 1 ? `<span class="muted">${U.esc(this.firstLetters(sent))}</span>` : '<span class="missing">(화면 없이 소리 내 말하기)</span>'}</p>
-                <div class="grid grid-cols-3 gap-2 mt-2"><button class="btn btn-green" data-act="ok">말했음</button><button class="btn btn-red" data-act="miss">막힘</button><button class="btn btn-gray" ${UI.say(sent)}><i class="fas fa-volume-high"></i> 듣기</button></div>
-                <p class="text-xs muted mt-3">맞히면 단서가 하나 줄고, 막히면 한 단계 되돌아갑니다. 단서 없이 한 번 말하면 다음 문장으로 넘어갑니다.</p>`;
-            else if (st.phase === 'chain') body = `
-                <div class="font-bold mb-2">1번부터 ${b}번까지 이어 말하기</div>
-                ${sents.slice(0, b).map((x, k) => `<div class="kw-row"><span class="sentence-num" style="${k < p ? 'color:#9ca3af' : ''}">${U.circled(k + 1)}</span><div class="flex flex-wrap gap-1">${(kws[k] || []).slice(0, 2).map(w => `<span class="chip chip-blue">${U.esc(w)}</span>`).join('') || '<span class="missing text-sm">키워드 없음</span>'}</div></div>`).join('')}
-                <div class="grid grid-cols-2 gap-2 mt-3"><button class="btn btn-green" data-act="chainok">끝까지 말했음</button><button class="btn btn-red" data-act="chainmiss">막힌 문장 있음</button></div>
-                <p class="text-xs muted mt-3">덩어리가 끝날 때만 처음부터 말합니다. 막히면 그 덩어리의 단서 단계로 돌아갑니다.</p>`;
-            else if (st.phase === 'final') { const own = qs.find(q => q.own) || qs[0]; body = `
-                <div class="font-bold mb-1">질문을 보고 40초로 한 번에</div>
-                <div class="flex gap-2 items-start"><button class="icon-btn flex-shrink-0" style="width:32px;height:32px" ${UI.say(own.q)}><i class="fas fa-volume-high"></i></button><p class="text-sm">${U.esc(own.q)}</p></div>
-                <div class="flex items-center gap-3 mt-2"><span class="timer ${st.sec > 40 ? 'over' : st.sec >= 30 ? 'good' : 'under'}" id="rvSec">${U.fmtSec(st.sec)}</span><span class="muted">/ 0:40</span>
-                    <button class="btn btn-primary" data-act="timer">${timer ? '<i class="fas fa-stop"></i> 멈춤' : `<i class="fas fa-${Rec.supported() ? 'microphone' : 'play'}"></i> 시작${Rec.supported() ? ' (녹음)' : ''}`}</button>${st.rec ? '<span class="rec-dot"></span>' : ''}</div>
-                <div class="font-bold mt-3 mb-1 text-sm">막힌 문장 번호 누르기</div>
-                <div class="flex flex-wrap gap-1">${sents.map((_, k) => `<button class="btn ${st.stuck.has(k + 1) ? 'btn-red' : 'btn-gray'}" style="min-width:44px" data-act="stuck" data-n="${k + 1}" aria-pressed="${st.stuck.has(k + 1)}">${k + 1}</button>`).join('')}</div>
-                <button class="btn btn-green w-full mt-3" data-act="final">${swap ? '다음: 첫 문장 바꾸기' : '저장'}</button>`; }
-            else if (st.phase === 'swap') { const q = swapList[st.qi]; body = `
-                <div class="font-bold mb-1">첫 문장 바꾸기 ${st.qi + 1}/${swapList.length}</div>
-                <div class="text-xs muted">${U.esc(q.t.name)} · ${U.esc(q.n)}${q.signal ? ' · 신호: ' + U.esc(q.signal) : ''}</div>
-                <div class="flex gap-2 items-start mt-1"><button class="icon-btn flex-shrink-0" style="width:32px;height:32px" ${UI.say(q.q)}><i class="fas fa-volume-high"></i></button><p class="text-sm">${U.esc(q.q)}</p></div>
-                <p class="answer-text mt-2"><span class="sentence-num">①</span>${st.qcue === 0 ? `<span class="muted">${U.esc(this.firstLetters(q.first))}</span>` : st.qcue === 1 ? '<span class="missing">(화면 없이 첫 문장 말하고 본문 2번으로 이어 가기)</span>' : U.esc(q.first)}</p>
-                <div class="grid grid-cols-3 gap-2 mt-2"><button class="btn btn-green" data-act="qok">말했음</button><button class="btn btn-red" data-act="qmiss">막힘</button><button class="btn btn-gray" ${UI.say(q.first)}><i class="fas fa-volume-high"></i> 듣기</button></div>
-                <p class="text-xs muted mt-3">본문은 같고 첫 문장만 질문에 맞게 바뀝니다. 첫 글자 단서로 한 번, 단서 없이 한 번 말하면 다음 질문으로.</p>`; }
-            else { const c = this.card(a); body = `
-                <div class="font-bold text-lg mb-1">${U.esc(a)} 저장됨</div>
-                <p class="text-sm">다음 점검: <b>${this.whenText(c.due)} 아침</b>.${swap ? ` 이 답변을 쓰는 질문 ${qs.length}개 중 하나가 점검에 나옵니다.` : ''}${c.stuck && c.stuck.length ? ` 막힌 문장 ${c.stuck.join(', ')}번은 점검 때 주황색으로 표시됩니다.` : ''}</p>
-                <p class="text-xs muted mt-1">같은 날 재점검 목록에 들어갔습니다: 1시간 뒤 한 번, 자기 전 한 번.</p>
-                <div class="flex flex-wrap gap-2 mt-3"><button class="btn btn-primary" data-act="home">복습 화면으로</button><button class="btn btn-gray" data-act="pickMore">다른 답변</button></div>`; }
-            el.innerHTML = `<div class="wrap"><div class="card">${head}${body}</div></div>`;
+    // ---------------- 콤보 순서 점검 (연습만) ----------------
+    combo(el) {
+        this.el = el; this.cur = null;
+        UI.onTeardown(() => clearInterval(this.timer));
+        UI.bind(el, { stop: () => { location.hash = '#/review/progress'; } });
+        const items = U.shuffle(this.comboPool()).slice(0, 3).flatMap((p, pi) => p.qs.map((q, i) => ({ q, label: `${p.t.name} 콤보 ${pi + 1} · ${i + 1}/${p.qs.length}번째` })));
+        if (!items.length) { location.hash = '#/review/progress'; return; }
+        let i = 0;
+        const go = () => {
+            if (i >= items.length) {
+                this.frame_(`<div class="text-center"><div class="text-4xl font-bold text-green-600">✓</div><div class="font-bold text-lg">콤보 점검 끝 · 질문 ${items.length}개</div></div>
+                    <button class="btn btn-primary w-full mt-3" id="rvNx">진도 화면으로</button>`, '콤보 순서 점검');
+                return this.on('rvNx', () => { location.hash = '#/review/progress'; });
+            }
+            const it = items[i++];
+            this.check(it.q.ans, { q: it.q, label: it.label, kind: '콤보 순서 점검', practice: true, done: go });
         };
-        const save = async () => {
-            if (st.saving) return;   // 마지막 버튼을 두 번 눌러도 한 번만 저장
-            st.saving = true;
-            stopT();
-            if (st.rec) { const r = await Rec.stop(); st.rec = false; if (r) await Rec.save({ mode: 'review', label: `${a} 40초 · ${s.title}`, scriptId: a }, r); }
-            await this.learned(a, [...st.stuck].sort((x, y) => x - y));
-            await DB.put('sessions', { date: U.today(), startedAt: started, mode: 'reviewLearn', minutes: Math.round((Date.now() - started) / 6000) / 10, count: 1 });
-            UI.busy = false; st.phase = 'done'; draw();
-        };
-        const started = Date.now();
-        UI.bind(el, {
-            play: () => { st.sh++; TTS.play(sents[st.si], 'once'); draw(); },
-            fluent: () => { TTS.stop(false); st.phase = 'cue'; st.cue = 0; draw(); },
-            ok: () => { TTS.stop(false); if (st.cue < 2) st.cue++; else { st.si++; st.sh = 0; st.cue = 0; st.phase = st.si >= ch[st.ci][1] ? 'chain' : 'shadow'; } draw(); },
-            miss: () => { st.cue = Math.max(0, st.cue - 1); draw(); TTS.play(sents[st.si], 'once'); },
-            chainok: () => { if (st.ci + 1 < ch.length) { st.ci++; st.si = ch[st.ci][0]; st.phase = 'shadow'; } else { st.phase = 'final'; st.sec = 0; } draw(); },
-            chainmiss: () => { st.si = ch[st.ci][0]; st.phase = 'cue'; st.cue = 0; draw(); },
-            timer: async () => {
-                if (timer) { stopT(); if (st.rec) { const r = await Rec.stop(); st.rec = false; if (r) await Rec.save({ mode: 'review', label: `${a} 40초 · ${s.title}`, scriptId: a }, r); UI.toast('녹음을 저장했습니다 (기록 탭)'); } draw(); return; }
-                TTS.stop(false); st.sec = 0;
-                if (Rec.supported()) { try { await Rec.start(); st.rec = true; } catch (e) { UI.toast('녹음 없이 타이머만: ' + e.message); } }
-                timer = setInterval(() => { st.sec++; const e = el.querySelector('#rvSec'); if (e) { e.textContent = U.fmtSec(st.sec); e.className = 'timer ' + (st.sec > 40 ? 'over' : st.sec >= 30 ? 'good' : 'under'); } }, 1000);
-                draw();
-            },
-            stuck: b => { const n = Number(b.dataset.n); st.stuck.has(n) ? st.stuck.delete(n) : st.stuck.add(n); draw(); },
-            final: async () => { if (swap && swapList.length) { stopT(); if (st.rec) { const r = await Rec.stop(); st.rec = false; if (r) await Rec.save({ mode: 'review', label: `${a} 40초 · ${s.title}`, scriptId: a }, r); } st.phase = 'swap'; st.qi = 0; st.qcue = 0; draw(); } else save(); },
-            qok: () => { if (st.phase !== 'swap') return; TTS.stop(false); if (st.qcue === 0) { st.qcue = 1; draw(); } else { st.qi++; st.qcue = 0; if (st.qi >= swapList.length) save(); else draw(); } },
-            qmiss: () => { st.qcue = 2; draw(); TTS.play(swapList[st.qi].first, 'once'); },
-            home: () => { location.hash = '#/review'; },
-            pickMore: () => { location.hash = '#/review/learn'; }
-        });
-        draw();
-    },
-
-    // ---------------- 주제 진도 ----------------
-    topics(el, topicName) {
-        UI.title('돌발 주제 진도', true);
-        const ts = Data.topics('공통형'), qs = this.questions(), ans = this.answers();
-        const t = Data.topic(topicName || AnsReview.lastTopic) || ts[0];
-        AnsReview.lastTopic = t.name;
-        const state = q => { const c = this.card(q.ans); return !c ? 0 : (c.level || 0) >= 3 ? 2 : 1; };
-        const col = ['#e5e7eb', '#93c5fd', '#2563eb'];
-        const tq = qs.filter(q => q.t === t), today = U.today();
-        el.innerHTML = `<div class="wrap space-y-3">
-            <div class="card">
-                <p class="text-xs muted mb-2">질문 기준으로 셉니다. 만능 답변 하나를 외우면 그 답변을 쓰는 질문이 모두 올라갑니다. 주제를 누르면 아래에 질문과 콤보가 나옵니다.</p>
-                <div class="grid grid-cols-3 gap-2 text-center mb-3">
-                    <div class="rv-stat"><div class="text-2xl font-bold">${qs.filter(q => this.card(q.ans)).length}/${qs.length}</div><div class="text-xs muted">답할 수 있는 질문</div></div>
-                    <div class="rv-stat"><div class="text-2xl font-bold">${qs.filter(q => state(q) === 2).length}</div><div class="text-xs muted">튼튼함 (레벨 3 이상)</div></div>
-                    <div class="rv-stat"><div class="text-2xl font-bold">${ans.filter(a => this.card(a)).length}/${ans.length}</div><div class="text-xs muted">외운 답변</div></div>
-                </div>
-                <div class="flex flex-wrap gap-3 text-xs muted mb-2"><span><i class="rv-sw" style="background:${col[2]}"></i>튼튼함</span><span><i class="rv-sw" style="background:${col[1]}"></i>외움</span><span><i class="rv-sw" style="background:${col[0]}"></i>안 외움</span><span><i class="rv-sw" style="background:#f59e0b"></i>오늘 복습 답변</span></div>
-                ${ts.map(x => {
-                    const a = qs.filter(q => q.t === x), N = a.length || 1, st2 = a.filter(q => state(q) === 2).length, kn = a.filter(q => state(q) > 0).length;
-                    const du = this.ansIn(x).filter(k => { const c = this.card(k); return c && c.due <= today; }).length;
-                    return `<button class="rv-trow ${x === t ? 'on' : ''}" data-act="topic" data-t="${U.esc(x.name)}"><span class="truncate">${U.esc(x.name)}</span>
-                        <span class="rv-tb"><i style="width:${st2 / N * 100}%;background:${col[2]}"></i><i style="width:${(kn - st2) / N * 100}%;background:${col[1]}"></i></span>
-                        <span class="text-right">${kn}/${a.length}${du ? ` <b class="rv-due">${du}</b>` : ''}</span></button>`;
-                }).join('')}
-            </div>
-            <div class="card" id="rvDetail">
-                <div class="font-bold mb-2">${U.esc(t.name)} · 질문 ${tq.length}개 · 답변 ${this.ansIn(t).length}개</div>
-                <div class="text-xs font-bold muted mb-1">시험에 나오는 콤보</div>
-                ${t.combos.map(c => `<div class="flex flex-wrap items-center gap-1 mb-1">${c.map(n => { const q = tq.find(y => y.n === n); const s2 = q ? state(q) : 0; return `<span class="chip" style="background:${col[s2]};color:${s2 === 2 ? '#fff' : '#1f2937'};border-color:transparent">${U.esc(n)}</span>`; }).join('<span class="muted text-xs">→</span>')}</div>`).join('')}
-                <div class="text-xs font-bold muted mt-3">질문별 답변</div>
-                ${tq.map(q => { const c = this.card(q.ans), n = this.qOf(q.ans).length; return `<div class="rv-li"><div class="flex-1 min-w-0"><b>${U.esc(q.n)}</b> ${U.typeChip(q.type)} <span class="text-xs muted">${U.esc(q.ko)}</span>
-                    <div class="text-xs muted">답변 ${U.esc(q.ans)}${q.own ? '' : ' (첫 문장만 바꿈)'}${n > 1 ? ` · 같은 답변 질문 ${n}개` : ''} · ${c ? `${this.dots(c.level || 0)} 다음 점검 ${this.whenText(c.due)}` : '아직 안 외움'}</div></div>
-                    ${c ? '' : `<button class="btn btn-soft text-sm" data-act="learn" data-a="${U.esc(q.ans)}">외우기</button>`}</div>`; }).join('')}
-                <p class="text-xs muted mt-2">레벨은 점검에서 '기억남'이 이어진 횟수입니다. 간격 ${REVIEW.intervals.slice(1).join(' → ')}일.</p>
-            </div></div>`;
-        UI.bind(el, {
-            topic: b => { AnsReview.lastTopic = b.dataset.t; this.topics(el, b.dataset.t); el.querySelector('#rvDetail').scrollIntoView({ block: 'start' }); },
-            learn: b => { location.hash = '#/review/learn/' + b.dataset.a; }
-        });
+        go();
     }
 };
 
+// 무음 모드를 바꾸면 실행 중인 화면의 안내 줄도 바로 바뀝니다
+window.addEventListener('mutechange', () => {
+    const card = document.getElementById('rvCard'); if (!card) return;
+    const n = card.querySelector('.mute-note');
+    if (Settings.v.mute && !n) card.insertAdjacentHTML('afterbegin', AnsReview.muteNote());
+    if (!Settings.v.mute && n) n.remove();
+});
+
 Views.review = (el, parts) => {
-    if (parts[0] === 'check') return AnsReview.check(el, parts[1] || 'due');
-    if (parts[0] === 'learn') return parts[1] ? AnsReview.learn(el, parts[1]) : AnsReview.pick(el);
-    if (parts[0] === 'topics') return AnsReview.topics(el, parts[1]);
+    if (parts[0] === 'run') return AnsReview.run(el);
+    if (parts[0] === 'progress') return AnsReview.progress(el);
+    if (parts[0] === 'combo') return AnsReview.combo(el);
     return AnsReview.home(el);
 };
