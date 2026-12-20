@@ -600,6 +600,7 @@
 - 사용
   유형: 루틴
   답변: Q067
+  첫문장: On a typical day, the piece of furniture I use the most is the big L-shaped sofa in my living room.
   위치: 2. 가구점 입구 소파
   기호: 소파 위 담요
   연결: 가구점 입구 전시 소파에 소파 위 담요가 아무렇게나 걸쳐져 있다. 누가 방금 누웠다 간 것 같다. (담요 = 매일 쓰는 모습 → 가구 사용 루틴)
@@ -621,6 +622,7 @@
 - 문제
   유형: 경험
   답변: Q067
+  첫문장: The biggest problem I've had with furniture was with my big L-shaped sofa.
   위치: 4. 수선집 앞 평상
   기호: 부러진 의자 다리
   연결: 수선집 앞 평상 위에 부러진 의자 다리가 놓여 있고, 수리 대기 쪽지가 붙어 있다. (부러진 다리 = 가구 고장 → 가구 문제 경험)
@@ -640,6 +642,7 @@
 - 현황
   유형: 묘사
   답변: Q070
+  첫문장: When it comes to recycling, it isn't optional in Korea; it's a strict, mandatory system.
   위치: 1. 아파트 분리수거장 입구
   기호: 색색의 분리수거함
   연결: 분리수거장 입구에 색색의 분리수거함이 일렬로 서 있어 색깔별로 먼저 눈에 들어온다. (분리수거함 = 재활용 방식 → 재활용 현황)
@@ -705,6 +708,7 @@
 - 뉴스
   유형: 이슈
   답변: Q070
+  첫문장: To understand the recycling news here, you first need to know that recycling in Korea isn't optional.
   위치: 7. 편의점 신문 가판대
   기호: 둘둘 만 신문
   연결: 편의점 앞 가판대에 둘둘 만 신문이 꽂혀 있다. 1면에 재활용 기사가 보인다. (신문 = 재활용 뉴스 → 관련 뉴스)
@@ -728,6 +732,7 @@
 - 최근뉴스
   유형: 이슈
   답변: Q070
+  첫문장: To understand the recycling news here, you first need to know that recycling in Korea isn't optional.
   위치: 9. 버스정류장 광고판
   기호: 환경 속보 TV 화면
   연결: 버스정류장 광고판이 환경 속보 TV 화면으로 바뀌어 있다. (속보 화면 = 최근 환경 뉴스 → 최근 환경 뉴스)
@@ -750,7 +755,7 @@
 - 산업
   유형: 묘사
   답변: Q074
-  첫문장: Korea is best known for its semiconductor industry, and these days, AI is at the center of it.
+  첫문장: When it comes to industries, Korea is best known for semiconductors, and these days, AI is at the center of it.
   위치: 1. 동네 길 끝 공장 담장
   기호: 거대한 공장 굴뚝
   연결: 동네 길 끝 공장 담장 너머로 거대한 공장 굴뚝이 솟아 있다. (굴뚝 = 대표 산업 → 유명한 국내 산업)
@@ -762,6 +767,7 @@
 - 기업
   유형: 묘사
   답변: Q075
+  첫문장: When it comes to famous companies, the one that stands out the most is easily Samsung.
   위치: 2. 공장 정문 위
   기호: 번쩍이는 회사 로고 간판
   연결: 공장 정문 위에 번쩍이는 회사 로고 간판이 걸려 있다. (로고 간판 = 유명한 회사 → 회사의 시작과 성장)
@@ -773,6 +779,7 @@
 - 성공과정
   유형: 경험
   답변: Q076
+  첫문장: Samsung wasn't successful right away.
   위치: 3. 정문 경비실 창가
   기호: 찌그러졌다 펴진 트로피
   연결: 정문 경비실 창가에 찌그러졌다가 펴진 트로피가 놓여 있다. 어려움을 이겨 낸 표시다. (펴진 트로피 = 고난 극복 → 성공 과정)
@@ -783,6 +790,7 @@
 - 인기기업
   유형: 묘사
   답변: Q075
+  첫문장: Young people in Korea want to work for big names like Samsung, and its story explains why.
   위치: 4. 지하철역 출구
   기호: 대기업 사원증 목걸이
   연결: 지하철역 출구에서 사람들이 대기업 사원증 목걸이를 걸고 쏟아져 나온다. (사원증 = 들어가고 싶은 회사 → 인기 기업)
@@ -806,6 +814,7 @@
 - 내진로노력
   유형: 경험
   답변: Q078
+  첫문장: Like most people in Korea, I've put a lot of effort into my career.
   위치: 6. 카페 창가 자리
   기호: 밑줄 가득한 자격증 문제집
   연결: 카페 창가 자리에 밑줄 가득한 내 자격증 문제집이 펼쳐져 있다. (자격증 문제집 = 내가 한 노력 → 내 진로 노력)
@@ -816,6 +825,7 @@
 - 진로노력
   유형: 묘사
   답변: Q078
+  첫문장: When it comes to careers, people in Korea put in a lot of effort.
   위치: 7. 학원 건물 계단
   기호: 학원가의 토익 책 더미
   연결: 학원 건물 계단마다 토익 책이 더미로 쌓여 있다. (토익 책 더미 = 사람들의 노력 → 진로를 위한 노력)
@@ -851,6 +861,7 @@
 - 실망상품
   유형: 경험
   답변: Q076
+  첫문장: Even great companies launch products that flop, and Samsung's story shows it.
   위치: 9. 전자상가 반품 코너
   기호: 반품 딱지 붙은 신상 게임기
   연결: 전자상가 반품 코너에 반품 딱지 붙은 신상 게임기가 쌓여 있다. (반품 게임기 = 기대에 못 미친 제품 → 실망한 상품)
@@ -862,6 +873,7 @@
 - 진로노력비교
   유형: 비교
   답변: Q078
+  첫문장: When it comes to careers, people in Korea put in a lot of effort.
   위치: 10. 복사집 게시판
   기호: 누렇게 바랜 5년 전 이력서
   연결: 복사집 게시판에 누렇게 바랜 5년 전 이력서가 핀으로 꽂혀 있다. (오래된 이력서 = 예전 취업 준비 → 진로 노력 비교)
@@ -909,6 +921,7 @@
 - 외국음식점
   유형: 묘사
   답변: Q082
+  첫문장: My favorite foreign restaurant is honestly Burger King.
   위치: 2. 인도 식당 문 앞
   기호: 향신료 카레 냄비
   연결: 옆 가게 인도 식당 문 앞에 향신료 카레 냄비가 김을 내뿜고 있다. (카레 냄비 = 외국 메뉴 → 좋아하는 외국 음식점)
@@ -940,6 +953,7 @@
 - 이용순서
   유형: 루틴
   답변: Q081
+  첫문장: I'm a creature of habit when it comes to eating out, and it starts before I even get to the restaurant.
   위치: 5. 푸드코트 카운터
   기호: 깜빡이는 진동벨
   연결: 푸드코트 카운터에서 깜빡이는 진동벨을 받아 든다. (진동벨 = 주문부터 받기까지 → 식당 이용 순서)
@@ -951,6 +965,7 @@
 - 어릴때
   유형: 경험
   답변: Q183
+  첫문장: When I was a kid, eating out was a special event.
   위치: 6. 경양식집 창가
   기호: 식당 어린이 의자
   연결: 오래된 경양식집 창가에 식당 어린이 의자가 그대로 놓여 있다. (어린이 의자 = 어릴 때 간 식당 → 어린 시절 식당)
@@ -960,7 +975,8 @@
   난이도: Adv
 - 배달음식점
   유형: 묘사
-  답변: Q080
+  답변: Q082
+  첫문장: My favorite take-out place is honestly Burger King.
   위치: 7. 중국집 오토바이 거치대
   기호: 배달 오토바이 헬멧
   연결: 중국집 앞 오토바이 거치대에 배달 오토바이 헬멧이 걸려 있다. (헬멧 = 배달 → 좋아하는 배달 음식점)
@@ -994,6 +1010,7 @@
 - 평일식사
   유형: 묘사
   답변: Q084
+  첫문장: When it comes to office workers in Korea, they're busier than ever.
   위치: 16. 오피스 빌딩 1층 로비
   기호: 사원증 걸린 배달 도시락 봉투
   연결: 오피스 빌딩 로비 택배함 위에 사원증 목걸이가 걸린 배달 도시락 봉투가 수북이 쌓여 있다. (사원증 + 배달 봉투 = 바쁜 직장인들의 평일 식사)
@@ -1005,6 +1022,7 @@
 - 평일저녁
   유형: 루틴
   답변: Q081
+  첫문장: I eat out twice a week, and it starts before I even get to the restaurant.
   위치: 17. 반찬가게 앞 평상
   기호: 해 먹기·사 먹기 체크리스트 장바구니
   연결: 반찬가게 앞 평상에 '월수금 해 먹기·화목 사 먹기' 체크리스트가 붙은 장바구니가 놓여 있다. (요일별 체크리스트 = 평일 저녁을 어떻게 먹는지 → 평일 저녁 루틴)
@@ -1025,6 +1043,7 @@
 - 건강식추세
   유형: 이슈
   답변: Q084
+  첫문장: Restaurants here are going healthy, partly because office workers are so busy.
   위치: 10. 샐러드 가게 입간판
   기호: 샐러드 메뉴판
   연결: 샐러드 가게 앞 입간판이 샐러드 메뉴판이다. 칼로리 숫자가 크게 적혀 있다. (샐러드 메뉴판 = 건강 메뉴 → 건강식 추세)
@@ -1048,6 +1067,7 @@
 - 외식변화
   유형: 비교
   답변: Q183
+  첫문장: When I was a kid, eating out was a special event.
   위치: 12. 노포 진열장
   기호: 옛날 경양식 돈가스 접시
   연결: 오래된 식당 진열장에 옛날 경양식 돈가스 접시가 모형으로 남아 있다. (돈가스 접시 = 옛날 외식 → 외식의 변화)
@@ -1060,6 +1080,7 @@
 - 언급요소
   유형: 이슈
   답변: Q081
+  첫문장: People mostly talk about ratings and reviews, and I check them before I even go.
   위치: 13. 맛집 줄 끝
   기호: 별점 리뷰 팻말
   연결: 맛집 줄 끝에 별점 리뷰 팻말이 세워져 있다. (별점 팻말 = 사람들 평가 → 식당에 대해 말하는 것)
@@ -1071,6 +1092,7 @@
 - 배달건강식
   유형: 이슈
   답변: Q084
+  첫문장: Healthy delivery food is booming in Korea, mostly because people are so busy.
   위치: 14. 헬스장 입구 선반
   기호: 현미 도시락 배달통
   연결: 헬스장 입구 선반에 현미 도시락 배달통이 줄지어 놓여 있다. (도시락 배달통 = 건강한 배달 → 건강 배달 메뉴)
@@ -1083,6 +1105,7 @@
 - 배달트렌드
   유형: 이슈
   답변: Q183
+  첫문장: Delivery has changed eating out completely compared to when I was a kid.
   위치: 15. 버스정류장 벤치
   기호: 배달 앱 아이콘 가득한 휴대폰
   연결: 버스정류장 벤치에 배달 앱 아이콘 가득한 휴대폰이 놓여 있다. (앱 가득한 휴대폰 = 배달 앱 → 배달 트렌드)
@@ -1094,6 +1117,7 @@
 - 고르는방법
   유형: 루틴
   답변: Q081
+  첫문장: I'm a creature of habit when it comes to eating out, and it starts before I even get to the restaurant.
   위치: 19. 골목 끝 버스정류장 벤치
   기호: 필터 켠 지도 앱 화면
   연결: 버스정류장 벤치에 놓인 휴대폰에 '도보 10분·주차 가능' 필터를 켠 지도 앱이 떠 있다. (필터 = 내가 식당 고르는 기준 → 음식점 고르는 방법)
@@ -1112,6 +1136,7 @@
 - 지역모임
   유형: 묘사
   답변: Q086
+  첫문장: When it comes to gatherings in my area, most of them happen at bars and restaurants.
   위치: 1. 동네 사거리 가로등
   기호: 동네 축제 현수막
   연결: 동네 사거리 가로등 사이에 동네 축제 현수막이 걸려 있다. (축제 현수막 = 동네 모임 → 지역 모임 묘사)
@@ -1123,6 +1148,7 @@
 - 있었던일
   유형: 경험
   답변: Q087
+  첫문장: One gathering I'll never forget is a holiday party with my friends last Christmas.
   위치: 2. 주민센터 앞 무대
   기호: 행사 무대 마이크
   연결: 주민센터 앞 임시 무대에 행사 무대 마이크가 서 있다. (무대 마이크 = 행사 진행 → 처음부터 끝까지 있었던 일)
@@ -1145,6 +1171,7 @@
 - 파티장소
   유형: 묘사
   답변: Q086
+  첫문장: When it comes to gatherings in my area, most of them happen at bars and restaurants.
   위치: 4. 상가 2층 창문
   기호: 파티룸 미러볼
   연결: 상가 2층 파티룸 창문 너머로 미러볼이 돌며 빛을 쏜다. (미러볼 = 파티하는 곳 → 파티 장소)
@@ -1156,6 +1183,7 @@
 - 휴일파티
   유형: 경험
   답변: Q087
+  첫문장: One gathering I'll never forget is a holiday party with my friends last Christmas.
   위치: 5. 상가 계단
   기호: 크리스마스 고깔모자
   연결: 상가 계단에 크리스마스 고깔모자가 하나씩 떨어져 있다. (고깔모자 = 휴일 파티 → 최근 휴일 파티)
@@ -1178,6 +1206,7 @@
 - 과거현재
   유형: 비교
   답변: Q086
+  첫문장: When it comes to gatherings in my area, most of them happen at bars and restaurants.
   위치: 7. 사진관 쇼윈도
   기호: 흑백 돌잔치 사진
   연결: 사진관 쇼윈도에 흑백 돌잔치 사진이 걸려 있다. (돌잔치 사진 = 어릴 때 잔치 → 예전과 지금 비교)
@@ -1202,6 +1231,7 @@
 - 마을도시비교
   유형: 비교
   답변: Q086
+  첫문장: Small towns and big cities differ, but in both, people love to eat and drink together.
   위치: 9. 마을회관 지붕
   기호: 마을회관 확성기
   연결: 마을회관 지붕 위에 마을회관 확성기가 달려 있다. (확성기 = 시골 마을 → 마을과 도시 비교)
@@ -1214,6 +1244,7 @@
 - 우려
   유형: 이슈
   답변: Q087
+  첫문장: The biggest concern people have about gatherings is drinking too much, and I saw it firsthand last Christmas.
   위치: 10. 골목 주차 차량
   기호: 주차 위반 딱지
   연결: 골목에 세운 차마다 주차 위반 딱지가 붙어 있다. (주차 딱지 = 교통·주차 문제 → 모임 관련 우려)
@@ -1233,7 +1264,7 @@
 - 건강식품
   유형: 묘사
   답변: Q091
-  첫문장: Healthy food doesn't have to be fancy, and the best example I know is my mom's diet.
+  첫문장: When it comes to healthy food, it doesn't have to be fancy, and the best example I know is my mom's diet.
   위치: 1. 채소 가게 좌판
   기호: 싱싱한 브로콜리 다발
   연결: 채소 가게 좌판 맨 앞에 싱싱한 브로콜리 다발이 쌓여 있다. (브로콜리 = 건강한 음식 → 건강 식품 묘사)
@@ -1245,6 +1276,7 @@
 - 구매조리
   유형: 루틴
   답변: Q191
+  첫문장: On a typical day, my meals are pretty simple.
   위치: 2. 유기농 마트 입구
   기호: 유기농 마트 카트
   연결: 유기농 마트 입구에 카트가 줄지어 있고, 첫 카트에 채소가 담겨 있다. (마트 카트 = 사고 요리하는 과정 → 장보기와 조리)
@@ -1268,6 +1300,7 @@
 - 최근
   유형: 경험
   답변: Q191
+  첫문장: My last healthy meal was just yesterday, and it's typical of how I eat.
   위치: 4. 공원 벤치
   기호: 샐러드 도시락통
   연결: 공원 벤치 위에 샐러드 도시락통이 반쯤 먹다 남아 있다. (샐러드 도시락 = 최근 건강식 → 최근 건강하게 먹은 일)
@@ -1290,6 +1323,7 @@
 - 일상음식
   유형: 묘사
   답변: Q191
+  첫문장: On a typical day, my meals are pretty simple.
   위치: 6. 편의점 진열대
   기호: 편의점 삼각김밥
   연결: 편의점 진열대 맨 앞에 삼각김밥이 줄지어 있다. 매일 사 먹는 자리다. (삼각김밥 = 매일 먹는 음식 → 일상 음식)
@@ -1301,7 +1335,7 @@
 - 기억
   유형: 경험
   답변: Q093
-  첫문장: My most memorable food experience is actually a pretty painful one.
+  첫문장: One food experience I'll never forget is actually a pretty painful one.
   위치: 7. 식당 야외 테이블
   기호: 식탁 위 깨진 접시
   연결: 식당 야외 테이블 위에 깨진 접시가 그대로 놓여 있다. (깨진 접시 = 식사 중 생긴 일 → 기억에 남는 식사)
@@ -1312,6 +1346,7 @@
 - 구매변화
   유형: 비교
   답변: Q191
+  첫문장: Food shopping has changed completely, and you can see it in my everyday meals.
   위치: 8. 택배 보관함
   기호: 신선식품 택배 상자
   연결: 아파트 택배 보관함에 신선식품 택배 상자가 꽉 차 있다. (신선식품 택배 = 온라인 장보기 → 장보기 변화)
@@ -1324,7 +1359,7 @@
 - 오염뉴스
   유형: 이슈
   답변: Q093
-  첫문장: The food safety news I remember best was about contaminated onions.
+  첫문장: Food scare stories really hit home when you've just been sick yourself, which is exactly what happened to me.
   위치: 9. 가판대 신문
   기호: 세균 그림 신문 1면
   연결: 가판대에 세균 그림이 박힌 신문 1면이 펼쳐져 있다. (세균 신문 = 식품 사고 → 식품 오염 뉴스)
@@ -1347,7 +1382,7 @@
 - 건강음식
   유형: 묘사
   답변: Q091
-  첫문장: Healthy food doesn't have to be fancy, and the best example I know is my mom's diet.
+  첫문장: When it comes to healthy food, it doesn't have to be fancy, and the best example I know is my mom's diet.
   위치: 1. 과일 가게 진열대
   기호: 브로콜리 한 송이
   연결: 과일 가게 진열대 가운데에 브로콜리 한 송이가 왕관처럼 올려져 있다. (브로콜리 = 건강한 음식 → 건강 음식)
@@ -1359,6 +1394,7 @@
 - 건강루틴
   유형: 루틴
   답변: Q096
+  첫문장: I'm a creature of habit when it comes to staying healthy.
   위치: 2. 공원 산책로 입구
   기호: 조깅 운동화
   연결: 공원 산책로 입구 벤치 밑에 조깅 운동화가 놓여 있다. (조깅 운동화 = 매일 하는 운동 → 건강 유지 루틴)
@@ -1380,6 +1416,7 @@
 - 식료품점
   유형: 묘사
   답변: Q096
+  첫문장: The store I go to for healthy food is a big supermarket across from the park.
   위치: 4. 건강식품점 문
   기호: 유기농 장바구니
   연결: 건강식품점 문고리에 유기농 장바구니가 걸려 있다. (유기농 장바구니 = 건강식품점 → 동네 건강식품점)
@@ -1415,6 +1452,7 @@
 - 새시도
   유형: 경험
   답변: Q096
+  첫문장: Lately, I've added something new to my usual healthy habits.
   위치: 7. 요가원 계단
   기호: 새로 산 요가 매트
   연결: 요가원 계단에 새로 산 요가 매트가 비닐째 놓여 있다. (새 요가 매트 = 새로 시작한 것 → 건강을 위한 새 시도)
@@ -1459,7 +1497,7 @@
 - 뉴스
   유형: 이슈
   답변: Q093
-  첫문장: The health news that stuck with me was about food poisoning.
+  첫문장: Health news really hits home when you've just been sick yourself, which is exactly what happened to me.
   위치: 10. 방송국 앞 광장
   기호: 뉴스 앵커 마이크
   연결: 방송국 앞 광장에 뉴스 앵커 마이크가 세워져 있다. (앵커 마이크 = 건강 뉴스 → 최근 건강 뉴스)
@@ -1483,7 +1521,7 @@
 - 사건
   유형: 이슈
   답변: Q093
-  첫문장: A health incident I remember well is a food poisoning outbreak.
+  첫문장: A health scare around here really hit home, because I'd just been sick myself.
   위치: 12. 버스정류장 기둥
   기호: 금연 표지판
   연결: 버스정류장 기둥에 금연 표지판이 새로 붙어 있다. (금연 표지판 = 건강 관련 사건 → 최근 건강 사건)
@@ -1495,6 +1533,7 @@
 - 헬스클럽비교
   유형: 비교
   답변: Q096
+  첫문장: My gym has changed a lot since I joined, and it's part of my healthy routine.
   위치: 14. 동네 헬스장 유리문
   기호: 녹슨 바벨과 새 러닝머신
   연결: 동네 헬스장 유리문 너머로 녹슨 바벨과 번쩍이는 새 러닝머신이 나란히 서 있다. (옛 기구와 새 기구 = 헬스장의 예전과 지금 → 헬스클럽 비교)
@@ -1514,6 +1553,7 @@
 - 지형
   유형: 묘사
   답변: Q102
+  첫문장: Let me start with the big picture: Korea is a peninsula, surrounded by the sea on three sides, and about seventy percent of the country is mountains.
   위치: 1. 등산로 입구 안내판
   기호: 입체 산맥 지도
   연결: 등산로 입구 안내판이 입체 산맥 지도라 산과 강이 솟아 보인다. (산맥 지도 = 지형 → 우리나라 지형 묘사)
@@ -1525,7 +1565,7 @@
 - 야외활동
   유형: 묘사
   답변: Q103
-  첫문장: Outdoor activities in Korea really depend on the season.
+  첫문장: When it comes to outdoor activities, they really depend on the season in Korea.
   위치: 2. 등산용품점 앞
   기호: 등산 스틱
   연결: 등산용품점 앞 꽂이에 등산 스틱이 빼곡히 꽂혀 있다. (등산 스틱 = 야외 활동 → 인기 야외 활동)
@@ -1569,6 +1609,7 @@
 - 이웃국가
   유형: 묘사
   답변: Q102
+  첫문장: To talk about our neighbors, I should start with geography: Korea is a peninsula surrounded by the sea on three sides.
   위치: 6. 기념품 가게 진열장
   기호: 이웃나라 전통 인형
   연결: 기념품 가게 진열장에 이웃나라 전통 인형이 서 있다. (전통 인형 = 이웃 나라 문화 → 이웃 국가 사람과 전통)
@@ -1614,6 +1655,7 @@
 - 역사사건
   유형: 이슈
   답변: Q102
+  첫문장: Korea's history with its neighbors starts with geography, since it's a peninsula surrounded by the sea on three sides.
   위치: 10. 박물관 입구
   기호: 낡은 조약 두루마리
   연결: 박물관 입구 진열장에 낡은 조약 두루마리가 펼쳐져 있다. (조약 두루마리 = 역사적 사건 → 역사 사건)
@@ -1638,7 +1680,7 @@
 - 사람들용도
   유형: 묘사
   답변: Q109
-  첫문장: In Korea, being online is just part of everyday life.
+  첫문장: When it comes to the internet, being online is just part of everyday life in Korea.
   위치: 1. 상가 지하 입구
   기호: 붐비는 PC방
   연결: 상가 지하 입구에서 붐비는 PC방 불빛과 키보드 소리가 새어 나온다. (PC방 = 사람들이 인터넷으로 하는 일 → 사람들의 용도)
@@ -1650,7 +1692,7 @@
 - 내용도
   유형: 루틴
   답변: Q108
-  첫문장: Honestly, I'm online almost all day, and I do most of it on my smartphone.
+  첫문장: On a typical day, I'm online from morning to night, mostly on my smartphone.
   위치: 2. 카페 창가 테이블
   기호: 스티커 붙은 내 노트북
   연결: 카페 창가 테이블에 스티커 붙은 내 노트북이 열려 있다. (내 노트북 = 내 인터넷 습관 → 나의 용도)
@@ -1663,6 +1705,7 @@
 - 초창기
   유형: 경험
   답변: Q110
+  첫문장: One thing I'll never forget is surfing the internet for the first time.
   위치: 3. 전파상 진열대
   기호: 삐삐거리는 전화 모뎀
   연결: 전파상 진열대에 삐삐거리는 전화 모뎀이 놓여 있다. (전화 모뎀 = 처음 쓴 인터넷 → 첫 인터넷 경험)
@@ -1708,7 +1751,7 @@
 - 일상
   유형: 루틴
   답변: Q108
-  첫문장: Honestly, I'm online almost all day, and I do most of it on my smartphone.
+  첫문장: On a typical day, I'm online from morning to night, mostly on my smartphone.
   위치: 7. 버스정류장 충전기
   기호: 충전 케이블 꽂힌 휴대폰
   연결: 버스정류장 충전기에 충전 케이블 꽂힌 휴대폰이 매달려 있다. (충전 중인 휴대폰 = 매일 쓰는 인터넷 → 일상 인터넷 사용)
@@ -1752,6 +1795,7 @@
 - 사이트계기
   유형: 경험
   답변: Q110
+  첫문장: I started using my favorite website, YouTube, in high school, but my internet story goes back even further.
   위치: 13. 문구점 앞 우체통
   기호: 친구가 처음 보낸 링크 쪽지
   연결: 문구점 앞 우체통 투입구에 '이거 봐 봐'라고 적힌 링크 쪽지가 반쯤 꽂혀 있다. (친구가 처음 보내 준 링크 = 그 사이트를 처음 쓰게 된 계기)
@@ -1787,6 +1831,7 @@
 - 연령차이
   유형: 비교
   답변: Q110
+  첫문장: How people use the internet really depends on age, and I've seen it change since my dial-up days.
   위치: 11. 경로당 문 앞
   기호: 할머니의 큰 글씨 폰
   연결: 경로당 문 앞 의자에 할머니의 큰 글씨 폰이 놓여 있다. (큰 글씨 폰 = 노년층 → 연령별 차이)
@@ -1808,6 +1853,7 @@
 - 기능
   유형: 묘사
   답변: Q113
+  첫문장: When it comes to my phone, my favorite thing is definitely the camera.
   위치: 1. 휴대폰 가게 쇼윈도
   기호: 반짝이는 카메라 렌즈
   연결: 휴대폰 가게 쇼윈도 진열대에 반짝이는 카메라 렌즈만 크게 확대된 광고가 붙어 있다. (카메라 렌즈 = 좋아하는 기능 → 휴대폰 기능)
@@ -1831,7 +1877,7 @@
 - 첫전화기비교
   유형: 비교
   답변: Q114
-  첫문장: My first phone was nothing like the smartphone I use now.
+  첫문장: Phones have changed a lot since I was a kid, and my first phone was nothing like the smartphone I use now.
   위치: 3. 중고폰 진열장
   기호: 낡은 폴더폰
   연결: 중고폰 진열장 맨 아래 칸에 낡은 폴더폰이 놓여 있다. (폴더폰 = 첫 휴대폰 → 첫 전화기와 비교)
@@ -1865,6 +1911,7 @@
 - 통화습관
   유형: 루틴
   답변: Q119
+  첫문장: On a typical day, I use my phone for basically everything, from paying with a quick tap to managing my schedule and messaging.
   위치: 6. 공중전화 부스
   기호: 꼬인 이어폰 줄
   연결: 낡은 공중전화 부스 수화기 줄에 꼬인 이어폰 줄이 감겨 있다. (꼬인 이어폰 줄 = 늘 하는 통화 → 통화 습관)
@@ -1887,6 +1934,7 @@
 - 기종선택
   유형: 경험
   답변: Q113
+  첫문장: I chose my current phone mostly because of the camera.
   위치: 8. 가전 매장 계산대
   기호: 가격표 붙은 새 폰 상자
   연결: 가전 매장 계산대 위에 가격표 붙은 새 폰 상자가 놓여 있다. (새 폰 상자 = 고르는 과정 → 기종 선택)
@@ -1910,6 +1958,7 @@
 - 과다사용
   유형: 이슈
   답변: Q119
+  첫문장: Honestly, I'm a good example of how much young people use their phones.
   위치: 10. 공원 분수대
   기호: 고개 숙인 청소년 동상
   연결: 공원 분수대 가운데에 고개 숙인 청소년 동상이 서 있다. (고개 숙인 동상 = 휴대폰 중독 → 과다 사용 문제)
@@ -2029,7 +2078,7 @@
 - 극단날씨
   유형: 경험
   답변: Q128
-  첫문장: The most extreme weather I've ever experienced was a typhoon on Jeju Island.
+  첫문장: One weather experience I'll never forget is a typhoon on Jeju Island.
   위치: 3. 버스정류장 휴지통
   기호: 바람에 뒤집힌 우산
   연결: 버스정류장 휴지통에 바람에 뒤집힌 우산이 꽂혀 있다. (뒤집힌 우산 = 폭풍 → 악천후 경험)
@@ -2186,6 +2235,7 @@
 - 업무
   유형: 루틴
   답변: Q140
+  첫문장: On a typical day, I do my banking on my phone, like checking my balance and transferring money.
   위치: 2. 번호표 기계
   기호: 대기 번호표 한 장
   연결: 은행 입구 번호표 기계에서 대기 번호표 한 장이 삐져나와 있다. (번호표 = 은행에서 하는 일 → 은행 업무 루틴)
@@ -2207,6 +2257,7 @@
 - 문제
   유형: 경험
   답변: Q140
+  첫문장: The most frustrating problem I've had with my bank was a wasted lunch break.
   위치: 4. 건물 밖 ATM
   기호: 카드 삼킨 ATM
   연결: 건물 밖 ATM 화면에 '카드를 회수했습니다'가 떠 있다. (카드 삼킨 ATM = 은행 문제 → 은행 문제 경험)
@@ -2233,6 +2284,7 @@
 - 하는일
   유형: 루틴
   답변: Q144
+  첫문장: I'm a creature of habit when it comes to hotels, and I usually stay at them when I travel for vacation or work.
   위치: 2. 호텔 로비 프런트
   기호: 황금 객실 카드키
   연결: 호텔 로비 프런트에 황금 객실 카드키가 놓여 있다. (카드키 = 체크인 → 호텔에서 하는 일)
@@ -2244,7 +2296,7 @@
 - 기억
   유형: 경험
   답변: Q128
-  첫문장: The most memorable hotel I've stayed at was on Jeju Island, and not just because of the view.
+  첫문장: The most memorable hotel I've stayed at was a beachside hotel on Jeju Island with ocean-view rooms.
   위치: 3. 여행사 창문
   기호: 바닷가 리조트 엽서
   연결: 여행사 창문에 바닷가 리조트 엽서가 붙어 있다. (리조트 엽서 = 기억에 남는 호텔 → 기억에 남는 호텔)
@@ -2256,6 +2308,7 @@
 - 최근
   유형: 경험
   답변: Q144
+  첫문장: I stay at hotels quite often, and my last stay was on summer vacation.
   위치: 4. 호텔 앞 택시 승강장
   기호: 구겨진 체크아웃 영수증
   연결: 호텔 앞 택시 승강장 벤치에 구겨진 체크아웃 영수증이 떨어져 있다. (체크아웃 영수증 = 최근 숙박 → 마지막 호텔 투숙)
@@ -2395,7 +2448,7 @@
 - 하는일
   유형: 루틴
   답변: Q156
-  첫문장: On Chuseok, most families gather in their hometowns, and last Chuseok was a typical one for us.
+  첫문장: On a typical Chuseok, most families gather in their hometowns, and last year was no different for us.
   위치: 2. 떡집 진열대
   기호: 말랑한 송편 반죽
   연결: 떡집 진열대에 말랑한 송편 반죽이 쌓여 있다. (송편 반죽 = 명절에 하는 일 → 휴일에 하는 일)
@@ -2472,6 +2525,7 @@
 - 하는일
   유형: 루틴
   답변: Q160
+  첫문장: On a typical get-together with my friends or family, we catch up over coffee or a meal.
   위치: 2. 볼링장 간판
   기호: 묵직한 볼링공
   연결: 볼링장 간판 위에 묵직한 볼링공이 올려져 있다. (볼링공 = 함께 하는 일 → 친구와 하는 활동)
@@ -2483,7 +2537,7 @@
 - 최근
   유형: 경험
   답변: Q200
-  첫문장: Last weekend, I spent the whole Saturday with my two best friends from college.
+  첫문장: One day I'll never forget is last Saturday, which I spent with my two best friends from college.
   위치: 3. 사진 인화기 앞
   기호: 방금 뽑은 폴라로이드 사진
   연결: 즉석 사진 인화기 앞에 방금 뽑은 폴라로이드 사진이 떨어져 있다. (폴라로이드 = 최근 만남 → 최근에 만난 일)
@@ -2495,7 +2549,7 @@
 - 이벤트
   유형: 경험
   답변: Q161
-  첫문장: A special event I'll always remember is a beach trip with my college friends.
+  첫문장: One special event I'll never forget is a beach trip with my college friends.
   위치: 4. 파티용품점 쇼윈도
   기호: 생일 고깔모자
   연결: 파티용품점 쇼윈도에 생일 고깔모자가 쌓여 있다. (고깔모자 = 특별한 날 → 함께한 행사)
@@ -2515,6 +2569,7 @@
 - 방문하는일
   유형: 루틴
   답변: Q160
+  첫문장: On a typical get-together with my friends or family, we catch up over coffee or a meal.
   위치: 6. 친구 집 현관 매트
   기호: 손님용 털 슬리퍼
   연결: 친구 집 현관 매트 위에 손님용 털 슬리퍼가 놓여 있다. (털 슬리퍼 = 방문해서 하는 일 → 방문 때 하는 일)
@@ -2526,7 +2581,7 @@
 - 방문어릴때
   유형: 경험
   답변: Q163
-  첫문장: When I was a kid, the place I looked forward to most was my grandmother's house.
+  첫문장: One childhood memory I'll never forget is the trip to my grandmother's house.
   위치: 7. 할머니댁 골목 평상
   기호: 할머니댁 사탕 단지
   연결: 할머니댁 골목 평상 위에 사탕 단지가 놓여 있다. (사탕 단지 = 어릴 적 방문 → 어린 시절 방문 기억)
@@ -2550,6 +2605,7 @@
 - 대화주제
   유형: 이슈
   답변: Q160
+  첫문장: When I get together with friends or family, we talk about a mix of serious and light topics.
   위치: 9. 카페 쿠션 의자
   기호: 커다란 말풍선 쿠션
   연결: 카페 쿠션 의자 위에 커다란 말풍선 쿠션이 놓여 있다. (말풍선 쿠션 = 이야기 → 대화 주제)

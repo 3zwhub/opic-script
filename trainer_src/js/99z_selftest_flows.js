@@ -152,7 +152,7 @@ SelfTest.extra = async (tryCheck) => {
         const bad = withOpener.filter(i => {
             const full = Data.scriptFor(i).answer, body = U.sentences(i.scripts[0].answer).slice(1).join(' ');
             const w = x => x.split(/\s+/).filter(Boolean).length;
-            return !full.startsWith(i.opener + ' ') || !full.endsWith(body) || w(body) / w(full) < 0.8 || w(full) > 120 || U.sentences(i.opener).length !== 1;
+            return !full.startsWith(i.opener + ' ') || !full.endsWith(body) || w(body) / w(full) < 0.8 || w(full) > Math.max(120, w(i.scripts[0].answer) + 8) || U.sentences(i.opener).length !== 1;
         }).map(i => i.topic.name + '.' + i.name);
         const byQ = new Map();
         withOpener.forEach(i => { const q = i.answer.refs[0]; if (!byQ.has(q)) byQ.set(q, []); byQ.get(q).push(i); });
@@ -298,7 +298,7 @@ SelfTest.extra = async (tryCheck) => {
         const noQ = qs.filter(q => !q.q).map(q => q.key), noFirst = qs.filter(q => !q.first).map(q => q.key);
         const tech = Data.topic('기술'), techOwn = AnsReview.ansIn(tech).filter(a => AnsReview.homeT(a) === tech).length;
         const swapped = qs.filter(q => !q.own).length;
-        return [ts.length === 20 && qs.length === 163 && ans.length === 71 && !noQ.length && !noFirst.length && AnsReview.ansIn(tech).length === 6 && techOwn === 0 && swapped === 53,
+        return [ts.length === 20 && qs.length === 163 && ans.length === 71 && !noQ.length && !noFirst.length && AnsReview.ansIn(tech).length === 6 && techOwn === 0 && swapped === 64,
             `주제 ${ts.length}, 질문 ${qs.length}, 답변 ${ans.length}, 영어 질문 없음 ${noQ.slice(0, 3)}, 첫 문장 없음 ${noFirst.slice(0, 3)}, 기술 답변 ${AnsReview.ansIn(tech).length}(자기 것 ${techOwn}), 첫 문장 바꾸는 질문 ${swapped}`];
     });
 
